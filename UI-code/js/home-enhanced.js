@@ -439,6 +439,13 @@
   function isProUser() {
     if (isSuspendedAccount()) return false;
     try {
+      if (window.Billing && typeof window.Billing.isPro === 'function') return window.Billing.isPro();
+      if (!isUserSignedIn()) return false;
+      if (window.Sync && Sync.state && Sync.state.signedIn && Sync.state.status === 'in') {
+        if (Sync.state.isPro || Sync.state.pro) return true;
+        if (window.Store && Store.state && (Store.state.isPro || (Store.state.pro && Store.state.pro.active))) return true;
+        return false;
+      }
       if (localStorage.getItem('chinifa_pro') === 'true') return true;
       var authUser = localStorage.getItem('chinifa_auth_user');
       if (authUser) {
@@ -446,11 +453,9 @@
         if (u && (u.isPro || u.pro)) return true;
       }
       if (window.Store && Store.state) {
-        if (Store.state.isPro || Store.state.pro) return true;
+        if (Store.state.isPro || (Store.state.pro && Store.state.pro.active)) return true;
         if (Store.state.user && (Store.state.user.isPro || Store.state.user.pro)) return true;
       }
-      if (window.Sync && Sync.state && (Sync.state.isPro || Sync.state.pro)) return true;
-      if (window.Pay && typeof window.Pay.isPro === 'function') return window.Pay.isPro();
     } catch(e) {}
     return false;
   }

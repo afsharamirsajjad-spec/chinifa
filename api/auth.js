@@ -231,31 +231,35 @@ function generateCode() {
 }
 
 // Send Email via Resend API
-async function sendResendOtpEmail(email, code) {
+async function sendResendOtpEmail(email, code, opts) {
+  opts = opts || {};
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    console.warn(`[Resend] RESEND_API_KEY not configured. OTP for ${email}: ${code}`);
+    console.warn(`[Resend] RESEND_API_KEY not configured. Code for ${email}: ${code}`);
     return { ok: true, devMode: true };
   }
 
   const from = process.env.RESEND_FROM || "chinifa <noreply@chinifarsi.ir>";
+  const titleText = opts.title || "ورود به سامانه چی‌نی‌فا";
+  const labelText = opts.label || "کد تایید یکبارمصرف شما:";
+  const subjectText = opts.subject || `کد تایید ورود به چی‌نی‌فا: ${code}`;
   const htmlContent = `
     <!DOCTYPE html>
     <html lang="fa" dir="rtl">
     <head>
       <meta charset="utf-8">
-      <title>کد ورود چی‌نی‌فا</title>
+      <title>${titleText}</title>
     </head>
     <body style="font-family:Tahoma,'Vazirmatn',Arial,sans-serif;background-color:#F8FAFC;margin:0;padding:28px 16px;direction:rtl;text-align:right;">
       <div style="max-width:460px;margin:0 auto;background:#FFFFFF;border-radius:20px;border:1px solid #E2E8F0;padding:32px 24px;box-shadow:0 12px 36px rgba(15,23,42,0.06);">
         <div style="text-align:center;margin-bottom:20px;">
           <div style="display:inline-block;width:48px;height:48px;line-height:48px;background:linear-gradient(135deg,#10B981 0%,#059669 100%);color:#FFFFFF;font-size:24px;font-weight:bold;border-radius:14px;box-shadow:0 6px 18px rgba(16,185,129,0.35);">龙</div>
-          <h2 style="color:#0F172A;font-size:20px;font-weight:900;margin:14px 0 4px;">ورود به سامانه چی‌نی‌فا</h2>
+          <h2 style="color:#0F172A;font-size:20px;font-weight:900;margin:14px 0 4px;">${titleText}</h2>
           <p style="color:#64748B;font-size:13px;margin:0;">آموزش هوشمند و تعاملی زبان چینی</p>
         </div>
 
         <div style="background:linear-gradient(135deg,#ECFDF5 0%,#F0FDF4 100%);border:2px dashed #10B981;border-radius:16px;padding:24px 16px;text-align:center;margin:24px 0;">
-          <div style="font-size:13px;color:#047857;font-weight:700;margin-bottom:8px;">کد تایید یکبارمصرف شما:</div>
+          <div style="font-size:13px;color:#047857;font-weight:700;margin-bottom:8px;">${labelText}</div>
           <div style="font-family:Courier,monospace;font-size:40px;font-weight:900;letter-spacing:10px;color:#065F46;direction:ltr;display:inline-block;">${code}</div>
         </div>
 
@@ -282,7 +286,7 @@ async function sendResendOtpEmail(email, code) {
     body: JSON.stringify({
       from: from,
       to: [email],
-      subject: `کد تایید ورود به چی‌نی‌فا: ${code}`,
+      subject: subjectText,
       html: htmlContent,
     }),
   });
@@ -648,7 +652,8 @@ module.exports = async (req, res) => {
             displayName = row.full_name || displayName;
             hskLevel = row.hsk_level || hskLevel;
             realUsername = String(row.username || regUsername || "").toLowerCase();
-            proStatus = proStatus || isDbRowPro(row);
+            proStatus = isDbRowPro(row);
+            if (!proStatus) subCache.delete(email);
           }
           const kvRes = await pool.query(
             `SELECT value FROM public.chinifa_kv_store WHERE user_id = $1 OR email = $2 ORDER BY updated_at DESC LIMIT 1`,
@@ -923,7 +928,8 @@ module.exports = async (req, res) => {
           if (row.status === "suspended") {
             return res.status(403).json({ error: "account-suspended", message: "حساب کاربری شما توسط مدیر مسدود شده است." });
           }
-          const proStatus = isUserPro(realEmail) || isDbRowPro(row);
+          const proStatus = isDbRowPro(row);
+          if (!proStatus) subCache.delete(realEmail);
           let storeSnapshot = null;
           const kvRes = await pool.query(
             `SELECT value FROM public.chinifa_kv_store WHERE user_id = $1 OR email = $2 ORDER BY updated_at DESC LIMIT 1`,
@@ -1086,7 +1092,8 @@ module.exports = async (req, res) => {
             if (uRes.rows[0].status === "suspended") {
               return res.status(403).json({ ok: false, error: "account-suspended", message: "حساب کاربری شما توسط مدیر مسدود شده است." });
             }
-            pro = pro || isDbRowPro(uRes.rows[0]);
+            pro = isDbRowPro(uRes.rows[0]);
+            if (!pro && user.email) subCache.delete(user.email.toLowerCase());
           }
         } catch (e) {
           console.error("[api/auth check-pro db]", e.message);
@@ -1128,7 +1135,8 @@ module.exports = async (req, res) => {
             }
             fullName = uRes.rows[0].full_name || fullName;
             realUsername = String(uRes.rows[0].username || "").toLowerCase();
-            proStatus = proStatus || isDbRowPro(uRes.rows[0]);
+            proStatus = isDbRowPro(uRes.rows[0]);
+            if (!proStatus && user.email) subCache.delete(user.email.toLowerCase());
           } else {
             // Account was deleted by the admin; end the session immediately.
             return res.status(403).json({ ok: false, error: "account-suspended", message: "حساب کاربری دیگر فعال نیست." });
@@ -1207,7 +1215,131 @@ module.exports = async (req, res) => {
     }
 
     // ----------------------------------------------------
-    // ۶. خروج از حساب: action=logout
+    // ۹.۵ فراموشی و بازیابی رمز عبور (فقط از طریق ایمیل)
+    // ----------------------------------------------------
+    if (action === "forgot-password") {
+      const who = String(body.who || body.email || "").trim().toLowerCase();
+      if (!who) {
+        return res.status(400).json({ ok: false, error: "missing-who", message: "لطفاً ایمیل یا نام کاربری خود را وارد کنید." });
+      }
+      await initDb();
+      if (!pool) {
+        return res.status(503).json({ ok: false, error: "db-unavailable", message: "دیتابیس سرور در دسترس نیست." });
+      }
+      const uRes = await pool.query(
+        `SELECT id, email, status, username FROM public.chinifa_users
+         WHERE email = $1 OR (username IS NOT NULL AND username <> '' AND lower(username) = lower($1))
+         ORDER BY CASE WHEN email = $1 THEN 0 ELSE 1 END
+         LIMIT 1`,
+        [who]
+      );
+      const row = uRes.rows[0];
+      if (!row) {
+        return res.status(404).json({ ok: false, error: "no-such-account", message: "حساب کاربری با این ایمیل یا نام کاربری پیدا نشد." });
+      }
+      if (row.status === "suspended") {
+        return res.status(403).json({ ok: false, error: "account-suspended", message: "حساب کاربری شما توسط مدیر مسدود شده است." });
+      }
+      const targetEmail = String(row.email || "").trim().toLowerCase();
+      if (!validEmail(targetEmail)) {
+        return res.status(400).json({ ok: false, error: "no-email", message: "برای این حساب ایمیل معتبری ثبت نشده است." });
+      }
+
+      const ipRl = rateLimit("pw-forgot-ip:" + clientIp(req), 15, 60 * 60 * 1000);
+      if (!ipRl.ok) {
+        return res.status(429).json({ ok: false, error: "rate-limited", message: "تعداد درخواست‌های بازیابی رمز زیاد است؛ لطفاً ساعتی دیگر تلاش کنید." });
+      }
+      const emRl = rateLimit("pw-forgot:" + targetEmail, 3, 2 * 60 * 1000);
+      if (!emRl.ok) {
+        return res.status(429).json({ ok: false, error: "rate-limited", message: `لطفاً ${emRl.retryAfter} ثانیه دیگر دوباره درخواست دهید.` });
+      }
+
+      const code = generateCode();
+      const codeHash = codeHashFor(targetEmail, code);
+      const expiresAt = Date.now() + 10 * 60 * 1000;
+      const resetToken = createOtpToken(targetEmail, codeHash, expiresAt, { purpose: "reset" });
+      otpCache.set("pw:" + targetEmail, { hash: codeHash, attempts: 0, createdAt: Date.now(), expiresAt });
+
+      const sendResult = await sendResendOtpEmail(targetEmail, code, {
+        subject: `کد بازیابی رمز عبور چی‌نی‌فا: ${code}`,
+        title: "بازیابی رمز عبور چی‌نی‌فا",
+        label: "کد ۶ رقمی تغییر رمز عبور شما:",
+      });
+      if (sendResult.devMode && isProduction()) {
+        return res.status(503).json({ ok: false, error: "email-unconfigured", message: "سرویس ارسال ایمیل روی سرور تنظیم نشده است." });
+      }
+      const exposeDevCode = Boolean(sendResult.devMode && !isProduction());
+      return res.status(200).json({
+        ok: true,
+        email: targetEmail,
+        resetToken: resetToken,
+        devMode: exposeDevCode,
+        code: exposeDevCode ? code : undefined,
+        message: "کد بازیابی به ایمیل شما ارسال شد.",
+      });
+    }
+
+    if (action === "reset-password") {
+      const targetEmail = String(body.email || "").trim().toLowerCase();
+      const code = String(body.code || "").trim().replace(/\s+/g, "");
+      const resetToken = String(body.resetToken || "").trim();
+      const newPw = String(body.password || "");
+      if (!validEmail(targetEmail)) {
+        return res.status(400).json({ ok: false, error: "bad-email", message: "آدرس ایمیل نامعتبر است." });
+      }
+      if (!/^\d{6}$/.test(code)) {
+        return res.status(400).json({ ok: false, error: "bad-code", message: "کد بازیابی باید ۶ رقم باشد." });
+      }
+      if (newPw.length < 6) {
+        return res.status(400).json({ ok: false, error: "short-password", message: "رمز عبور جدید باید حداقل ۶ کاراکتر باشد." });
+      }
+
+      await initDb();
+      if (!pool) {
+        return res.status(503).json({ ok: false, error: "db-unavailable", message: "دیتابیس سرور در دسترس نیست." });
+      }
+      const guardRes = await pool.query(
+        `SELECT fails, window_start FROM public.chinifa_otp_guard WHERE email = $1 LIMIT 1`,
+        [targetEmail]
+      ).catch(() => ({ rows: [] }));
+      const gr = guardRes.rows[0];
+      if (gr && gr.fails >= OTP_GUARD_MAX && new Date(gr.window_start).getTime() > Date.now() - OTP_GUARD_WINDOW_MS) {
+        return res.status(429).json({ ok: false, error: "too-many-attempts", message: "تلاش‌های ناموفق زیاد بوده است؛ لطفاً ۱۵ دقیقه صبر کنید." });
+      }
+
+      const inputHash = codeHashFor(targetEmail, code);
+      const tokenCheck = verifyOtpToken(resetToken, targetEmail, inputHash);
+      if (tokenCheck.status === "expired") {
+        return res.status(400).json({ ok: false, error: "otp-expired", message: "کد بازیابی منقضی یا قبلاً استفاده شده است؛ دوباره درخواست دهید." });
+      }
+      if (tokenCheck.status !== "ok" || (tokenCheck.meta && tokenCheck.meta.purpose && tokenCheck.meta.purpose !== "reset")) {
+        await recordOtpGuardFail(targetEmail);
+        return res.status(400).json({ ok: false, error: "otp-mismatch", message: "کد بازیابی اشتباه است." });
+      }
+
+      const uChk = await pool.query(
+        `SELECT id, status FROM public.chinifa_users WHERE email = $1 LIMIT 1`,
+        [targetEmail]
+      );
+      if (!uChk.rows[0]) {
+        return res.status(404).json({ ok: false, error: "no-such-account", message: "حساب کاربری پیدا نشد." });
+      }
+      if (uChk.rows[0].status === "suspended") {
+        return res.status(403).json({ ok: false, error: "account-suspended", message: "حساب کاربری شما توسط مدیر مسدود شده است." });
+      }
+
+      const pwHash = hashPassword(newPw);
+      await pool.query(
+        `UPDATE public.chinifa_users SET password_hash = $2, updated_at = now() WHERE email = $1`,
+        [targetEmail, pwHash]
+      );
+      await clearOtpGuard(targetEmail);
+      otpCache.delete("pw:" + targetEmail);
+      return res.status(200).json({ ok: true, message: "رمز عبور با موفقیت تغییر یافت." });
+    }
+
+    // ----------------------------------------------------
+    // ۱۰. خروج از حساب: action=logout
     // ----------------------------------------------------
     if (action === "logout") {
       return res.status(200).json({ ok: true, message: "خروج موفقیت‌آمیز بود." });

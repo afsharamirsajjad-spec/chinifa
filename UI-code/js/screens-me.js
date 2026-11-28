@@ -3,5 +3,4 @@
 {n:"book-marked",c:"#3E8EF7",label:t("wordMeanings"),value:g,a:"go",arg:{s:"lang",part:"mean"}},
 {n:"type",c:"#F59E0B",label:t("meTrad"),sub:t("meTradSub"),toggle:!0,on:!!a.tradOn,a:"toggleTrad"},
 {n:"languages",c:"#8B5CF6",label:t("appLanguage"),value:T.languages.native[a.ui],a:"go",arg:{s:"lang",part:"ui"}},
-{n:"message-circle",tone:"brand",label:t("chatWhatsApp"),sub:t(CC.isIOS?"chatWhatsAppSubIos":"chatWhatsAppSub"),a:"openUrl",arg:{url:T.support.whatsapp}},
 */
