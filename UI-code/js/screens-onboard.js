@@ -18,7 +18,7 @@ return '<div class="col au">'+
 }
 return '<div class="col au">'+
 '<div class="au-top">'+
-(u?'<button class="au-back" '+s("authMode",{m:"in"})+' aria-label="'+o(t("auBack"))+'">'+n("chevron-left",22)+"</button>":Store.state.bootstrapped&&App.stack.length?'<button class="au-back" '+s("back")+' aria-label="'+o(t("auBack"))+'">'+n("chevron-left",22)+"</button>":'<button class="au-skip" '+s("authSkip")+">"+o(t("auSkip"))+"</button>")+'</div>'+
+(u?'<button class="au-back" '+s("authMode",{m:"in"})+' aria-label="'+o(t("auBack"))+'">'+n("chevron-left",22)+"</button>":(window.Sync&&Sync.state&&Sync.state.suspended||"1"===localStorage.getItem("chinifa_suspended"))?"":Store.state.bootstrapped&&App.stack.length?'<button class="au-back" '+s("back")+' aria-label="'+o(t("auBack"))+'">'+n("chevron-left",22)+"</button>":'<button class="au-skip" '+s("authSkip")+">"+o(t("auSkip"))+"</button>")+'</div>'+
 '<div class="au-body">'+
 '<div class="au-hero"><img class="au-hero__img" src="art/mascot/onb-hi.webp" alt="chinifa" width="84" height="84"><div class="au-title">'+o(u?t("auTitleNew"):t("auTitleIn"))+'</div><div class="au-sub">'+o(u?t("auEmailWhy"):"برای ذخیره پیشرفت، دسترسی به واژگان و همگام‌سازی")+'</div></div>'+
 '<div class="au-card">'+

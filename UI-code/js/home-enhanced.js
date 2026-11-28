@@ -385,10 +385,19 @@
 
   function getCurrentCourse() {
     try {
-      return localStorage.getItem('chinifa_current_course') || 'hsk1';
-    } catch(e) {
-      return 'hsk1';
-    }
+      var st = window.Store && Store.state;
+      if (st && st.currentCourse && /^hsk[1-5]$/.test(st.currentCourse)) return st.currentCourse;
+      if (st && st.level) {
+        var m = /(\d)/.exec(String(st.level));
+        if (m) {
+          var lv = Math.min(5, Math.max(1, Number(m[1]) || 1));
+          return 'hsk' + lv;
+        }
+      }
+      var saved = localStorage.getItem('chinifa_current_course');
+      if (saved && /^hsk[1-5]$/.test(saved)) return saved;
+    } catch(e) {}
+    return 'hsk1';
   }
 
   function getStations() {
@@ -403,7 +412,32 @@
   // ۱. رندر نقشه هوم (Home Roadmap HTML)
   // بدون هیچ‌گونه onclick درون‌خطی برای سازگاری کامل با CSP
   // ════════════════════════════════════════════════════════════
-    function isProUser() {
+  function isSuspendedAccount() {
+    try {
+      if (window.Sync && Sync.state && Sync.state.suspended) return true;
+      if (localStorage.getItem('chinifa_suspended') === '1') return true;
+      var au = localStorage.getItem('chinifa_auth_user');
+      if (au) {
+        var u = JSON.parse(au);
+        if (u && u.status === 'suspended') return true;
+      }
+    } catch(e) {}
+    return false;
+  }
+
+  function isUserSignedIn() {
+    if (isSuspendedAccount()) return false;
+    try {
+      if (window.Pay && typeof window.Pay.isSignedIn === 'function') return window.Pay.isSignedIn();
+      if (window.Sync && Sync.state && Sync.state.signedIn) return true;
+      if (window.Store && Store.state && Store.state.signedIn) return true;
+      if (localStorage.getItem('chinifa.token') || localStorage.getItem('chinifa_auth_token')) return true;
+    } catch(e) {}
+    return false;
+  }
+
+  function isProUser() {
+    if (isSuspendedAccount()) return false;
     try {
       if (localStorage.getItem('chinifa_pro') === 'true') return true;
       var authUser = localStorage.getItem('chinifa_auth_user');
@@ -421,6 +455,12 @@
     return false;
   }
 
+  function getHomeStateSig() {
+    var cp = (window.Store && Store.state && Store.state.courseProgress) ? JSON.stringify(Store.state.courseProgress) : '';
+    var st = (window.Store && Store.state && Store.state.streak) || 0;
+    return getCurrentCourse() + '|' + (isSuspendedAccount() ? 'S' : 'A') + '|' + (isUserSignedIn() ? '1' : '0') + '|' + (isProUser() ? '1' : '0') + '|' + st + '|' + cp;
+  }
+
   function isCourseLocked(courseId) {
     // ناوبری و جابجایی بین تمام دوره‌ها برای همه باز است
     return false;
@@ -428,21 +468,22 @@
 
   // توابع اعتبارسنجی باز بودن و تکمیل دروس
   function isLessonUnlocked(lessonIdx) {
+    if (isSuspendedAccount()) return false;
     var curCourse = getCurrentCourse();
-    // در HSK 1: درس مقدمه و درس اول باز است، بقیه پس از تکمیل درس قبلی یا با اشتراک ویژه
-    if (curCourse === 'hsk1') {
-      if (lessonIdx === 'lesson0' || lessonIdx === 0 || lessonIdx === '0' || lessonIdx === 1 || lessonIdx === '1') return true;
-      var num = Number(lessonIdx);
-      if (isNaN(num) || num <= 1) return true;
-      return isLessonCompleted(num - 1) || isProUser();
+    var signedIn = isUserSignedIn();
+    if (!signedIn) {
+      // قبل از ورود به حساب کاربری: فقط درس صفر (مقدمه الفبا) و درس ۱ (HSK 1) باز است
+      if (curCourse === 'hsk1' && (lessonIdx === 'lesson0' || lessonIdx === 0 || lessonIdx === '0')) {
+        return true;
+      }
+      return false;
     }
-    // در HSK 2، HSK 3، HSK 4 و HSK 5: درس اول (idx 0) برای همه کاملاً باز و رایگان است!
-    if (lessonIdx === 0 || lessonIdx === '0') return true;
-    // درس دوم به بعد (idx > 0) نیازمند اشتراک ویژه است
-    if (!isProUser()) return false;
-    var num = Number(lessonIdx);
-    if (isNaN(num) || num <= 1) return true;
-    return isLessonCompleted(num - 1) || isProUser();
+    // پس از ورود به حساب کاربری: تمامی درس‌های HSK 1 به طور کامل باز هستند
+    if (curCourse === 'hsk1') {
+      return true;
+    }
+    // سایر دوره‌ها (HSK 2 تا HSK 5) نیازمند خرید اشتراک PRO هستند
+    return isProUser();
   }
 
   function isLessonCompleted(lessonIdx) {
@@ -472,15 +513,15 @@
 
   function renderHomeRoadmapHTML() {
     var h = '';
-    h += '<div class="kan-home-roadmap">';
+    h += '<div class="kan-home-roadmap" data-sig="' + getHomeStateSig().replace(/"/g, '&quot;') + '">';
 
     // نوار هدر بالای هوم
-    var curStreak = (w.Store && w.Store.state && w.Store.state.streak) ? w.Store.state.streak : 1;
+    var curStreak = (w.Store && w.Store.state && typeof w.Store.state.streak === 'number') ? w.Store.state.streak : 0;
     h += '  <div class="kan-home-top-bar">';
     h += '    <div class="kan-chip-cluster">';
-    h += '      <button class="kan-chip-btn kan-chip-streak" data-act="go" data-arg=\'{"s":"myProgress"}\' type="button" aria-label="پیشرفت من">';
+    h += '      <button class="kan-chip-btn kan-chip-streak" data-act="go" data-arg=\'{"s":"week"}\' type="button" aria-label="عملکرد ماهانه">';
     h += '        <img src="' + BASE + 'icon_flame_3d.webp" class="kan-chip-icon" alt="Streak" style="width:20px;height:20px;margin-left:4px;">';
-    h += '        <span>پیشرفت</span>';
+    h += '        <span>زنجیره</span>';
     h += '        <span class="kan-streak-badge">' + (w.toFaDigits ? w.toFaDigits(curStreak) : curStreak) + '</span>';
     h += '      </button>';
     h += '    </div>';
@@ -498,10 +539,10 @@
       var courseFaName = curCourse === 'hsk5' ? 'سطح ۵ (HSK 5)' : (curCourse === 'hsk4' ? 'سطح ۴ (HSK 4)' : (curCourse === 'hsk3' ? 'سطح ۳ (HSK 3)' : 'سطح ۲ (HSK 2)'));
       h += '  <div class="kan-pro-roadmap-banner" data-act="openProPaywall">';
       h += '    <div class="kan-pro-banner-content">';
-      h += '      <span class="kan-pro-banner-crown">🎁</span>';
+      h += '      <span class="kan-pro-banner-crown">👑</span>';
       h += '      <div class="kan-pro-banner-text">';
-      h += '        <div class="kan-pro-banner-title">درس اول ' + courseFaName + ' رایگان است!</div>';
-      h += '        <div class="kan-pro-banner-sub">برای باز شدن درس‌های ۲ تا ۱۵، اشتراک ویژه را در سایت تهیه کنید</div>';
+      h += '        <div class="kan-pro-banner-title">درس‌های ' + courseFaName + ' ویژه PRO است</div>';
+      h += '        <div class="kan-pro-banner-sub">برای باز شدن تمام درس‌های HSK 2 تا HSK 5 اشتراک ویژه تهیه کنید</div>';
       h += '      </div>';
       h += '    </div>';
       h += '    <button class="kan-pro-banner-action-btn" type="button">خرید در سایت</button>';
@@ -681,7 +722,20 @@
 
   // تابع باز کردن درس
   w.kanOpenLesson = function(idx, customKey) {
+    if (isSuspendedAccount()) {
+      if (w.UI && w.UI.toast) w.UI.toast('حساب کاربری شما توسط مدیر مسدود شده است.');
+      if (w.App && typeof w.App.go === 'function') w.App.go('auth', { replace: true });
+      return;
+    }
     var curCourse = getCurrentCourse();
+    if (!isLessonUnlocked(idx)) {
+      if (!isUserSignedIn()) {
+        w.kanOpenLoginPrompt();
+        return;
+      }
+      w.kanOpenProPaywall(curCourse, Number(idx) || 0);
+      return;
+    }
     if (curCourse === 'hsk1' && (idx === 'lesson0' || customKey === 'lesson0' || idx === -1 || idx === '-1')) {
       if (w.UnitSystem && typeof w.UnitSystem.openUnit === 'function') {
         w.UnitSystem.openUnit('hsk1', 0, 'lesson0');
@@ -695,11 +749,6 @@
     var numIdx = Number(idx);
     if (isNaN(numIdx)) numIdx = 0;
 
-    // در سطوح HSK 2 به بالا: درس اول (idx 0) کاملاً رایگان است! درس دوم به بعد نیازمند اشتراک است
-    if ((curCourse === 'hsk2' || curCourse === 'hsk3' || curCourse === 'hsk4' || curCourse === 'hsk5') && numIdx > 0 && !isProUser()) {
-      w.kanOpenProPaywall(curCourse, numIdx);
-      return;
-    }
     if (w.UnitSystem && typeof w.UnitSystem.openUnit === 'function') {
       w.UnitSystem.openUnit(curCourse, numIdx, customKey);
       return;
@@ -707,6 +756,81 @@
     if (w.App && typeof w.App.go === 'function') {
       w.App.go('unit');
     }
+  };
+
+  // پنجره دعوت به ورود برای کاربران مهمان (زمانی که هنوز لاگین نکرده‌اند)
+  w.kanOpenLoginPrompt = function(lessonTitle) {
+    if (isSuspendedAccount()) {
+      if (w.UI && w.UI.toast) w.UI.toast('حساب کاربری شما توسط مدیر مسدود شده است.');
+      if (w.App && typeof w.App.go === 'function') {
+        w.App.v = w.App.v || {};
+        w.App.v.authError = 'حساب کاربری شما توسط مدیر مسدود شده است.';
+        w.App.go('auth', { replace: true });
+      }
+      return;
+    }
+    var existing = document.getElementById('kanLoginModal');
+    if (existing) existing.remove();
+    var existingPro = document.getElementById('kanProModal');
+    if (existingPro) existingPro.remove();
+
+    var titleHint = lessonTitle ? ('«' + lessonTitle + '»') : 'درس‌های بعدی';
+    var modal = document.createElement('div');
+    modal.id = 'kanLoginModal';
+    modal.className = 'kan-pro-modal-overlay';
+    modal.innerHTML =
+      '<div class="kan-pro-sheet">' +
+        '<button class="kan-pro-sheet-close" type="button" aria-label="بستن">✕</button>' +
+        '<div class="kan-pro-crown-header">' +
+          '<div class="kan-pro-crown-icon-big">🔐</div>' +
+          '<h2 class="kan-pro-title">برای ادامه وارد حساب شوید</h2>' +
+          '<p class="kan-pro-sub">برای باز کردن ' + titleHint + ' لطفاً وارد حساب کاربری خود شوید یا ثبت‌نام کنید.</p>' +
+        '</div>' +
+        '<div style="background:#ECFDF5;border:1.5px solid #A7F3D0;border-radius:18px;padding:15px 17px;margin-bottom:18px;text-align:right;">' +
+          '<div style="font-size:13.5px;font-weight:900;color:#065F46;margin-bottom:6px;display:flex;align-items:center;gap:8px;">' +
+            '<span>🎁</span>' +
+            '<span>با ورود به حساب کاربری چه چیزی باز می‌شود؟</span>' +
+          '</div>' +
+          '<div style="font-size:12.5px;color:#047857;line-height:1.8;">' +
+            '• تمام ۱۵ درس دوره <b>HSK 1</b> به صورت کامل و رایگان برایتان باز می‌شود.<br>' +
+            '• پیشرفت، زنجیره مطالعه و واژه‌هایتان در حساب شما ذخیره می‌شود.' +
+          '</div>' +
+        '</div>' +
+        '<button class="kan-pro-cta-btn" id="kanBtnGoLoginNow" type="button" style="background:linear-gradient(135deg, #059669 0%, #10B981 100%);display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 24px rgba(5,150,105,0.35);">' +
+          '<span>👤</span>' +
+          '<span>ورود به حساب کاربری / ثبت‌نام</span>' +
+        '</button>' +
+        '<button id="kanBtnCloseLoginPrompt" type="button" style="width:100%;height:42px;background:transparent;color:#64748B;border:none;font-size:13px;font-weight:800;cursor:pointer;margin-top:8px;font-family:inherit;">' +
+          'بازگشت به درس اول' +
+        '</button>' +
+      '</div>';
+
+    document.body.appendChild(modal);
+
+    function closeLoginModal() {
+      document.removeEventListener('keydown', onLoginEsc);
+      if (modal && modal.parentNode) modal.remove();
+    }
+    function onLoginEsc(ev) {
+      if (ev.key === 'Escape') closeLoginModal();
+    }
+    document.addEventListener('keydown', onLoginEsc);
+
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal || e.target.closest('.kan-pro-sheet-close') || e.target.closest('#kanBtnCloseLoginPrompt')) {
+        closeLoginModal();
+        return;
+      }
+      if (e.target.closest('#kanBtnGoLoginNow')) {
+        closeLoginModal();
+        if (w.App && typeof w.App.go === 'function') {
+          w.App.v = w.App.v || {};
+          w.App.v.authMode = 'in';
+          w.App.v.authError = '';
+          w.App.go('auth');
+        }
+      }
+    });
   };
 
   // ════════════════════════════════════════════════════════════
@@ -750,7 +874,7 @@
         '<div class="kan-pro-crown-header">' +
           '<div class="kan-pro-crown-icon-big">👑</div>' +
           '<h2 class="kan-pro-title">اشتراک ویژه chinifa PRO</h2>' +
-          '<p class="kan-pro-sub">درس اول ' + targetName + ' کاملاً <b>رایگان</b> است! برای دسترسی به درس‌های ۲ تا ۱۵، لطفاً اشتراک را از وب‌سایت chinifarsi تهیه کنید.</p>' +
+          '<p class="kan-pro-sub">تمامی درس‌های ' + targetName + ' ویژه اشتراک <b>PRO</b> است! برای باز شدن کامل دوره‌های HSK 2 تا HSK 5، لطفاً اشتراک را از وب‌سایت chinifarsi تهیه کنید.</p>' +
         '</div>' +
 
         '<div style="background:#F0FDF4;border:1.5px solid #BBF7D0;border-radius:18px;padding:16px 18px;margin-bottom:16px;text-align:right;">' +
@@ -792,7 +916,7 @@
         '</button>' +
 
         '<button id="kanBtnTryFreeLesson1" type="button" style="width:100%;height:40px;background:transparent;color:#059669;border:none;font-size:12.5px;font-weight:800;cursor:pointer;margin-top:6px;font-family:inherit;">' +
-          '← بازگشت و شروع درس اول (رایگان)' +
+          '← بازگشت به دوره رایگان HSK 1' +
         '</button>' +
       '</div>';
 
@@ -842,12 +966,12 @@
         return;
       }
 
-      // کلیک روی درس ۱ رایگان
+      // کلیک روی بازگشت به HSK 1
       var freeBtn = e.target.closest('#kanBtnTryFreeLesson1');
       if (freeBtn) {
         closeProModal();
-        if (typeof w.kanOpenLesson === 'function') {
-          w.kanOpenLesson(0);
+        if (typeof w.kanSelectCourseLevel === 'function') {
+          w.kanSelectCourseLevel('hsk1');
         }
         return;
       }
@@ -890,7 +1014,7 @@
               '<div class="kan-level-card-info">' +
                 '<div class="kan-level-card-name-row">' +
                   '<span class="kan-level-card-name">سطح ۲: متوسط مقدماتی (HSK 2)</span>' +
-                  (!isPro ? '<span class="kan-level-tag-free">درس ۱ رایگان</span>' : '<span class="kan-level-tag-unlocked">👑 PRO فعال</span>') +
+                  (!isPro ? '<span class="kan-level-tag-free" style="background:#FEF3C7;color:#B45309;">🔒 نیاز به PRO</span>' : '<span class="kan-level-tag-unlocked">👑 PRO فعال</span>') +
                 '</div>' +
                 '<div class="kan-level-card-sub">۱۵ درس · ۳۰۰ واژه · سفر، کار، احساسات و گرامر</div>' +
               '</div>' +
@@ -904,7 +1028,7 @@
               '<div class="kan-level-card-info">' +
                 '<div class="kan-level-card-name-row">' +
                   '<span class="kan-level-card-name">سطح ۳: متوسط (HSK 3)</span>' +
-                  (!isPro ? '<span class="kan-level-tag-free">درس ۱ رایگان</span>' : '<span class="kan-level-tag-unlocked">👑 PRO فعال</span>') +
+                  (!isPro ? '<span class="kan-level-tag-free" style="background:#FEF3C7;color:#B45309;">🔒 نیاز به PRO</span>' : '<span class="kan-level-tag-unlocked">👑 PRO فعال</span>') +
                 '</div>' +
                 '<div class="kan-level-card-sub">۱۵ درس · ۶۰۰ واژه · متون، گرامرهای پیشرفته و مکالمه</div>' +
               '</div>' +
@@ -918,7 +1042,7 @@
               '<div class="kan-level-card-info">' +
                 '<div class="kan-level-card-name-row">' +
                   '<span class="kan-level-card-name">سطح ۴: پیشرفته و کاری (HSK 4)</span>' +
-                  (!isPro ? '<span class="kan-level-tag-free">درس ۱ رایگان</span>' : '<span class="kan-level-tag-unlocked">👑 PRO فعال</span>') +
+                  (!isPro ? '<span class="kan-level-tag-free" style="background:#FEF3C7;color:#B45309;">🔒 نیاز به PRO</span>' : '<span class="kan-level-tag-unlocked">👑 PRO فعال</span>') +
                 '</div>' +
                 '<div class="kan-level-card-sub">۱۵ درس · ۶۰۰ واژه · جامعه، فناوری، مدیریت و آزمون HSK 4</div>' +
               '</div>' +
@@ -932,7 +1056,7 @@
               '<div class="kan-level-card-info">' +
                 '<div class="kan-level-card-name-row">' +
                   '<span class="kan-level-card-name">سطح ۵: فوق‌پیشرفته و تخصصی (HSK 5)</span>' +
-                  (!isPro ? '<span class="kan-level-tag-free">درس ۱ رایگان</span>' : '<span class="kan-level-tag-unlocked">👑 PRO فعال</span>') +
+                  (!isPro ? '<span class="kan-level-tag-free" style="background:#FEF3C7;color:#B45309;">🔒 نیاز به PRO</span>' : '<span class="kan-level-tag-unlocked">👑 PRO فعال</span>') +
                 '</div>' +
                 '<div class="kan-level-card-sub">۱۵ درس · ۱۳۰۰ واژه · تحلیل ادبی، بوم‌شناسی، تجارت و تسلط جامع</div>' +
               '</div>' +
@@ -961,9 +1085,16 @@
   };
 
   w.renderEnhancedHome = function() {
+    if (w.App && w.App.screen !== 'home') {
+      if (typeof w.App.rerender === 'function') {
+        try { w.App.rerender(); } catch(e) {}
+      }
+      return;
+    }
     var host = document.getElementById('screen-host');
     if (host) {
       host.innerHTML = getHomeHTML();
+      host.setAttribute('data-screen', 'home');
       host.scrollTop = 0;
     }
     var tabbar = document.getElementById('tabbar');
@@ -975,10 +1106,11 @@
   w.kanSelectCourseLevel = function(level) {
     var modal = document.getElementById('kanLevelModal');
     if (modal) modal.remove();
+    var lvlLabel = level === 'hsk5' ? 'HSK 5' : (level === 'hsk4' ? 'HSK 4' : (level === 'hsk3' ? 'HSK 3' : (level === 'hsk2' ? 'HSK 2' : 'HSK 1')));
     try {
       localStorage.setItem('chinifa_current_course', level);
       if (w.Store && w.Store.set) {
-        w.Store.set({ currentCourse: level });
+        w.Store.set({ currentCourse: level, level: lvlLabel });
       }
     } catch(e) {}
 
@@ -988,7 +1120,7 @@
 
     w.renderEnhancedHome();
     if (w.UI && w.UI.toast) {
-      w.UI.toast('دوره آموزشی به ' + (level === 'hsk5' ? 'HSK 5' : (level === 'hsk4' ? 'HSK 4' : (level === 'hsk3' ? 'HSK 3' : (level === 'hsk2' ? 'HSK 2' : 'HSK 1')))) + ' تغییر یافت.');
+      w.UI.toast('دوره آموزشی به ' + lvlLabel + ' تغییر یافت.');
     }
   };
 
@@ -1012,30 +1144,36 @@
       if (lessonIdx !== null && lessonIdx !== undefined) {
         e.preventDefault();
         e.stopPropagation();
+        var numFa = lessonEl.getAttribute('data-lesson-num') || ('درس ' + (parseInt(lessonIdx, 10) + 1));
         if (lessonIdx === "lesson0") {
-          w.kanOpenLesson("lesson0");
+          if (isLessonUnlocked("lesson0")) {
+            w.kanOpenLesson("lesson0");
+          } else if (!isUserSignedIn()) {
+            w.kanOpenLoginPrompt(numFa);
+          } else {
+            w.kanOpenProPaywall(getCurrentCourse(), 0);
+          }
         } else {
           var num = parseInt(lessonIdx, 10);
           if (isLessonUnlocked(num)) {
             w.kanOpenLesson(num);
+          } else if (!isUserSignedIn()) {
+            w.kanOpenLoginPrompt(numFa);
           } else {
-            var numFa = lessonEl.getAttribute('data-lesson-num') || ('درس ' + (num + 1));
-            if (window.UI && UI.toast) {
-              UI.toast('«' + numFa + '» قفل است. لطفاً ابتدا درس قبلی را کامل کنید.');
-            }
+            w.kanOpenProPaywall(getCurrentCourse(), num);
           }
         }
         return;
       }
     }
 
-    // ۴. بررسی کلیک روی چیپ Streak / امروز
+    // ۴. بررسی کلیک روی چیپ Streak / عملکرد ماهانه
     var streakBtn = e.target.closest('.kan-chip-streak');
     if (streakBtn) {
       e.preventDefault();
       e.stopPropagation();
       if (w.App && typeof w.App.go === 'function') {
-        w.App.go('myProgress');
+        w.App.go('week');
       }
       return;
     }
@@ -1142,12 +1280,14 @@
         return getHomeHTML();
       },
       update: function(host) {
-        if (!host || !host.querySelector('.kan-home-roadmap')) {
+        if (w.App && w.App.screen !== 'home') {
           return false;
         }
-        var curChip = host.querySelector('.kan-level-chip');
-        var expected = getCurrentCourse() === 'hsk5' ? 'HSK 5' : (getCurrentCourse() === 'hsk4' ? 'HSK 4' : (getCurrentCourse() === 'hsk3' ? 'HSK 3' : (getCurrentCourse() === 'hsk2' ? 'HSK 2' : 'HSK 1')));
-        if (curChip && curChip.innerText.indexOf(expected) === -1) {
+        var rm = host && host.querySelector('.kan-home-roadmap');
+        if (!rm) {
+          return false;
+        }
+        if (rm.getAttribute('data-sig') !== getHomeStateSig()) {
           return false;
         }
         return true;

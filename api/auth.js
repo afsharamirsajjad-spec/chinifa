@@ -452,6 +452,18 @@ module.exports = async (req, res) => {
         });
       }
 
+      if (pool && (await initDb())) {
+        try {
+          const stChk = await pool.query(
+            `SELECT status FROM public.chinifa_users WHERE email = $1 LIMIT 1`,
+            [email]
+          );
+          if (stChk.rows[0] && stChk.rows[0].status === "suspended") {
+            return res.status(403).json({ error: "account-suspended", message: "حساب کاربری شما توسط مدیر مسدود شده است." });
+          }
+        } catch (e) {}
+      }
+
       const code = generateCode();
       const codeHash = codeHashFor(email, code);
       const expiresAt = now + 10 * 60 * 1000; // 10 minutes
@@ -1071,6 +1083,9 @@ module.exports = async (req, res) => {
             [user.id, user.email || ""]
           );
           if (uRes.rows[0]) {
+            if (uRes.rows[0].status === "suspended") {
+              return res.status(403).json({ ok: false, error: "account-suspended", message: "حساب کاربری شما توسط مدیر مسدود شده است." });
+            }
             pro = pro || isDbRowPro(uRes.rows[0]);
           }
         } catch (e) {

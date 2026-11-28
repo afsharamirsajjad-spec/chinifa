@@ -7346,7 +7346,26 @@ resolvePy: function(str) {
     openUnit: function(courseId, unitIdx, customKey) {
       courseId = courseId || "hsk1";
       unitIdx = unitIdx != null ? unitIdx : 0;
-      var key = (customKey === "lesson0" || courseId === "lesson0" || unitIdx === "lesson0" || unitIdx === -1) ? "lesson0" : (courseId + ":" + unitIdx);
+      var isLesson0 = (customKey === "lesson0" || courseId === "lesson0" || unitIdx === "lesson0" || unitIdx === -1);
+      var lockCourse = (courseId === "lesson0") ? "hsk1" : courseId;
+      var lockIdx = isLesson0 ? "lesson0" : Number(unitIdx || 0);
+      if (window.Pay && typeof Pay.lessonLocked === "function" && Pay.lessonLocked(lockCourse, lockIdx)) {
+        if ((window.Billing && Billing.isSuspended && Billing.isSuspended()) || localStorage.getItem("chinifa_suspended") === "1") {
+          if (window.UI && UI.toast) UI.toast("حساب کاربری شما توسط مدیر مسدود شده است.");
+          if (window.App && App.go) App.go("auth", { replace: true });
+          return;
+        }
+        if (Pay.isSignedIn && !Pay.isSignedIn()) {
+          if (window.kanOpenLoginPrompt) window.kanOpenLoginPrompt();
+          else if (window.App && App.go) App.go("auth");
+          return;
+        }
+        if (window.kanOpenProPaywall) {
+          window.kanOpenProPaywall(lockCourse, lockIdx);
+          return;
+        }
+      }
+      var key = isLesson0 ? "lesson0" : (courseId + ":" + unitIdx);
       var unit = UnitSystem.UNITS[key];
 
       UnitSystem.runner.unitKey = key;

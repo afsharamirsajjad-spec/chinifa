@@ -75,6 +75,7 @@ function parseBody(req) {
 
 function isDbRowPro(row) {
   if (!row) return false;
+  if (row.status === "suspended") return false;
   if (row.status === "vip") return true;
   if (!row.is_pro) return false;
   if (!row.pro_expires_at) return true;

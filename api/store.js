@@ -47,6 +47,9 @@ function sanitizeSnapshotForDb(raw) {
 }
 
 function deriveLevelFromSnapshot(snapshot) {
+  const cc = String(snapshot.currentCourse || "").toLowerCase();
+  const cm = /^hsk(\d)$/.exec(cc);
+  if (cm) return "HSK " + cm[1];
   if (snapshot.level) return String(snapshot.level).slice(0, 32);
   const deck = String(snapshot.studyingDeck || "").toLowerCase();
   const m = /^hsk(\d)$/.exec(deck);
@@ -54,39 +57,37 @@ function deriveLevelFromSnapshot(snapshot) {
   return "HSK 1";
 }
 
-// Fields the admin sets from the panel must survive app pushes, otherwise the
-// next sync silently reverts them ("admin edited XP but it changed back").
-//   - xp / xpBonus: admin-owned, always keep the stored value.
-//   - streak: keep the stored value while it is higher than what the app sends
-//     (an admin raise sticks; the app's own growth still flows through).
-//   - level / name / courseProgress: stick for 10 minutes after an admin edit
-//     (curVal.adminAt), long enough for the app to pull them; afterwards the
-//     app owns them again so resets like startOver keep working.
+// Fields the admin sets from the panel must survive app pushes until the phone
+// pulls and acknowledges `adminSeq`, allowing both increases AND decreases.
 function applyAdminProtectedFields(prev, snap) {
   if (!prev || typeof prev !== "object") return snap;
-  if (prev.xpBonus != null) snap.xpBonus = Math.max(0, Number(prev.xpBonus) || 0);
-  if (prev.xp != null) snap.xp = Math.max(0, Number(prev.xp) || 0);
-  if ((Number(prev.streak) || 0) > (Number(snap.streak) || 0)) {
-    snap.streak = Number(prev.streak) || 0;
-    // Keep the most recent activity day so the app's streak merge honors the raised value.
-    const ls = [snap.lastStudy, prev.lastStudy]
-      .filter((x) => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x))
-      .sort()
-      .pop();
-    if (ls) snap.lastStudy = ls;
-  }
-  const adminAt = Number(prev.adminAt) || 0;
-  if (adminAt && Date.now() - adminAt < 10 * 60 * 1000) {
+  const prevSeq = Number(prev.adminSeq) || 0;
+  const snapSeq = Number(snap.adminSeq) || 0;
+  if (prevSeq > snapSeq) {
+    snap.adminSeq = prevSeq;
+    if (prev.adminAt) snap.adminAt = prev.adminAt;
+    if (prev.xpBonus != null) snap.xpBonus = Number(prev.xpBonus) || 0;
+    if (prev.xp != null) snap.xp = Math.max(0, Number(prev.xp) || 0);
+    if (prev.adminXp != null) snap.adminXp = Math.max(0, Number(prev.adminXp) || 0);
+    if (prev.streak != null) {
+      snap.streak = Math.max(0, Number(prev.streak) || 0);
+      snap.lastStudy = snap.streak > 0 ? (prev.lastStudy || snap.lastStudy || null) : null;
+    }
     if (prev.level) snap.level = String(prev.level).slice(0, 32);
+    if (prev.currentCourse) snap.currentCourse = String(prev.currentCourse).slice(0, 16);
     if (prev.name) snap.name = String(prev.name).slice(0, 80);
     if (prev.courseProgress && typeof prev.courseProgress === "object") {
-      const cp = snap.courseProgress && typeof snap.courseProgress === "object" ? snap.courseProgress : {};
-      Object.keys(prev.courseProgress).forEach((k) => {
-        cp[k] = Math.max(Number(cp[k]) || 0, Number(prev.courseProgress[k]) || 0);
-      });
-      snap.courseProgress = cp;
+      snap.courseProgress = prev.courseProgress;
     }
+    if (prev.unitProgs && typeof prev.unitProgs === "object") {
+      snap.unitProgs = prev.unitProgs;
+    } else if (prev.adminAt) {
+      delete snap.unitProgs;
+    }
+    return snap;
   }
+  if (prevSeq > 0) snap.adminSeq = Math.max(prevSeq, snapSeq);
+  if (snap.xpBonus == null && prev.xpBonus != null) snap.xpBonus = Number(prev.xpBonus) || 0;
   return snap;
 }
 

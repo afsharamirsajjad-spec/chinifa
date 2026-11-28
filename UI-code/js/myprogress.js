@@ -50,7 +50,7 @@
         useWeek:pWords.filter(function(t){return t>l;}).length,
         due:(Store.dueToday&&Store.dueToday().length)?Store.dueToday().length:0,
         learned:saved.filter(function(t){return t.learned;}).length,
-        streak:Number(a.streak)||1,
+        streak:Number(a.streak)||0,
         perDay:(y=Date.now()-28*i,k=saved.filter(function(t){return(t.addedAt||0)>y;}).length,z=saved.reduce(function(t,e){return e.addedAt&&(!t||e.addedAt<t)?e.addedAt:t;},0),w=Math.max(1,Math.min(28,Math.ceil((Date.now()-Math.max(z||0,y))/i))),k?Math.max(1,Math.round(k/w)):0),
         listN:f,
         known:knownWordsCount,

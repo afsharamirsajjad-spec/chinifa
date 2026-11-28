@@ -768,8 +768,8 @@ async function syncUserStatusToDb(u){
     id: u.id,
     email: u.email,
     status: u.status,
-    role: u.role || (u.status === "vip" ? "vip" : "user"),
-    isPro: u.status === "vip" || u.role === "vip"
+    role: u.status === "suspended" ? "user" : (u.role || (u.status === "vip" ? "vip" : "user")),
+    isPro: u.status !== "suspended" && (u.status === "vip" || u.role === "vip")
   });
 }
 

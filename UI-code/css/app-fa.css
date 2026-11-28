@@ -3637,7 +3637,21 @@ button, input, select, textarea,
 .dialog,
 .modal,
 .pp-dlg,
-.ac-new {
+.ac-new,
+.vb-dlg {
+  z-index: 805 !important;
+  pointer-events: auto !important;
+}
+
+/* هر فرزند مستقیم لایه (غیر از اسکریم) همیشه بالای اسکریم و قابل کلیک است
+   — قبلاً دیالوگ تأیید (.vb-dlg) بدون z-index زیر اسکریم (z:801) می‌نشست و
+   کل پنجره کدر به نظر می‌رسید و ضربه‌ها به اسکریم (لغو) می‌خورد */
+.layer > .scrim {
+  z-index: 801 !important;
+  pointer-events: auto !important;
+}
+
+.layer > *:not(.scrim) {
   z-index: 805 !important;
   pointer-events: auto !important;
 }

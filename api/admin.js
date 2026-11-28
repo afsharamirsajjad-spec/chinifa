@@ -23,6 +23,26 @@ function adminSecret() {
   return crypto.createHash("sha256").update("chinifa-admin-v2:" + getSessionSecret()).digest("hex");
 }
 
+function tehranDateKey() {
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Tehran",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+  } catch (e) {
+    return new Date().toISOString().slice(0, 10);
+  }
+}
+
+function levelToCourseId(lvl) {
+  const m = /(\d)/.exec(String(lvl || ""));
+  if (!m) return "hsk1";
+  const n = Math.min(5, Math.max(1, Number(m[1]) || 1));
+  return "hsk" + n;
+}
+
 // XP the app itself computes from the user's store snapshot (same formula as
 // Journey.xp() on the client). Admin-set `xpBonus` is added on top by the app.
 function computeAppXp(st) {
@@ -223,10 +243,13 @@ module.exports = async (req, res) => {
         });
         const cpTotal = Object.keys(cp).reduce((sum, k) => sum + (Number(cp[k]) || 0), 0);
         const currentLesson = Math.max(cpTotal, unitDoneCount, highestUnitReached);
-        const isPro = isDbRowPro(row);
-        const status = row.status === "suspended" ? "suspended" : (isPro ? "vip" : "active");
-        const appXp = computeAppXp(st) + Math.max(0, Number(st.xpBonus) || 0);
-        const xp = Math.max(Number(st.xp) || 0, appXp, words * 10 + currentLesson * 50);
+        const isSuspended = row.status === "suspended";
+        const isPro = !isSuspended && isDbRowPro(row);
+        const status = isSuspended ? "suspended" : (isPro ? "vip" : "active");
+        const computedAppXp = computeAppXp(st);
+        const xp = (st.adminSeq || st.xpBonus != null || st.adminXp != null || computedAppXp > 0)
+          ? Math.max(0, computedAppXp + (Number(st.xpBonus) || 0))
+          : Math.max(0, Number(st.xp) || 0, words * 10 + currentLesson * 50);
         const lastIso = row.store_updated_at || row.updated_at || row.created_at || null;
         return {
           id: row.id,
@@ -261,10 +284,14 @@ module.exports = async (req, res) => {
       if (!id && !email) return res.status(400).json({ ok: false, error: "missing-user" });
 
       const status = ["active", "vip", "suspended"].includes(String(body.status)) ? String(body.status) : "active";
-      const role = ["user", "vip", "moderator", "admin"].includes(String(body.role)) ? String(body.role) : (status === "vip" ? "vip" : "user");
-      const isPro = status === "vip" || role === "vip" || body.isPro === true;
-      const level = body.level ? String(body.level) : "HSK 1";
-      const name = body.name ? String(body.name) : (email ? email.split("@")[0] : "کاربر");
+      const role = status === "suspended"
+        ? "user"
+        : (["user", "vip", "moderator", "admin"].includes(String(body.role)) ? String(body.role) : (status === "vip" ? "vip" : "user"));
+      const isPro = status !== "suspended" && (status === "vip" || role === "vip" || body.isPro === true);
+      const rawLevel = body.level ? String(body.level).trim() : "";
+      const rawName = body.name ? String(body.name).trim() : "";
+      const insLevel = rawLevel || "HSK 1";
+      const insName = rawName || (email ? email.split("@")[0] : "کاربر");
 
       const upd = await pool.query(
         `UPDATE public.chinifa_users
@@ -281,8 +308,8 @@ module.exports = async (req, res) => {
              END,
              updated_at = now()
          WHERE ($1 <> '' AND id = $1) OR ($2 <> '' AND email = $2)
-         RETURNING id, email, status, role, is_pro`,
-        [id, email, status, role, isPro, level, name]
+         RETURNING id, email, status, role, is_pro, hsk_level, full_name`,
+        [id, email, status, role, isPro, rawLevel, rawName]
       );
 
       if (upd.rows.length === 0) {
@@ -299,13 +326,19 @@ module.exports = async (req, res) => {
              hsk_level = EXCLUDED.hsk_level,
              full_name = EXCLUDED.full_name,
              updated_at = now()`,
-          [id, email, name, level, status, role, isPro]
+          [id, email, insName, insLevel, status, role, isPro]
         );
       }
 
       const targetId = (upd.rows[0] && upd.rows[0].id) || id;
       const targetEmail = (upd.rows[0] && upd.rows[0].email) || email;
-      if (body.streak !== undefined || body.xp !== undefined || body.currentLesson !== undefined) {
+      if (
+        body.streak !== undefined ||
+        body.xp !== undefined ||
+        body.currentLesson !== undefined ||
+        rawLevel ||
+        rawName
+      ) {
         try {
           const kvRes = await pool.query(
             `SELECT user_id, value FROM public.chinifa_kv_store WHERE user_id = $1 OR ($2 <> '' AND email = $2)
@@ -315,29 +348,46 @@ module.exports = async (req, res) => {
           const curVal = (kvRes.rows[0] && kvRes.rows[0].value && typeof kvRes.rows[0].value === "object")
             ? kvRes.rows[0].value
             : {};
-          curVal.level = level;
-          curVal.name = name;
-          // Stamp the edit time; api/store.js keeps level/name/courseProgress
-          // authoritative for a short window so app pushes can't instantly revert them.
+          if (rawLevel) {
+            curVal.level = rawLevel;
+            curVal.currentCourse = levelToCourseId(rawLevel);
+          }
+          if (rawName) curVal.name = rawName;
           curVal.adminAt = Date.now();
+          curVal.adminSeq = (Number(curVal.adminSeq) || 0) + 1;
           if (body.streak !== undefined) {
-            curVal.streak = Math.max(0, Number(body.streak) || 0);
-            // Anchor the streak to today so the app's streak merge honors the raised value.
-            if (curVal.streak > 0) {
-              curVal.lastStudy = new Date().toISOString().slice(0, 10);
+            const nextStreak = Math.max(0, Math.round(Number(body.streak) || 0));
+            curVal.streak = nextStreak;
+            if (nextStreak > 0) {
+              curVal.lastStudy = tehranDateKey();
+            } else {
+              curVal.lastStudy = null;
             }
           }
           if (body.xp !== undefined) {
-            // Admin types the desired TOTAL XP; store a bonus so the app's own
-            // computed XP (Journey.xp()) reaches that number on the client.
-            const targetXp = Math.max(0, Number(body.xp) || 0);
+            // Admin types the desired TOTAL XP (increase OR decrease). Store a
+            // signed xpBonus relative to computeAppXp so any target (even 0) sticks.
+            const targetXp = Math.max(0, Math.round(Number(body.xp) || 0));
             const curAppXp = computeAppXp(curVal);
-            curVal.xpBonus = Math.max(0, targetXp - curAppXp);
+            curVal.xpBonus = targetXp - curAppXp;
             curVal.xp = targetXp;
+            curVal.adminXp = targetXp;
           }
           if (body.currentLesson !== undefined) {
+            const targetLesson = Math.max(0, Math.round(Number(body.currentLesson) || 0));
+            const activeCourse = curVal.currentCourse || levelToCourseId(curVal.level || (upd.rows[0] && upd.rows[0].hsk_level));
             curVal.courseProgress = curVal.courseProgress && typeof curVal.courseProgress === "object" ? curVal.courseProgress : {};
-            curVal.courseProgress.hsk1 = Math.max(0, Number(body.currentLesson) || 0);
+            curVal.courseProgress[activeCourse] = targetLesson;
+            if (curVal.unitProgs && typeof curVal.unitProgs === "object") {
+              Object.keys(curVal.unitProgs).forEach((uk) => {
+                const um = /^([a-z]+\d+):(\d+)$/.exec(uk);
+                if (um && um[1] === activeCourse && Number(um[2]) >= targetLesson) {
+                  delete curVal.unitProgs[uk];
+                } else if (uk === "lesson0" && activeCourse === "hsk1" && targetLesson === 0) {
+                  delete curVal.unitProgs[uk];
+                }
+              });
+            }
           }
           if (kvRes.rows[0]) {
             // Some accounts carry more than one KV row (legacy ids); update them

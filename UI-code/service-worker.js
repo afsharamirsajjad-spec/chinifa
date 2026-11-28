@@ -1,11 +1,11 @@
-var CACHE = "chinifa-va5e9f4a6-472e2a13";
+var CACHE = "chinifa-v84387231-fcef9ecb";
 var SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./css/chinifa-app.bundle.css?v=472e2a13",
+  "./css/chinifa-app.bundle.css?v=fcef9ecb",
   "./js/vendor/hanzi-writer.min.js",
-  "./js/chinifa-app.bundle.js?v=a5e9f4a6",
+  "./js/chinifa-app.bundle.js?v=84387231",
   "./icons/icon-108.png",
   "./icons/icon-192.png",
   "./art/splash_dragon_mascot.png",
