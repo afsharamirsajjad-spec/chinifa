@@ -58,6 +58,70 @@
     var stimFa = stim.text_fa || "";
     var feedbackFa = ex.feedback_fa || "";
 
+    if (widget === "W_GRAMMAR_TIP") {
+      return {
+        id: ex.ex_id,
+        type: "gram",
+        widget: "GRAMMAR_CARD",
+        skillTag: "grammar",
+        mark: ex.mark || "您",
+        rule: ex.title_fa || "نکته آموزشی شیائویو",
+        catFa: "نکته آموزشی",
+        formula: ex.formula || "",
+        oneLine: ex.tip_zh || "",
+        explain: ex.explanation_fa || "",
+        examples: ex.example_zh ? [{
+          ch: ex.example_zh,
+          py: "",
+          fa: ex.example_fa || ""
+        }] : []
+      };
+    }
+
+    if (widget === "W_MATCH") {
+      return {
+        id: ex.ex_id,
+        type: "match",
+        widget: widget,
+        skillTag: skillTag,
+        q: ex.prompt_fa || "واژه‌های مرتبط را به هم وصل کنید.",
+        pairs: Array.isArray(ex.pairs) ? ex.pairs : [],
+        feedbackFa: feedbackFa,
+        tip: feedbackFa,
+        targetVocabIds: ex.target_vocab_ids || []
+      };
+    }
+
+    if (widget === "W_PINYIN_PART") {
+      return {
+        id: ex.ex_id,
+        type: "pinyin_part",
+        widget: widget,
+        skillTag: skillTag || "listening",
+        part: Number(ex.part) || 1,
+        q: ex.prompt_fa || "آشنایی با پین‌یین و ۴ تُن اولیه",
+        feedbackFa: feedbackFa
+      };
+    }
+
+    if (widget === "W_TONE_PICK") {
+      return {
+        id: ex.ex_id,
+        type: "tone_pick",
+        widget: widget,
+        skillTag: skillTag || "listening",
+        q: ex.prompt_fa || "به صدا گوش دهید؛ کدام تُن را شنیدید؟",
+        audio: stimZh || stimPy,
+        hanzi: stimZh,
+        pinyin: stimPy,
+        syllable: stim.syllable || "",
+        opts: opts,
+        ans: ansIdx,
+        feedbackFa: feedbackFa,
+        tip: feedbackFa
+      };
+    }
+
     if (widget === "W2_AUDIO_DRILL") {
       return {
         id: ex.ex_id,
@@ -202,7 +266,7 @@
     };
   }
 
-  function compileSubLesson(sub, meta, unitKey) {
+  function compileSubLesson(sub, meta, unitKey, lessonNewWords) {
     var vocab = Array.isArray(sub.vocabulary) ? sub.vocabulary : [];
     var vocabById = {};
     vocab.forEach(function(v) {
@@ -216,7 +280,31 @@
     var secId = sub.sub_id || ("sub_" + sub.sub_index);
 
     var miniLessons = [];
+    var isReadingDialogue = !!(ctx && ctx.mode === "reading_dialogue" && Array.isArray(ctx.lines) && ctx.lines.length > 0);
 
+    if (isReadingDialogue) {
+      var nwList = Array.isArray(sub.new_words) ? sub.new_words : (Array.isArray(lessonNewWords) ? lessonNewWords : []);
+      var stageExercises = [{
+        type: "reading_dialogue",
+        widget: "READING_DIALOGUE",
+        skillTag: "dialogue_or_speaking",
+        titleFa: sub.title_fa || "مرحله ۱",
+        sceneZh: ctx.scene_zh || "",
+        sceneFa: ctx.scene_fa || "",
+        lines: ctx.lines,
+        newWords: nwList,
+        vocab: vocab
+      }].concat(exercises.map(function(ex) {
+        return convertExercise(ex, sub, vocabById);
+      }));
+      miniLessons.push({
+        id: secId + "_reading",
+        num: 1,
+        title: sub.title_fa || "مرحله ۱",
+        desc: "شنیدن جمله به جمله، بررسی واژگان جدید و تمرین‌های واژگان و جمله‌سازی",
+        exercises: stageExercises
+      });
+    } else {
     // ۱) کارت معرفی واژگان (در تمام سطوح نمایش پینیین کنار صوت در بخش 生词 فعال است)
     if (vocab.length > 0 && !isCheckpoint) {
       miniLessons.push({
@@ -298,6 +386,7 @@
         })
       });
     }
+    }
 
     var introWords = vocab.map(function(v) {
       return {
@@ -344,11 +433,12 @@
     var showPy = defaultPinyinForLevel(meta.level, meta.show_pinyin_default);
     var phaseInfo = PHASE_META[meta.phase] || PHASE_META.phonetics;
 
+    var lessonNewWords = Array.isArray(lessonJson.new_words) ? lessonJson.new_words.slice() : [];
     var sections = lessonJson.sub_lessons
       .slice()
       .sort(function(a, b) { return (a.sub_index || 0) - (b.sub_index || 0); })
       .map(function(sub) {
-        return compileSubLesson(sub, meta, unitKey);
+        return compileSubLesson(sub, meta, unitKey, lessonNewWords);
       });
 
     return {
@@ -358,6 +448,7 @@
       unitIndex: unitIdx,
       unitNum: lessonNum,
       isNewHsk: true,
+      newWords: lessonNewWords,
       phase: meta.phase || "phonetics",
       phaseLabelFa: phaseInfo.labelFa,
       phaseBadgeFa: phaseInfo.badge,

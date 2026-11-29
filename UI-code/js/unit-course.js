@@ -17,6 +17,8 @@
   // اگر داخل پرانتز پین‌یین باشد همان می‌شود پین‌یینِ زیر کلمه (نه معنی جدا)
   var BUILTIN_PY = {
     "不是": "bú shì", "我是": "wǒ shì", "他是": "tā shì", "她是": "tā shì", "你好": "nǐ hǎo",
+    "王": "Wáng", "王老师": "Wáng lǎoshī", "王一飞": "Wáng Yīfēi", "小语": "Xiǎoyǔ", "AI小语": "AI Xiǎoyǔ",
+    "大家": "dàjiā", "学生": "xuésheng", "学生们": "xuéshengmen", "们": "men",
     "您好": "nín hǎo", "客气": "kèqi", "不客气": "bú kèqi", "没关系": "méi guānxi", "再见": "zài jiàn",
     "谢谢": "xièxie", "两点": "liǎng diǎn", "四点": "sì diǎn", "五点": "wǔ diǎn", "两杯": "liǎng bēi",
     "两年": "liǎng nián", "八岁": "bā suì", "中国菜": "Zhōngguó cài", "我家": "wǒ jiā", "你的": "nǐ de",
@@ -7343,7 +7345,7 @@ resolvePy: function(str) {
       return false;
     },
 
-    openUnit: function(courseId, unitIdx, customKey) {
+    openUnit: function(courseId, unitIdx, customKey, skipIntro) {
       courseId = courseId || "hsk1";
       unitIdx = unitIdx != null ? unitIdx : 0;
       var isLesson0 = (customKey === "lesson0" || courseId === "lesson0" || unitIdx === "lesson0" || unitIdx === -1);
@@ -7365,6 +7367,10 @@ resolvePy: function(str) {
           return;
         }
       }
+      if (courseId === "hsk1" && Number(unitIdx) === 0 && !isLesson0 && !skipIntro && window.CourseIntro && !CourseIntro.isSeen()) {
+        CourseIntro.open({ afterLesson: true });
+        return;
+      }
       var key = isLesson0 ? "lesson0" : (courseId + ":" + unitIdx);
       var unit = UnitSystem.UNITS[key];
 
@@ -7372,6 +7378,7 @@ resolvePy: function(str) {
       UnitSystem.runner.viewMode = "unit-path";
       UnitSystem.runner.activeSectionIdx = 0;
       UnitSystem.runner.feedbackState = null;
+      if (UnitSystem._rdWarm) UnitSystem._rdWarm();
       if (unit && unit.isNewHsk && typeof unit.showPinyinDefault === "boolean") {
         UnitSystem.runner.showPinyin = unit.showPinyinDefault;
       } else {
@@ -7470,7 +7477,11 @@ resolvePy: function(str) {
       h += '        <span class="subtask-station-pill-tag">' + UI.esc(unit.titleFa || ('درس ' + faNum(unitIdx + 1))) + '</span>';
       h += '        <span class="subtask-station-lesson-name">' + UI.esc(unit.titleZh || '') + '</span>';
       h += '      </div>';
-      h += '      <span style="font-size:11px;color:#0FA968;font-weight:700;">' + headerCountLabel + '</span>';
+      if (unit && unit.id === "hsk1:0" && window.CourseIntro) {
+        h += '      <button type="button" class="ci-reopen-pill" data-act="openCourseIntro" onclick="event.stopPropagation();if(window.CourseIntro)CourseIntro.open({afterLesson:false});">معرفی دوره</button>';
+      } else {
+        h += '      <span style="font-size:11px;color:#0FA968;font-weight:700;">' + headerCountLabel + '</span>';
+      }
       h += '    </div>';
 
       // جزیره‌های معلق (۴ بخش کلاسیک یا ۶ زیردرس New HSK)
@@ -7868,7 +7879,9 @@ resolvePy: function(str) {
           W7_SHADOW_SPEAK: "تکرار و سایه‌خوانی",
           VOCAB_CARD: "واژگان جدید (生词)",
           CONTEXT_CARD: "مکالمه و متن",
-          GRAMMAR_CARD: "نکته دستوری"
+          GRAMMAR_CARD: "نکته دستوری",
+          READING_DIALOGUE: "مرحله ۱",
+          W_PINYIN_PART: "آموزش تلفظ (پین‌یین)"
         };
         var sm = skillMap[skillTag] || { cat: "مهارت", icon: "sparkles" };
         b = {
@@ -8471,6 +8484,158 @@ resolvePy: function(str) {
         '</div>';
       }
 
+      // 0c. مکالمه و خواندن تعاملی (Reading Dialogue - سبک کاوش ← خواندن)
+      else if (ex.type === "reading_dialogue") {
+        var rdLines = Array.isArray(ex.lines) ? ex.lines : [];
+        var rdKey = runner.unitKey + ":" + runner.activeSectionIdx + ":" + runner.activeMiniIdx + ":" + runner.activeExIdx;
+        if (!runner._rd || runner._rd.key !== rdKey) {
+          if (UnitSystem._rdWarm) UnitSystem._rdWarm();
+          runner._rd = {
+            key: rdKey,
+            activeIdx: 0,
+            isPlaying: false,
+            elapsed: 0,
+            duration: rdLines[0] ? UnitSystem._rdEstDur(rdLines[0].hanzi) : 2,
+            finished: {},
+            timer: null
+          };
+          if (rdLines.length > 0) {
+            setTimeout(function() {
+              if (UnitSystem.runner && UnitSystem.runner._rd && UnitSystem.runner._rd.key === rdKey && !UnitSystem.runner._rd.isPlaying) {
+                UnitSystem._rdPlayLine(UnitSystem.runner, ex, 0);
+              }
+            }, 60);
+          }
+        }
+        var rd = runner._rd;
+        var curLine = rdLines[rd.activeIdx] || rdLines[0] || {};
+        var curDur = rd.duration || UnitSystem._rdEstDur(curLine.hanzi);
+        var pctAudio = curDur > 0 ? Math.min(100, Math.max(0, (rd.elapsed / curDur) * 100)).toFixed(2) : "0";
+        var unitObj = UnitSystem.UNITS[runner.unitKey] || {};
+        var newWordsList = (ex.newWords && ex.newWords.length ? ex.newWords : unitObj.newWords) || [];
+        var faOn = UnitSystem.faOn();
+
+        var linesHtml = rdLines.map(function(line, lIdx) {
+          var isNow = lIdx === rd.activeIdx;
+          var isDone = !!rd.finished[lIdx];
+          var isAi = line.speaker_role === "ai" || /AI|小语/.test(String(line.speaker || ""));
+          var isStudent = line.speaker_role === "student" || /学生/.test(String(line.speaker || ""));
+          var speakerCls = isAi ? "u-rd-speaker--ai" : (isStudent ? "u-rd-speaker--student" : "u-rd-speaker--teacher");
+          var avatarTxt = isAi ? "AI" : (isStudent ? "学" : "王");
+          var speakerLabel = line.speaker_fa ? (line.speaker + " · " + line.speaker_fa) : (line.speaker || "");
+          var toks = UnitSystem._rdTokens(line, ex);
+
+          var tokensHtml = toks.map(function(tk, tIdx) {
+            var zh = String(tk[0] || "");
+            var py = String(tk[1] || "");
+            var isZh = /[\u3400-\u9fff]/.test(zh);
+            if (!isZh) {
+              return '<span class="pd-rb__p">' + esc(zh) + '</span>';
+            }
+            var isNew = UnitSystem._rdIsNew(zh, newWordsList);
+            var chars = Array.from(zh);
+            var hasAscii = /[A-Za-z0-9]/.test(zh);
+            var syls = (!hasAscii && window.PY && PY.overChars) ? PY.overChars(zh, py) : null;
+            var inner = "";
+            if (syls && syls.length === chars.length) {
+              inner = chars.map(function(ch, ci) {
+                return '<span class="pd-rb__c' + (pyOn ? '' : ' is-bare') + '">' +
+                  (pyOn ? '<i>' + esc(syls[ci]) + '</i>' : '') +
+                  '<b>' + esc(ch) + '</b>' +
+                '</span>';
+              }).join("");
+            } else {
+              inner = '<span class="pd-rb__c pd-rb__c--whole' + (pyOn ? '' : ' is-bare') + '">' +
+                (pyOn && py ? '<i>' + esc(py) + '</i>' : '') +
+                '<b>' + esc(zh) + '</b>' +
+              '</span>';
+            }
+            return '<span class="pd-tok pd-rb__g' + (isNew ? ' pd-new-w' : '') + '" ' + act("unitReadingWord", { l: lIdx, i: tIdx }) + '>' + inner + '</span>';
+          }).join("");
+
+          return '<div class="pd-ln u-rd-row' + (isNow ? ' is-now' : '') + (isAi ? ' is-ai' : isStudent ? ' is-student' : ' is-teacher') + '" ' + act("unitReadingPlayLine", { idx: lIdx }) + ' role="button" tabindex="0">' +
+            '<div class="u-rd-row__top">' +
+              '<div class="u-rd-speaker ' + speakerCls + '">' +
+                '<span class="u-rd-avatar">' + avatarTxt + '</span>' +
+                '<span class="u-rd-name">' + esc(speakerLabel) + '</span>' +
+              '</div>' +
+              '<div class="u-rd-row__meta">' +
+                '<button class="pd-lnplay u-rd-playbtn' + (isNow && rd.isPlaying ? ' is-playing' : '') + '" ' + act("unitReadingPlayLine", { idx: lIdx }) + ' aria-label="پخش جمله">' +
+                  icon(isNow && rd.isPlaying ? "pause" : "play", 13) +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="u-rd-split">' +
+              '<div class="pd-ln__zh pd-rb u-rd-zh" dir="ltr">' + tokensHtml + '</div>' +
+              (faOn && line.meaning_fa ? '<div class="pd-ln__en u-rd-fa" dir="rtl">' + esc(line.meaning_fa) + '</div>' : '') +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        var sceneHtml = (ex.sceneZh || ex.sceneFa)
+          ? '<div class="u-rd-scene">' +
+              (ex.sceneZh ? '<div class="u-rd-scene__zh han" dir="ltr">' + esc(ex.sceneZh) + '</div>' : '') +
+              (ex.sceneFa ? '<div class="u-rd-scene__fa" dir="rtl">' + esc(ex.sceneFa) + '</div>' : '') +
+            '</div>'
+          : '';
+
+        exContent = '<div class="u-ex-card u-rd-card">' +
+          badgeHtml +
+          '<div class="u-rd-header">' +
+            '<h3 class="u-ex-short-q" dir="rtl" style="margin:0;">' + esc(ex.titleFa || "مرحله ۱") + '</h3>' +
+            '<span class="u-rd-hint">برای دیدن معنی روی هر واژه کلیک کنید · واژگان سبز لغات جدید درس هستند</span>' +
+          '</div>' +
+          sceneHtml +
+          '<div class="pd-lines u-rd-lines" id="u-rd-lines">' + linesHtml + '</div>' +
+        '</div>';
+      }
+
+      // 0d. آموزش تلفظ: آشنایی با پین‌یین و ۴ تُن اولیه (پین‌یین همیشه بالای هان‌زی)
+      else if (ex.type === "pinyin_part") {
+        var toneItems = [
+          { t: 1, py: "mā", hz: "妈", fa: "تُن ۱ · صاف و بالا (مامان)" },
+          { t: 2, py: "má", hz: "麻", fa: "تُن ۲ · بالارونده (کنف)" },
+          { t: 3, py: "mǎ", hz: "马", fa: "تُن ۳ · افت‌وخیز (اسب)" },
+          { t: 4, py: "mà", hz: "骂", fa: "تُن ۴ · افت تند (سرزنش)" }
+        ];
+        var tonesHtml = toneItems.map(function(item) {
+          var svg = (window.PYState && PYState.staff) ? PYState.staff(item.t, "var(--brand)", true) : "";
+          return '<div class="pc-tone u-py-tone-row">' +
+            svg +
+            '<span class="u-py-tone-word" dir="ltr">' +
+              '<small class="py">' + esc(item.py) + '</small>' +
+              '<b class="han">' + esc(item.hz) + '</b>' +
+            '</span>' +
+            '<span class="u-py-tone-fa" dir="rtl">' + esc(item.fa) + '</span>' +
+            '<button type="button" class="tl-disc" ' + act("unitPlaySay", { text: item.hz, py: item.py }) + ' aria-label="شنیدن ' + esc(item.py) + '">' + icon("volume-2", 17) + '</button>' +
+          '</div>';
+        }).join("");
+
+        exContent = '<div class="u-ex-card u-pypart-card" style="direction:rtl; text-align:right;">' +
+          badgeHtml +
+          '<h3 class="u-ex-short-q" dir="rtl">' + esc(ex.q || "آشنایی با پین‌یین و ۴ تُن اولیه") + '</h3>' +
+          '<div class="pc-intro" style="padding:0;">' +
+            '<div class="pc-card pc-hero" dir="ltr">' +
+              '<div class="pc-hero__py py">nǐ hǎo</div>' +
+              '<div class="pc-hero__hz han">你好</div>' +
+            '</div>' +
+            '<p>پین‌یین روش خواندن نویسه‌های چینی است؛ پین‌یین همیشه بالای هان‌زی قرار می‌گیرد تا تلفظ دقیق هر نویسه را نشان دهد.</p>' +
+            '<h3><i class="b4">1</i>هر هجا سه بخش دارد</h3>' +
+            '<div class="pc-card">' +
+              '<div class="pc-dia" dir="ltr">' +
+                '<span><b class="c1">m</b><small class="c1">صدا</small></span>' +
+                '<span><b class="c2">ǎ</b><small><em class="c2">مصوت</em> + <em class="c3">تُن</em></small></span>' +
+              '</div>' +
+              '<p class="pc-c" dir="rtl">علامت روی <b dir="ltr">a</b> نشان‌دهندهٔ تُن است (<span dir="ltr">mǎ · 马</span> به معنی اسب).</p>' +
+            '</div>' +
+            '<h3><i class="b3">2</i>چهار تُن اولیه</h3>' +
+            '<p>در زبان چینی تغییر زیر و بمی صدا (تُن) معنی کلمه را عوض می‌کند. برای شنیدن روی هر صدا بزنید:</p>' +
+            '<div class="pc-tones">' + tonesHtml + '</div>' +
+            '<p class="pc-after">تُن خنثی علامت ندارد و کوتاه و سبک خوانده می‌شود؛ مثل دومین <span class="han" dir="ltr">妈</span> در <span dir="ltr">māma (妈妈)</span>.</p>' +
+          '</div>' +
+        '</div>';
+      }
+
       // 6. تمرین نوشتن کاراکتر (Write)
       else if (ex.type === "write") {
         if (runner.feedbackState === "wrong") {
@@ -8566,17 +8731,15 @@ resolvePy: function(str) {
         '</div>';
       }
 
-      // فیدبک پایین صفحه با طراحی کامل و نمایش توضیحات آموزشی بعد از پاسخ
+      // فیدبک پایین صفحه: کوتاه، راست‌چین و بدون پرانتز یا گیومه
       var fb = runner.feedbackState;
-      var fbText = (ex && (ex.feedbackFa || ex.tip)) || "";
       var fbSheet = "";
       if (fb === "correct") {
-        fbSheet = '<div class="u-feedback is-correct">' +
+        fbSheet = '<div class="u-feedback is-correct" dir="rtl">' +
           '<div class="u-fb-main">' +
-            '<div class="u-fb-ico">' + icon("circle-check", 24) + '</div>' +
+            '<div class="u-fb-ico">' + icon("circle-check", 22) + '</div>' +
             '<div class="u-fb-text-wrap">' +
-              '<strong class="u-fb-title">' + esc(runner._uPraise || "عالی بود!") + '</strong>' +
-              (fbText ? '<p class="u-fb-msg u-fb-tip" style="margin-top:6px; font-size:13.5px; line-height:1.6; color:#334155;">' + esc(fbText) + '</p>' : '') +
+              '<strong class="u-fb-title">' + esc(runner._uPraise || "آفرین! درست بود") + '</strong>' +
             '</div>' +
           '</div>' +
           '<div class="u-fb-actions">' +
@@ -8584,15 +8747,23 @@ resolvePy: function(str) {
           '</div>' +
         '</div>';
       } else if (fb === "wrong") {
+        var correctAnsLabel = "";
+        if (ex && Array.isArray(ex.opts) && ex.opts.length) {
+          var exKeyFb = runner.unitKey + ":" + runner.activeSectionIdx + ":" + runner.activeMiniIdx + ":" + runner.activeExIdx;
+          var shufFb = UnitSystem.getShuffledOpts(ex, exKeyFb);
+          if (shufFb && shufFb.opts && shufFb.opts[shufFb.ans] != null) {
+            correctAnsLabel = String(shufFb.opts[shufFb.ans]);
+          }
+        }
         var wrHintMsg = runner._uWriteHint
-          ? 'نویسه را کامل ننوشتی — همه‌ی خط‌ها را با دست بنویس.'
-          : (fbText ? esc(fbText) : 'دقت کنید! دوباره تلاش کنید یا ادامه دهید.');
-        fbSheet = '<div class="u-feedback is-wrong">' +
+          ? 'نویسه را کامل بنویسید.'
+          : (correctAnsLabel ? ('پاسخ درست: ' + esc(correctAnsLabel)) : 'دقت کنید و دوباره تلاش کنید.');
+        fbSheet = '<div class="u-feedback is-wrong" dir="rtl">' +
           '<div class="u-fb-main">' +
-            '<div class="u-fb-ico">' + icon("circle-x", 24) + '</div>' +
+            '<div class="u-fb-ico">' + icon("circle-x", 22) + '</div>' +
             '<div class="u-fb-text-wrap">' +
-              '<strong class="u-fb-title">پاسخ نادرست بود</strong>' +
-              '<p class="u-fb-msg u-fb-tip" style="margin-top:6px; font-size:13.5px; line-height:1.6; color:#334155;">' + wrHintMsg + '</p>' +
+              '<strong class="u-fb-title">دقت کن! درست نبود</strong>' +
+              '<p class="u-fb-msg u-fb-tip">' + wrHintMsg + '</p>' +
             '</div>' +
           '</div>' +
           '<div class="u-fb-actions">' +
@@ -8600,8 +8771,26 @@ resolvePy: function(str) {
             '<button class="btn u-fb-btn u-fb-btn--continue" ' + act("unitNextExercise") + '>ادامه</button>' +
           '</div>' +
         '</div>';
+      } else if (ex.type === "reading_dialogue") {
+        var rd2 = runner._rd || { activeIdx: 0, isPlaying: false, elapsed: 0, duration: 2, finished: {} };
+        var rdLines2 = Array.isArray(ex.lines) ? ex.lines : [];
+        var rdDur = rd2.duration || 2;
+        var rdPct = rdDur > 0 ? Math.min(100, Math.max(0, (rd2.elapsed / rdDur) * 100)).toFixed(2) : "0";
+        var isLastLine = rd2.activeIdx >= rdLines2.length - 1;
+        var isLineDone = !!rd2.finished[rd2.activeIdx];
+        fbSheet = '<div class="pd-panel u-rd-panel">' +
+          '<div class="pd-bar"><span class="pd-fill u-rd-fill" style="width:' + rdPct + '%"></span></div>' +
+          '<div class="pd-tm"><span class="pd-now-t u-rd-now">' + UnitSystem._rdFmtTime(rd2.elapsed) + '</span><span>' + UnitSystem._rdFmtTime(rdDur) + '</span></div>' +
+          '<div class="pd-ctrl u-rd-ctrl">' +
+            '<button class="pd-ic" ' + act("unitReadingReplay") + ' aria-label="پخش مجدد" title="پخش مجدد">' + icon("rotate-ccw", 20) + '</button>' +
+            '<button class="pd-ic" ' + act("unitReadingStep", { d: -1 }) + (rd2.activeIdx <= 0 ? ' disabled' : '') + ' aria-label="جمله قبلی" title="جمله قبلی">' + icon("skip-back", 20) + '</button>' +
+            '<button class="pd-play pd-pp pd-pp--big" ' + act("unitReadingToggle") + ' aria-label="' + (rd2.isPlaying ? 'توقف' : 'پخش') + '">' + icon(rd2.isPlaying ? "pause" : "play", 26) + '</button>' +
+            '<button class="pd-ic" ' + act("unitReadingStep", { d: 1 }) + (isLastLine ? ' disabled' : '') + ' aria-label="جمله بعدی" title="جمله بعدی">' + icon("skip-forward", 20) + '</button>' +
+            '<button class="btn u-rd-continue' + (isLineDone ? ' is-ready' : '') + '" ' + act("unitReadingContinue") + '>' + (isLastLine ? 'پایان بخش' : 'ادامه') + '</button>' +
+          '</div>' +
+        '</div>';
       } else {
-        var noCheck = ex.type === "flash" || ex.type === "gram" || ex.type === "context_card";
+        var noCheck = ex.type === "flash" || ex.type === "gram" || ex.type === "context_card" || ex.type === "pinyin_part";
         var isWrite = ex.type === "write";
         var wrKey = runner.unitKey + ":" + runner.activeSectionIdx + ":" + runner.activeMiniIdx + ":" + runner.activeExIdx;
         var wrPhase = isWrite && runner._uWrite && runner._uWrite.key === wrKey ? runner._uWrite.phase : "anim";
@@ -8986,6 +9175,7 @@ resolvePy: function(str) {
       runner.activeMiniIdx = Number(arg.miniIdx) || 0;
       runner.activeExIdx = 0;
       runner.userAnswers = {};
+      runner.exResults = {};
       runner.selectedTiles = [];
       runner.matchedPairs = [];
       runner.selectedMatchLeft = null;
@@ -9011,6 +9201,7 @@ resolvePy: function(str) {
           runner.viewMode = "mini-path";
         }
         runner.feedbackState = null;
+        if (UnitSystem._rdStop) UnitSystem._rdStop(runner);
         if (window.Audio2 && Audio2.stop) Audio2.stop();
         if (window.App && App.rerender) App.rerender();
         else if (window.App && App.render) App.render();
@@ -9033,6 +9224,7 @@ resolvePy: function(str) {
         runner.viewMode = "mini-path";
       }
       runner.feedbackState = null;
+      if (UnitSystem._rdStop) UnitSystem._rdStop(runner);
       if (window.App && App.rerender) App.rerender();
       else if (window.App && App.render) App.render();
     },
@@ -9091,40 +9283,41 @@ unitPlaySay: function(arg) {
       var py = String((arg && arg.py) || "").trim();
       if (!text) return;
 
+      if (window._uGramAudio) {
+        try { window._uGramAudio.pause(); } catch(e) {}
+        window._uGramAudio = null;
+      }
+      if (window.Audio2 && Audio2.stop) Audio2.stop();
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch(e) {}
+      }
+
       var isSentence = text.length > 2 || /[。，！？!?]/.test(text);
 
-      // برای جملات کامل و مثال‌های گرامر: پخش پیوسته و یکپارچه کل جمله (جمله‌ای و روان)
+      // برای جملات کامل و مثال‌های گرامر: پخش فوری با گفتار مرورگر (بدون تاخیر شبکه)
       if (isSentence) {
         var cleanZh = text.replace(/^[A-Za-z0-9_]+[:：]\s*/, "");
-        var audioUrl = "https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob&q=" + encodeURIComponent(cleanZh);
+        if (window.speechSynthesis) {
+          try {
+            var ut = new SpeechSynthesisUtterance(cleanZh);
+            ut.lang = "zh-CN";
+            ut.rate = arg.slow ? 0.75 : 0.95;
+            var voices = window.speechSynthesis.getVoices() || [];
+            var zhV = voices.filter(function(v) {
+              return v.lang && (v.lang.toLowerCase() === "zh-cn" || 0 === v.lang.toLowerCase().indexOf("zh"));
+            })[0] || null;
+            if (zhV) ut.voice = zhV;
+            window.speechSynthesis.speak(ut);
+            return;
+          } catch(e2) {}
+        }
         try {
-          if (window._uGramAudio) {
-            try { window._uGramAudio.pause(); } catch(e) {}
-            window._uGramAudio = null;
-          }
+          var audioUrl = "https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob&q=" + encodeURIComponent(cleanZh);
           var snd = new Audio(audioUrl);
           window._uGramAudio = snd;
           var playPromise = snd.play();
           if (playPromise !== undefined) {
-            playPromise.then(function() {
-              // با موفقیت به‌صورت جمله‌ای و طبیعی پخش شد
-            }).catch(function() {
-              // در صورت قطعی شبکه: پخش جمله‌ای با گفتار مرورگر (SpeechSynthesis)
-              if (window.speechSynthesis) {
-                try {
-                  window.speechSynthesis.cancel();
-                  var ut = new SpeechSynthesisUtterance(cleanZh);
-                  ut.lang = "zh-CN";
-                  ut.rate = arg.slow ? 0.75 : 0.95;
-                  var voices = window.speechSynthesis.getVoices() || [];
-                  var zhV = voices.filter(function(v) {
-                    return v.lang && (v.lang.toLowerCase() === "zh-cn" || 0 === v.lang.toLowerCase().indexOf("zh"));
-                  })[0] || null;
-                  if (zhV) ut.voice = zhV;
-                  window.speechSynthesis.speak(ut);
-                } catch(e2) {}
-              }
-            });
+            playPromise.catch(function() {});
             return;
           }
         } catch(e) {}
@@ -9185,8 +9378,6 @@ unitPlaySay: function(arg) {
           runner.matchedPairs = runner.matchedPairs || [];
           if (runner.matchedPairs.indexOf(idx) < 0) runner.matchedPairs.push(idx);
           if (window.Audio2 && Audio2.sfx) Audio2.sfx("known");
-          var pr = ex && ex.pairs && ex.pairs[idx];
-          if (pr && pr.zh && window.Audio2 && Audio2.speak) Audio2.speak(pr.zh, { lang: "zh-CN" });
           runner._uMatchWrong = null;
           runner.selectedMatchRight = null;
           runner.selectedMatchLeft = null;
@@ -9219,13 +9410,6 @@ unitPlaySay: function(arg) {
           runner.matchedPairs = runner.matchedPairs || [];
           if (runner.matchedPairs.indexOf(idx) < 0) runner.matchedPairs.push(idx);
           if (window.Audio2 && Audio2.sfx) Audio2.sfx("known");
-          var pr = null;
-          try {
-            var unit = UnitSystem.UNITS[runner.unitKey] || UnitSystem.UNITS["hsk1:0"];
-            var ex = unit.sections[runner.activeSectionIdx].miniLessons[runner.activeMiniIdx].exercises[runner.activeExIdx];
-            pr = ex && ex.pairs && ex.pairs[idx];
-          } catch (e) {}
-          if (pr && pr.zh && window.Audio2 && Audio2.speak) Audio2.speak(pr.zh, { lang: "zh-CN" });
           runner._uMatchWrong = null;
           runner.selectedMatchLeft = null;
           runner.selectedMatchRight = null;
@@ -9320,6 +9504,8 @@ unitPlaySay: function(arg) {
       }
 
       runner.feedbackState = isOk ? "correct" : "wrong";
+      runner.exResults = runner.exResults || {};
+      runner.exResults[runner.activeExIdx] = isOk ? "correct" : "wrong";
 
       if (isOk) {
         runner._uPraise = pickPraise();
@@ -9360,7 +9546,11 @@ unitPlaySay: function(arg) {
       var mini = sec.miniLessons[runner.activeMiniIdx];
       var prog = UnitSystem.loadProgress(runner.unitKey);
 
-      // پاکسازی استیت تمرین جاری
+      // پاکسازی استیت تمرین جاری و توقف فوری هر صوت در حال پخش
+      if (UnitSystem._rdStop) UnitSystem._rdStop(runner);
+      if (window._uGramAudio) { try { window._uGramAudio.pause(); } catch(e) {} window._uGramAudio = null; }
+      if (window.Audio2 && Audio2.stop) Audio2.stop();
+      if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch(e) {} }
       runner.feedbackState = null;
       delete runner._uWriteHint;
       delete runner._uWrite;
@@ -9409,9 +9599,25 @@ unitPlaySay: function(arg) {
 
       UnitSystem.saveProgress(runner.unitKey, prog);
 
+      // محاسبه آمار درست، غلط و نزده برای تمرین‌های سنجشی این بخش
+      var nonScoredTypes = { reading_dialogue: 1, flash: 1, gram: 1, context_card: 1, pinyin_part: 1 };
+      var exList = (mini && mini.exercises) || [];
+      var resMap = runner.exResults || {};
+      var stTotal = 0, stCorrect = 0, stWrong = 0, stSkipped = 0;
+      for (var ei = 0; ei < exList.length; ei++) {
+        var exItem = exList[ei];
+        if (!exItem || nonScoredTypes[exItem.type]) continue;
+        stTotal++;
+        if (resMap[ei] === "correct") stCorrect++;
+        else if (resMap[ei] === "wrong") stWrong++;
+        else stSkipped++;
+      }
+      var isFinal = (sec.id === "quiz" || !!sec.isCheckpoint || runner.activeSectionIdx >= unit.sections.length - 1);
+      var calcXp = stTotal > 0 ? (stCorrect * 5 + (stWrong === 0 && stSkipped === 0 ? 5 : 0)) : (isFinal ? 50 : 25);
+      var rewardStats = { total: stTotal, correct: stCorrect, wrong: stWrong, skipped: stSkipped, xp: calcXp };
+
       // اگر زیرمجموعه کامل شد
       if (allMiniDone) {
-        var isFinal = (sec.id === "quiz" || !!sec.isCheckpoint || runner.activeSectionIdx >= unit.sections.length - 1);
         var uIdx = unit.unitIndex || 0;
 
         if (isSectionNewlyCompleted) {
@@ -9421,14 +9627,11 @@ unitPlaySay: function(arg) {
             if (window.Store && Store.completeLesson) {
               Store.completeLesson(unit.courseId || "hsk1", uIdx);
             }
-            if (window.Store && Store.addXp) {
-              Store.addXp(50);
-            }
           } else {
             runner.activeSectionIdx++;
-            if (window.Store && Store.addXp) {
-              Store.addXp(25);
-            }
+          }
+          if (window.Store && Store.addXp && calcXp > 0) {
+            Store.addXp(calcXp);
           }
 
           if (isFinal && unit.bonusCard && window.UnitActions && UnitActions.unitOpenBonusCard) {
@@ -9437,18 +9640,18 @@ unitPlaySay: function(arg) {
             setTimeout(function() { UnitActions.unitOpenBonusCard({ force: true }); }, 120);
             return;
           }
-
-          // نمایش پاپ‌آپ بزرگ جایزه و جشن تکمیل زیر درس (فقط یک‌بار در بار اول تکمیل)
-          if (window.Celebrate && Celebrate.sublessonReward) {
-            Celebrate.sublessonReward(sec, unit, isFinal, function() {
-              runner.viewMode = "unit-path";
-              App.rerender();
-            });
-            return;
-          }
         }
 
-        UI.toast(isFinal ? ("🎉 تبریک! شما ایستگاه " + (uIdx + 1) + " (" + unit.titleFa + ") را کامل کردید!") : ("آفرین! بخش «" + sec.titleFa + "» با موفقیت تکمیل شد."), { light: true });
+        // نمایش پاپ‌آپ جشن تکمیل بخش (آفرین قهرمان!) همراه با آمار و امتیاز واقعی
+        if (window.Celebrate && Celebrate.sublessonReward) {
+          Celebrate.sublessonReward(sec, unit, isFinal, function() {
+            runner.viewMode = "unit-path";
+            App.rerender();
+          }, rewardStats);
+          return;
+        }
+
+        UI.toast(isFinal ? ("تبریک! ایستگاه " + (uIdx + 1) + " کامل شد!") : ("آفرین! بخش " + sec.titleFa + " تکمیل شد."), { light: true });
         runner.viewMode = "unit-path";
         App.rerender();
         return;
@@ -9556,7 +9759,324 @@ unitPlaySay: function(arg) {
       var runner = UnitSystem.runner;
       if (!runner || !runner._uWrite || !runner._uWrite.done) return;
       UnitActions.unitNextEx();
+    },
+
+    unitReadingPlayLine: function(arg) {
+      var runner = UnitSystem.runner;
+      var ex = UnitSystem._rdGetEx();
+      if (!ex) return;
+      var idx = Math.max(0, Math.min((ex.lines || []).length - 1, Number(arg && arg.idx) || 0));
+      var rd = runner._rd;
+      if (rd && rd.activeIdx === idx && rd.isPlaying) {
+        UnitSystem._rdStop(runner);
+        App.rerender();
+        return;
+      }
+      UnitSystem._rdPlayLine(runner, ex, idx);
+    },
+
+    unitReadingToggle: function() {
+      var runner = UnitSystem.runner;
+      var ex = UnitSystem._rdGetEx();
+      if (!ex) return;
+      var rd = runner._rd || { activeIdx: 0, isPlaying: false };
+      if (rd.isPlaying) {
+        UnitSystem._rdStop(runner);
+        App.rerender();
+      } else {
+        UnitSystem._rdPlayLine(runner, ex, rd.activeIdx || 0);
+      }
+    },
+
+    unitReadingReplay: function() {
+      var runner = UnitSystem.runner;
+      var ex = UnitSystem._rdGetEx();
+      if (!ex) return;
+      var idx = (runner._rd && runner._rd.activeIdx) || 0;
+      UnitSystem._rdPlayLine(runner, ex, idx);
+    },
+
+    unitReadingStep: function(arg) {
+      var runner = UnitSystem.runner;
+      var ex = UnitSystem._rdGetEx();
+      if (!ex || !ex.lines || !ex.lines.length) return;
+      var rd = runner._rd;
+      var nextIdx = Math.max(0, Math.min(ex.lines.length - 1, (rd.activeIdx || 0) + (Number(arg && arg.d) || 0)));
+      UnitSystem._rdPlayLine(runner, ex, nextIdx);
+    },
+
+    unitReadingContinue: function() {
+      var runner = UnitSystem.runner;
+      var ex = UnitSystem._rdGetEx();
+      if (!ex || !ex.lines || !ex.lines.length) return;
+      var rd = runner._rd;
+      if (rd.activeIdx < ex.lines.length - 1) {
+        UnitSystem._rdPlayLine(runner, ex, rd.activeIdx + 1);
+      } else {
+        UnitSystem._rdStop(runner);
+        delete runner._rd;
+        UnitActions.unitNextExercise();
+      }
+    },
+
+    unitReadingWord: function(arg) {
+      var runner = UnitSystem.runner;
+      var ex = UnitSystem._rdGetEx();
+      if (!ex || !ex.lines) return;
+      var line = ex.lines[Number(arg && arg.l) || 0];
+      if (!line) return;
+      var toks = UnitSystem._rdTokens(line, ex);
+      var tokIdx = Number(arg && arg.i) || 0;
+      var tok = toks[tokIdx];
+      if (!tok) return;
+
+      if (runner._rd && runner._rd.isPlaying) {
+        UnitSystem._rdStop(runner);
+        App.rerender();
+      }
+
+      var zh = String(tok[0] || "");
+      var py = String(tok[1] || "") || (UnitSystem.resolvePy ? UnitSystem.resolvePy(zh) : "");
+      var gloss = String(tok[2] || "");
+
+      if (!gloss && Array.isArray(ex.vocab)) {
+        var vMatch = ex.vocab.filter(function(v) { return v.hanzi === zh; })[0];
+        if (vMatch) {
+          gloss = vMatch.meaning_fa || "";
+          if (!py) py = vMatch.pinyin || "";
+        }
+      }
+      if (!gloss && window.Tr && Tr.word) {
+        gloss = Tr.word(zh, "");
+      }
+      if (!gloss && window.Lookup && Lookup.entry) {
+        var entry = Lookup.entry(zh);
+        if (entry) {
+          if (!py && entry.py) py = entry.py;
+          if (entry.defs && entry.defs.length) gloss = entry.defs[0];
+        }
+      }
+
+      if (window.Audio2 && Audio2.speak) {
+        Audio2.speak(zh, { lang: "zh-CN", pinyin: py });
+      }
+
+      if (window.UI && UI.layer) {
+        var esc = UI.esc, act = UI.act, icon = UI.icon;
+        var kept = !!(window.Store && Store.keptWord && Store.keptWord(zh, py));
+        var lineCtx = (UI.wsLine ? UI.wsLine(toks.map(function(e) { return [e[0], e[1] || ""]; }), tokIdx) : "") ||
+          toks.map(function(e, idx) { return idx === tokIdx ? "<em>" + esc(e[0]) + "</em>" : esc(e[0]); }).join("");
+        var html = '<button class="scrim" ' + act("unitReadingCloseSheet") + ' aria-label="بستن"></button>' +
+          '<div class="sheet ws" role="dialog" aria-label="' + esc(zh) + '">' +
+            '<div class="sheet__grab"></div>' +
+            (UI.wsWord ? UI.wsWord(zh, py, act("unitPlaySay", { text: zh, py: py }), "پخش") : '<div class="han" style="font-size:28px;font-weight:800;">' + esc(zh) + '</div>') +
+            (gloss ? '<div class="ws-gloss" dir="rtl">' + esc(gloss) + '</div>' : '<div class="ws-gloss" dir="rtl" style="color:#64748b;">در حال بررسی معنی در واژه‌نامه...</div>') +
+            '<div class="ws-clip">' +
+              '<div class="ws-lbl">در این جمله</div>' +
+              '<div class="ws-line' + (UI.wsLine && lineCtx ? ' ws-line--py' : '') + '">' + lineCtx + '</div>' +
+              (line.meaning_fa ? '<div class="ws-en" dir="rtl">' + esc(line.meaning_fa) + '</div>' : '') +
+            '</div>' +
+            (kept
+              ? '<button class="hm-cta hm-cta--quiet" ' + act("unitReadingCloseSheet") + '>' + icon("check", 18) + ' ذخیره شده در دفترچه لغات</button>'
+              : '<button class="hm-cta" ' + act("unitReadingSaveWord", { zh: zh, py: py, gloss: gloss, line: line.hanzi || "" }) + '>ذخیره در دفترچه لغات</button>') +
+            '<button class="ws-close" ' + act("unitReadingCloseSheet") + '>بستن</button>' +
+          '</div>';
+        UI.layer(html);
+      }
+    },
+
+    unitReadingSaveWord: function(arg) {
+      if (!arg || !arg.zh || !window.Store || !Store.saveWord) return;
+      Store.saveWord({
+        hanzi: arg.zh,
+        pinyin: arg.py || "",
+        tone: 5,
+        meanings: { fa: arg.gloss || "", en: arg.gloss || "", km: "", zh: "" },
+        examples: arg.line ? [{ ch: arg.line }] : [],
+        source: { kind: "lesson", label: "HSK 1 · مکالمه و خواندن" }
+      }, ["book"]);
+      if (window.Audio2 && Audio2.correct) Audio2.correct();
+      if (window.UI && UI.closeLayer) UI.closeLayer();
+      if (window.UI && UI.toast) UI.toast("واژه «" + arg.zh + "» در دفترچه لغات ذخیره شد", { light: true });
+    },
+
+    unitReadingCloseSheet: function() {
+      if (window.UI && UI.closeLayer) UI.closeLayer();
     }
+  };
+
+  UnitSystem._rdGetEx = function() {
+    try {
+      var r = UnitSystem.runner;
+      var u = UnitSystem.UNITS[r.unitKey] || UnitSystem.UNITS["hsk1:0"];
+      return u.sections[r.activeSectionIdx].miniLessons[r.activeMiniIdx].exercises[r.activeExIdx];
+    } catch (e) { return null; }
+  };
+
+  UnitSystem._rdEstDur = function(text) {
+    var clean = String(text || "").replace(/[^\u3400-\u9fffA-Za-z0-9]/g, "");
+    return Math.max(1.8, Math.min(8, Number((clean.length * 0.36).toFixed(1))));
+  };
+
+  UnitSystem._rdFmtTime = function(sec) {
+    var s = Math.max(0, Math.floor(Number(sec) || 0));
+    return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+  };
+
+  UnitSystem._rdTokens = function(line, ex) {
+    if (Array.isArray(line.tokens) && line.tokens.length) return line.tokens;
+    var str = String(line.hanzi || "");
+    var vocabList = (ex && Array.isArray(ex.vocab) ? ex.vocab : []).slice().sort(function(a, b) {
+      return String(b.hanzi || "").length - String(a.hanzi || "").length;
+    });
+    var out = [];
+    var i = 0;
+    while (i < str.length) {
+      var matched = null;
+      for (var vi = 0; vi < vocabList.length; vi++) {
+        var vh = vocabList[vi].hanzi;
+        if (vh && str.substr(i, vh.length) === vh) {
+          matched = [vh, vocabList[vi].pinyin || "", vocabList[vi].meaning_fa || ""];
+          break;
+        }
+      }
+      if (matched) {
+        out.push(matched);
+        i += matched[0].length;
+      } else {
+        var ch = str[i];
+        var py = /[\u3400-\u9fff]/.test(ch) && UnitSystem.resolvePy ? UnitSystem.resolvePy(ch) : "";
+        out.push([ch, py, ""]);
+        i += 1;
+      }
+    }
+    return out;
+  };
+
+  UnitSystem._rdIsNew = function(zh, newWords) {
+    if (!zh || !Array.isArray(newWords) || !newWords.length) return false;
+    for (var i = 0; i < newWords.length; i++) {
+      var nw = String(newWords[i] || "").trim();
+      if (nw && (zh === nw || zh.indexOf(nw) >= 0)) return true;
+    }
+    return false;
+  };
+
+  // کش صدای چینی — یک‌بار پر می‌شه، در همه خط‌های مکالمه استفاده میشه
+  UnitSystem._zhVoice = null;
+
+  function _cacheZhVoice() {
+    if (UnitSystem._zhVoice) return UnitSystem._zhVoice;
+    var voices = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+    var v = voices.filter(function(v) {
+      return v.lang && (v.lang.toLowerCase() === "zh-cn" || v.lang.toLowerCase().indexOf("zh") === 0);
+    })[0] || null;
+    if (v) UnitSystem._zhVoice = v;
+    return v;
+  }
+
+  UnitSystem._rdWarm = function() {
+    if (UnitSystem._rdWarmed || !window.speechSynthesis) return;
+    UnitSystem._rdWarmed = true;
+    try {
+      // کش صدا بلافاصله
+      _cacheZhVoice();
+      // اگر voices هنوز لود نشده، listener بذار
+      if (!UnitSystem._zhVoice && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = function() {
+          _cacheZhVoice();
+        };
+      }
+      // warm-up utterance برای بیدار کردن موتور TTS
+      var u = new SpeechSynthesisUtterance("\u4f60\u597d");
+      u.lang = "zh-CN";
+      u.volume = 0;
+      u.rate = 1;
+      if (UnitSystem._zhVoice) u.voice = UnitSystem._zhVoice;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  };
+
+  UnitSystem._rdStop = function(runner) {
+    if (!runner || !runner._rd) return;
+    var rd = runner._rd;
+    if (rd.timer) {
+      clearInterval(rd.timer);
+      rd.timer = null;
+    }
+    rd.isPlaying = false;
+    if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    if (window.Audio2 && Audio2.stop) Audio2.stop();
+  };
+
+  UnitSystem._rdPlayLine = function(runner, ex, idx) {
+    var lines = (ex && ex.lines) || [];
+    var line = lines[idx];
+    if (!line) return;
+    UnitSystem._rdStop(runner);
+    var rd = runner._rd;
+    rd.activeIdx = idx;
+    rd.isPlaying = true;
+    rd.elapsed = 0;
+    rd.duration = UnitSystem._rdEstDur(line.hanzi);
+    var startedAt = Date.now();
+    var finishedCalled = false;
+
+    function finishLine() {
+      if (finishedCalled) return;
+      finishedCalled = true;
+      if (rd.timer) {
+        clearInterval(rd.timer);
+        rd.timer = null;
+      }
+      rd.isPlaying = false;
+      rd.elapsed = rd.duration;
+      rd.finished[idx] = true;
+      App.rerender();
+    }
+
+    rd.timer = setInterval(function() {
+      if (!rd.isPlaying) return;
+      rd.elapsed = Math.min(rd.duration, (Date.now() - startedAt) / 1000);
+      var fillEl = document.querySelector(".u-rd-fill");
+      var nowEl = document.querySelector(".u-rd-now");
+      if (fillEl) fillEl.style.width = Math.min(100, (rd.elapsed / rd.duration) * 100).toFixed(2) + "%";
+      if (nowEl) nowEl.textContent = UnitSystem._rdFmtTime(rd.elapsed);
+      if (rd.elapsed >= rd.duration) {
+        finishLine();
+      }
+    }, 80);
+
+    var usedSpeech = false;
+    if (window.speechSynthesis && line.hanzi) {
+      try {
+        // از کش صدای چینی استفاده کن — بدون تاخیر getVoices() دوباره
+        var zhVoice = UnitSystem._zhVoice || _cacheZhVoice();
+        var ut = new SpeechSynthesisUtterance(String(line.hanzi));
+        ut.lang = "zh-CN";
+        ut.rate = 0.9;
+        if (zhVoice) ut.voice = zhVoice;
+        ut.onstart = function() { startedAt = Date.now(); };
+        ut.onend = finishLine;
+        ut.onerror = function() { finishLine(); };
+        // cancel هرگونه صدای قبلی قبل از شروع جدید
+        try { window.speechSynthesis.cancel(); } catch(e2){}
+        window.speechSynthesis.speak(ut);
+        usedSpeech = true;
+      } catch (e) {}
+    }
+    if (!usedSpeech && window.Audio2 && Audio2.speak) {
+      Audio2.speak(line.hanzi, { lang: "zh-CN", pinyin: line.pinyin || "" });
+    }
+    App.rerender();
+    requestAnimationFrame(function() {
+      var activeEl = document.querySelector("#u-rd-lines .u-rd-row.is-now");
+      if (activeEl && activeEl.scrollIntoView) {
+        activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
   };
 
   UnitSystem.UnitActions = UnitActions;
