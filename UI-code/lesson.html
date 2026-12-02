@@ -1213,11 +1213,11 @@ html[data-duo-theme="0"] #celExitRoundBtn {
           moved = true;
           if (_ttsTimer) { clearTimeout(_ttsTimer); _ttsTimer = null; }
           if (_ttsAudio !== a) return;
-          _ttsTimer = setTimeout(function() { playCodes(codes, pos + 1); }, 90);
+          playCodes(codes, pos + 1);
         }
         a.onended = next;
         a.onerror = next;
-        _ttsTimer = setTimeout(next, 1600);
+        _ttsTimer = setTimeout(next, 1200);
         var p = a.play();
         if (p && p.catch) p.catch(next);
       } catch (_) {
@@ -1225,28 +1225,82 @@ html[data-duo-theme="0"] #celExitRoundBtn {
       }
     }
 
-    function trySpeechSynthFallback() {
-      try {
-        if (!window.speechSynthesis) { finish(); return; }
-        var u = new SpeechSynthesisUtterance(t);
-        u.lang = 'zh-CN';
-        u.rate = 0.85;
-        u.onend = finish;
-        u.onerror = finish;
-        window.speechSynthesis.speak(u);
-        setTimeout(finish, 4000);
-      } catch (_) { finish(); }
+    function playOfflineSyllables() {
+      var py = isZhText(t) ? getPinyinForText(t) : t;
+      ensureSyllables().then(function(idx) {
+        var codes = segmentPinyinToCodes(py, idx);
+        if (codes.length) {
+          playCodes(codes, 0);
+        } else {
+          trySpeechSynthFallback(false);
+        }
+      });
     }
 
-    var py = isZhText(t) ? getPinyinForText(t) : t;
-    ensureSyllables().then(function(idx) {
-      var codes = segmentPinyinToCodes(py, idx);
-      if (codes.length) {
-        playCodes(codes, 0);
-      } else {
-        trySpeechSynthFallback();
+    function trySpeechSynthFallback(allowOfflineFallback) {
+      try {
+        if (!window.speechSynthesis) {
+          if (allowOfflineFallback) playOfflineSyllables(); else finish();
+          return;
+        }
+        var u = new SpeechSynthesisUtterance(t);
+        u.lang = 'zh-CN';
+        u.rate = 0.88;
+        u.onend = finish;
+        u.onerror = function() {
+          if (allowOfflineFallback) playOfflineSyllables(); else finish();
+        };
+        window.speechSynthesis.speak(u);
+        setTimeout(finish, 4500);
+      } catch (_) {
+        if (allowOfflineFallback) playOfflineSyllables(); else finish();
       }
+    }
+
+    function playGoogleTts() {
+      var cleanT = t.replace(/^[A-Za-z0-9_]+[:：]\s*/, '').trim();
+      var gUrl = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob&q=' + encodeURIComponent(cleanT);
+      try {
+        var a = new Audio(gUrl);
+        _ttsAudio = a;
+        var failed = false;
+        function onFail() {
+          if (failed) return;
+          failed = true;
+          if (_ttsTimer) { clearTimeout(_ttsTimer); _ttsTimer = null; }
+          if (_ttsAudio !== a) return;
+          playOfflineSyllables();
+        }
+        a.onended = function() {
+          if (_ttsTimer) { clearTimeout(_ttsTimer); _ttsTimer = null; }
+          finish();
+        };
+        a.onerror = onFail;
+        _ttsTimer = setTimeout(onFail, 3500);
+        var p = a.play();
+        if (p && p.catch) p.catch(onFail);
+      } catch (_) {
+        playOfflineSyllables();
+      }
+    }
+
+    var cleanText = t.replace(/^[A-Za-z0-9_]+[:：]\s*/, '').trim();
+    var isSentence = isZhText(cleanText) && (cleanText.length >= 2 || /[\s,。？！，?!]/.test(cleanText));
+    var isCap = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+    var voices = (window.speechSynthesis && window.speechSynthesis.getVoices) ? window.speechSynthesis.getVoices() : [];
+    var hasZhVoice = voices.some(function(v) {
+      return v.lang && (v.lang.toLowerCase() === 'zh-cn' || v.lang.toLowerCase().indexOf('zh') === 0);
     });
+
+    if (isSentence) {
+      if (hasZhVoice && !isCap) {
+        trySpeechSynthFallback(true);
+      } else {
+        playGoogleTts();
+      }
+    } else {
+      playOfflineSyllables();
+    }
   }
   function playHappyFanfare() {
     try {
