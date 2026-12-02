@@ -8895,7 +8895,7 @@ button.jr-next{width:calc(100% - 32px);text-align:left;font:inherit;-webkit-appe
 .rd-tile__tone{font:500 28px/34px var(--f);color:var(--text)}
 
 /* Onboarding: write one character (11-07, Laoshi 13). */
-.ob-wr{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px}
+.ob3{overscroll-behavior-x:none}.ob-wr,.ob-wr__box,#ob-wr,#ob-wr svg{touch-action:none!important;overscroll-behavior:contain!important}.ob-wr{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px}
 .ob-wr__box{width:100%;max-width:280px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;
   border-radius:20px;background:var(--sunk);
   background-image:linear-gradient(var(--hair),var(--hair)),linear-gradient(var(--hair),var(--hair));
@@ -9033,7 +9033,7 @@ html[data-accent="red"] .tabbar--dark .tab.on{color:#FF7B7F}
 
 /* وزیرمتن سر استک فونت‌های پایه می‌نشیند؛ ولی فونت حروف چینی
    (--f-han) دست‌نخورده می‌ماند تا حروف چینی همیشه درست رندر شوند.
-   نویسه‌های لاتینِ خاص (مثل اعراب پین‌یین ǎ ǐ) که در وزیرمتن نیستند
+   هانزی‌های لاتینِ خاص (مثل اعراب پین‌یین ǎ ǐ) که در وزیرمتن نیستند
    به‌طور خودکار به Manrope برمی‌گردند. */
 html[dir="rtl"]{
   --f:"Vazirmatn","Manrope","Noto Sans SC","Noto Sans Khmer",system-ui,sans-serif;
@@ -9068,7 +9068,7 @@ html[dir="rtl"] .me-scr .me-row,html[dir="rtl"] .me-col .me-row,
 html[dir="rtl"] .me-scr .me-opt,html[dir="rtl"] .me-col .me-opt{text-align:right}
 
 /* پخش‌کننده‌ی کلیپ: جمله‌ی چینی و فهرست خط‌ها چپ‌به‌راست می‌مانند
-   (ترتیب واقعی نویسه‌ها) و از سمت چپِ صفحه پر می‌شوند؛ ترجمه‌ی
+   (ترتیب واقعی هانزی‌ها) و از سمت چپِ صفحه پر می‌شوند؛ ترجمه‌ی
    فارسی زیرشان با bidi خودش درست رندر می‌شود. */
 html[dir="rtl"] .ff-words,
 html[dir="rtl"] .ff-words .ff-row,
@@ -9352,7 +9352,7 @@ html[dir="rtl"] .cq-char {
   text-align: center !important;
 }
 
-/* ۳. نویسه‌ها، پین‌یین‌ها و بلوک‌های هیروگلیف در تمام اسکرین‌ها */
+/* ۳. هانزی‌ها، پین‌یین‌ها و بلوک‌های هیروگلیف در تمام اسکرین‌ها */
 html[dir="rtl"] .han,
 html[dir="rtl"] .han-mix,
 html[dir="rtl"] .py,
@@ -20621,7 +20621,7 @@ html[data-duo-theme="1"] .wk-soon__s {
   color: #94A3B8 !important;
 }
 
-/* ── اصلاح شیت برگه تمرین (انتخاب نویسه‌ها و دکمه همرسانی) ── */
+/* ── اصلاح شیت برگه تمرین (انتخاب هانزی‌ها و دکمه همرسانی) ── */
 html[data-duo-theme="1"] .ws-char.is-on {
   background: rgba(88, 204, 2, 0.18) !important;
   border-color: #58CC02 !important;
@@ -20698,6 +20698,31 @@ html[data-duo-theme="1"] .wk-day.is-today {
   background: #131F24 !important;
   color: #58CC02 !important;
   border-color: #58CC02 !important;
+}
+
+/* Fix popup/search sheet z-index above tabbar and prevent horizontal scroll on Vocab */
+#layer.layer,
+.layer {
+  z-index: 220 !important;
+}
+#upd-card,
+#upd-wall {
+  display: none !important;
+}
+.scr,
+.scr.vc,
+.vc,
+.vb,
+.vb-body {
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.vc > *,
+.vb-body > * {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
 }
 
 

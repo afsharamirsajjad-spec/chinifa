@@ -333,8 +333,8 @@ resolvePy: function(str) {
         "icon": "edit-3",
         "desc": "رازهای خط چینی، ۸ خط پایه هانزی، ترتیب و جهت قلم به همراه تمرین دست‌خط تعاملی",
         "intro": {
-          "title": "اصول نگارش نویسه‌های چینی (هانزی)",
-          "lead": "نویسه‌های چینی بر خلاف الفبای لاتین، بر اساس خطوط استاندارد و قوانین هندسی دقیق نوشته می‌شوند:",
+          "title": "اصول نگارش هانزی‌های چینی (هانزی)",
+          "lead": "هانزی‌های چینی بر خلاف الفبای لاتین، بر اساس خطوط استاندارد و قوانین هندسی دقیق نوشته می‌شوند:",
           "points": [
             "خط افقی (Héng 一): از چپ به راست نوشته می‌شود",
             "خط عمودی (Shù 丨): از بالا به پایین کشیده می‌شود",
@@ -380,14 +380,14 @@ resolvePy: function(str) {
                 "target": "一",
                 "py": "yī",
                 "meaning": "عدد یک (خط افقی بنیادین)",
-                "prompt": "نویسه «一» (yī) به معنی عدد یک را با کشیدن خط افقی از چپ به راست بنویسید:"
+                "prompt": "هانزی «一» (yī) به معنی عدد یک را با کشیدن خط افقی از چپ به راست بنویسید:"
               },
               {
                 "type": "write",
                 "target": "十",
                 "py": "shí",
                 "meaning": "عدد ده (ترکیب افقی و عمودی)",
-                "prompt": "نویسه «十» (shí) به معنی عدد ده را به ترتیب (اول افقی، بعد عمودی) بنویسید:"
+                "prompt": "هانزی «十» (shí) به معنی عدد ده را به ترتیب (اول افقی، بعد عمودی) بنویسید:"
               }
             ]
           }
@@ -8619,7 +8619,7 @@ resolvePy: function(str) {
               '<div class="pc-hero__py py">nǐ hǎo</div>' +
               '<div class="pc-hero__hz han">你好</div>' +
             '</div>' +
-            '<p>پین‌یین روش خواندن نویسه‌های چینی است؛ پین‌یین همیشه بالای هان‌زی قرار می‌گیرد تا تلفظ دقیق هر نویسه را نشان دهد.</p>' +
+            '<p>پین‌یین روش خواندن هانزی‌های چینی است؛ پین‌یین همیشه بالای هان‌زی قرار می‌گیرد تا تلفظ دقیق هر هانزی را نشان دهد.</p>' +
             '<h3><i class="b4">1</i>هر هجا سه بخش دارد</h3>' +
             '<div class="pc-card">' +
               '<div class="pc-dia" dir="ltr">' +
@@ -8756,7 +8756,7 @@ resolvePy: function(str) {
           }
         }
         var wrHintMsg = runner._uWriteHint
-          ? 'نویسه را کامل بنویسید.'
+          ? 'هانزی را کامل بنویسید.'
           : (correctAnsLabel ? ('پاسخ درست: ' + esc(correctAnsLabel)) : 'دقت کنید و دوباره تلاش کنید.');
         fbSheet = '<div class="u-feedback is-wrong" dir="rtl">' +
           '<div class="u-fb-main">' +
@@ -8909,7 +8909,7 @@ resolvePy: function(str) {
         if (sayZh && window.UnitActions && UnitActions.unitPlaySay) UnitActions.unitPlaySay({ text: sayZh, py: sayPy });
       }
 
-      // نویسنده‌ی نویسه در تمرین نوشتن — آموزش و تمرین ۵ مرحله‌ای
+      // نویسنده‌ی هانزی در تمرین نوشتن — آموزش و تمرین ۵ مرحله‌ای
       var box = document.getElementById("u-writer-box");
       if (box && window.HanziWriter && ex && ex.type === "write") {
         var ch = String(ex.hanzi || ex.char || ex.target || "").trim().charAt(0);

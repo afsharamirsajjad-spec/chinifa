@@ -1009,7 +1009,7 @@ html[data-duo-theme="1"] .wk-soon__s {
   color: #94A3B8 !important;
 }
 
-/* ── اصلاح شیت برگه تمرین (انتخاب نویسه‌ها و دکمه همرسانی) ── */
+/* ── اصلاح شیت برگه تمرین (انتخاب هانزی‌ها و دکمه همرسانی) ── */
 html[data-duo-theme="1"] .ws-char.is-on {
   background: rgba(88, 204, 2, 0.18) !important;
   border-color: #58CC02 !important;
@@ -1086,4 +1086,29 @@ html[data-duo-theme="1"] .wk-day.is-today {
   background: #131F24 !important;
   color: #58CC02 !important;
   border-color: #58CC02 !important;
+}
+
+/* Fix popup/search sheet z-index above tabbar and prevent horizontal scroll on Vocab */
+#layer.layer,
+.layer {
+  z-index: 220 !important;
+}
+#upd-card,
+#upd-wall {
+  display: none !important;
+}
+.scr,
+.scr.vc,
+.vc,
+.vb,
+.vb-body {
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.vc > *,
+.vb-body > * {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
 }

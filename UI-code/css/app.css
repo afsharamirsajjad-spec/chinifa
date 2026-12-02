@@ -8894,7 +8894,7 @@ button.jr-next{width:calc(100% - 32px);text-align:left;font:inherit;-webkit-appe
 .rd-tile__tone{font:500 28px/34px var(--f);color:var(--text)}
 
 /* Onboarding: write one character (11-07, Laoshi 13). */
-.ob-wr{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px}
+.ob3{overscroll-behavior-x:none}.ob-wr,.ob-wr__box,#ob-wr,#ob-wr svg{touch-action:none!important;overscroll-behavior:contain!important}.ob-wr{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px}
 .ob-wr__box{width:100%;max-width:280px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;
   border-radius:20px;background:var(--sunk);
   background-image:linear-gradient(var(--hair),var(--hair)),linear-gradient(var(--hair),var(--hair));
