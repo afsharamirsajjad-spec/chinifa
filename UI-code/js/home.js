@@ -442,12 +442,21 @@
 
     // نوار هدر بالای هوم
     var curStreak = (w.Store && w.Store.state && typeof w.Store.state.streak === 'number') ? w.Store.state.streak : 0;
+    var curXp = (w.Store && w.Store.state && typeof w.Store.state.xp === 'number') ? w.Store.state.xp : 0;
+    try {
+      var duoXp = parseInt(localStorage.getItem('chinifa_duo_xp') || '0', 10) || 0;
+      if (duoXp > curXp) curXp = duoXp;
+    } catch(_) {}
     h += '  <div class="kan-home-top-bar">';
     h += '    <div class="kan-chip-cluster">';
     h += '      <button class="kan-chip-btn kan-chip-streak" data-act="go" data-arg=\'{"s":"week"}\' type="button" aria-label="عملکرد ماهانه">';
     h += '        <img src="' + BASE + 'icon_flame_3d.webp" class="kan-chip-icon" alt="Streak" style="width:20px;height:20px;margin-left:4px;">';
     h += '        <span>زنجیره</span>';
     h += '        <span class="kan-streak-badge">' + (w.toFaDigits ? w.toFaDigits(curStreak) : curStreak) + '</span>';
+    h += '      </button>';
+    h += '      <button class="kan-chip-btn kan-chip-xp" data-act="go" data-arg=\'{"s":"week"}\' type="button" aria-label="امتیاز XP" style="margin-right:6px;">';
+    h += '        <span style="font-size:15px;margin-left:3px;">⚡</span>';
+    h += '        <span class="kan-streak-badge" dir="ltr">' + (w.toFaDigits ? w.toFaDigits(curXp) : curXp) + '</span>';
     h += '      </button>';
     h += '    </div>';
     var curCourse = getCurrentCourse();
@@ -1455,6 +1464,18 @@
         if (tabbar && !tabbar.hidden) {
           renderEnhancedTabbar('home');
         }
+        try {
+          var je = localStorage.getItem('chinifa_duo_just_earned');
+          if (je) {
+            localStorage.removeItem('chinifa_duo_just_earned');
+            var info = JSON.parse(je);
+            if (info && info.xp && Date.now() - (info.ts || 0) < 30000 && w.UI && w.UI.toast) {
+              setTimeout(function() {
+                w.UI.toast('آفرین! امروز تمرین کردی · +' + info.xp + ' XP' + (info.streak ? ' · زنجیره ' + info.streak + ' روز 🔥' : ''), { light: true });
+              }, 250);
+            }
+          }
+        } catch(_) {}
       }
     };
   }
