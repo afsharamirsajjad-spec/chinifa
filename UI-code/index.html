@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; frame-src 'self' https: http:; connect-src 'self' https: http:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0FA968">
+<meta name="theme-color" id="meta-theme-color" content="#0FA968">
 <!-- Added to the home screen on an iPhone, this is what opens it without
      Safari's address bar around it â€” the manifest's display:standalone is
      enough on iOS 16.4 and up and nothing at all below it. The translucent
@@ -24,8 +24,8 @@
 <link rel="icon" sizes="108x108" href="icons/icon-108.png">
 <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script>try{var _st=JSON.parse(localStorage.getItem('chinifa.v1')||'{}');if(_st.accent)document.documentElement.setAttribute('data-accent',_st.accent);}catch(e){}</script>
-<link rel="stylesheet" href="css/chinifa-app.bundle.css?v=00246a38">
+<script>try{var _st=JSON.parse(localStorage.getItem('chinifa.v1')||'{}');if(_st.accent)document.documentElement.setAttribute('data-accent',_st.accent);var _dt=localStorage.getItem('chinifa_duo_theme');var _isDark=(_dt==='1');document.documentElement.setAttribute('data-duo-theme',_isDark?'1':'0');var _mt=document.getElementById('meta-theme-color');if(_mt)_mt.setAttribute('content',_isDark?'#131F24':'#0FA968');}catch(e){}</script>
+<link rel="stylesheet" href="css/chinifa-app.bundle.css?v=95ed1c9e">
 <style id="chinifa-splash-critical-css">
 #chinifa-splash {
   position: absolute;
@@ -209,6 +209,6 @@
     </div>
   </div>
 
-  <script src="js/chinifa-app.bundle.js?v=2403f4ef" defer></script>
+  <script src="js/chinifa-app.bundle.js?v=d06b526f" defer></script>
 </body>
 </html>

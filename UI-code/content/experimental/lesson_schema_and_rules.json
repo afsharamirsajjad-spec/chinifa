@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.2",
+  "how_to_add_or_edit_lessons_fa": {
+    "1_add_new_lesson": "یک فایل JSON جدید (مثلاً lesson2_duolingo.json) در پوشهٔ UI-code/content/experimental/ بساز و یک ورودی به UI-code/content/experimental/lessons_index.json اضافه کن؛ منوی انتخاب درس در بالای صفحه خودکار فعال می‌شود.",
+    "2_edit_content": "برای کم یا زیاد کردن لغت‌ها، دیالوگ‌ها یا تمرین‌ها، کافی است به آرایه‌های words، lines یا exercises در همان فایل JSON اضافه یا از آن‌ها کم کنی؛ موتور مسیر و حلقهٔ پیشرفت خودکار با تعداد جدید تنظیم می‌شود.",
+    "3_auto_features": [
+      "تمام واژگان هر درس خودکار به دیکشنری پاپ‌آپ، پین‌یین و پخش صوت اضافه می‌شوند.",
+      "در بخش لغات: فلش‌کارت -> تشخیص صدا -> انتخاب معنی -> تلفظ با میکروفون -> ساخت کاراکتر -> کشیدن هدایت‌شده (کامل + نیمه) -> کشیدن از حافظه -> تست ۴ گزینه‌ای خودکار ساخته می‌شود.",
+      "در پایان هر دایره، صفحهٔ جشن با اژدهای چینی‌فا، شمارشگر امتیاز/دقت/زمان و افکت صوتی نمایش داده می‌شود."
+    ]
+  },
+  "lessons_index_format": {
+    "lessons": [
+      {
+        "lesson_no": 1,
+        "title_zh": "你好！",
+        "title_fa": "سلام، تشکر و خداحافظی",
+        "file": "content/experimental/lesson1_duolingo.json"
+      }
+    ]
+  },
+  "lesson_json_template": {
+    "lesson_no": 2,
+    "level": "HSK1",
+    "title_zh": "عنوان چینی درس",
+    "title_fa": "عنوان کوتاه فارسی درس",
+    "path_style": "duolingo_vertical_nodes",
+    "estimated_minutes": 3,
+    "nodes": [
+      {
+        "node_id": "L2_N01",
+        "order": 1,
+        "section": 1,
+        "type": "vocab",
+        "title_fa": "لغات ۱",
+        "words": [
+          { "zh": "叫", "pinyin": "jiào", "tones": [4], "fa": "نامیدن" }
+        ],
+        "exercises": [
+          {
+            "type": "mcq",
+            "question": "معنی «叫» چیست؟",
+            "options": ["نامیدن", "سلام", "ممنون", "خداحافظ"],
+            "answer": 0,
+            "explanation_fa": "«叫» یعنی نامیدن."
+          }
+        ]
+      },
+      {
+        "node_id": "L2_N02",
+        "order": 2,
+        "section": 1,
+        "type": "dialogue",
+        "title_fa": "مکالمه ۱",
+        "lines": [
+          { "speaker_fa": "گوینده", "zh": "你好！", "pinyin": "Nǐ hǎo!", "fa": "سلام!" }
+        ],
+        "exercises": [
+          {
+            "type": "mcq",
+            "question": "سوال درک مطلب ۴ گزینه‌ای",
+            "options": ["گزینه ۱", "گزینه ۲", "گزینه ۳", "گزینه ۴"],
+            "answer": 0,
+            "explanation_fa": "توضیح کوتاه"
+          }
+        ]
+      },
+      {
+        "node_id": "L2_N03",
+        "order": 3,
+        "section": 1,
+        "type": "pronunciation",
+        "title_fa": "درسنامه · نکته ۱",
+        "pinyin_lesson": {
+          "title": "عنوان کوتاه درسنامه",
+          "cards": [
+            { "heading": "تیتر نکته", "body": "توضیح کوتاه و کاربردی" }
+          ]
+        },
+        "rule_fa": "خلاصه قاعده",
+        "examples": [
+          { "zh": "مثال", "pinyin": "lìzi", "tone": 4, "fa": "توضیح مثال" }
+        ],
+        "exercises": [
+          {
+            "type": "mcq",
+            "question": "سوال ۴ گزینه‌ای",
+            "options": ["گزینه ۱", "گزینه ۲", "گزینه ۳", "گزینه ۴"],
+            "answer": 0,
+            "explanation_fa": "توضیح کوتاه"
+          }
+        ]
+      },
+      {
+        "node_id": "L2_N10",
+        "order": 10,
+        "section": "workbook",
+        "is_special": true,
+        "title_fa": "تمرین جامع / ورکبوک",
+        "exercises": [
+          {
+            "skill": "vocab",
+            "type": "match",
+            "pairs": [
+              { "zh": "چینی ۱", "fa": "فارسی ۱" },
+              { "zh": "چینی ۲", "fa": "فارسی ۲" }
+            ]
+          },
+          {
+            "skill": "dialogue",
+            "type": "order",
+            "parts": ["بخش ۲", "بخش ۱"],
+            "correct_order": ["بخش ۱", "بخش ۲"],
+            "explanation_fa": "جملهٔ صحیح"
+          }
+        ]
+      }
+    ]
+  }
+}

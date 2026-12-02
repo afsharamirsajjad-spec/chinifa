@@ -7492,7 +7492,7 @@ resolvePy: function(str) {
         var completedCount = (prog.miniProgress && prog.miniProgress[sec.id]) || 0;
         var totalCount = (sec.miniLessons && sec.miniLessons.length) || 4;
         var isDone = completedCount >= totalCount;
-        var isLocked = !isPreviousDone;
+        var isLocked = false;
         isPreviousDone = isDone;
         var secTitle = isSixSubMode ? (faNum(idx + 1) + '. ' + (sec.titleFa || sec.title || ('زیردرس ' + faNum(idx + 1)))) : (legacyTitles[idx] || sec.titleFa);
 
@@ -7766,7 +7766,7 @@ resolvePy: function(str) {
       (sec.miniLessons || []).forEach(function(mini, mIdx) {
         var isDone = (mIdx < completedCount);
         var isCurrent = (mIdx === completedCount);
-        var isLocked = !isDone && !isCurrent;
+        var isLocked = false;
         var iconSrc = getStageIcon(sec.id, mIdx);
         
         // نشان و عنوان مرحله؛ بدون جملات توضیحی طولانی، کاملاً مینیمال و یکپارچه

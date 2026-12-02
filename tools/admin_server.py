@@ -438,6 +438,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json({"results": search_all(qs.get("q", [""])[0])})
             if cmd == "backups":
                 return self._json({"backups": backups_for(qs.get("path", [""])[0])})
+            if cmd == "duo-lessons":
+                idx_fp = os.path.join(UI, "content", "experimental", "lessons_index.json")
+                data = read_json_file(idx_fp) if os.path.exists(idx_fp) else {"lessons": []}
+                return self._json(data)
             if cmd in ("build_status", "task_status"):
                 name = "build" if cmd == "build_status" else qs.get("task", ["build"])[0]
                 st = dict(TASKS.get(name, TASKS["build"]))
@@ -575,6 +579,111 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
+        if u.path in ("/admin/api/duo-preview", "/admin/api/duo-publish"):
+            ln = int(self.headers.get("Content-Length", 0))
+            try:
+                body = json.loads(self.rfile.read(ln).decode("utf-8")) if ln else {}
+            except Exception as ex:
+                return self._json({"ok": False, "error": "JSON نامعتبر: " + str(ex)}, 400)
+            lesson = body.get("lesson", body) if isinstance(body, dict) else {}
+            if not isinstance(lesson, dict) or not isinstance(lesson.get("nodes"), list) or not lesson["nodes"]:
+                return self._json({"ok": False, "error": "فیلد nodes باید یک آرایه غیرخالی باشد."}, 400)
+            lno = int(lesson.get("lesson_no") or 0)
+            if lno <= 0:
+                return self._json({"ok": False, "error": "شماره درس (lesson_no) باید عدد مثبت باشد."}, 400)
+            if not lesson.get("title_fa"):
+                return self._json({"ok": False, "error": "عنوان فارسی (title_fa) الزامی است."}, 400)
+
+            exp_dir = os.path.join(UI, "content", "experimental")
+            os.makedirs(exp_dir, exist_ok=True)
+            words_cnt = sum(len(n.get("words") or []) for n in lesson["nodes"])
+            ex_cnt = sum(len(n.get("exercises") or []) for n in lesson["nodes"])
+
+            if u.path == "/admin/api/duo-preview":
+                prev_fp = os.path.join(exp_dir, "_preview_lesson.json")
+                io.open(prev_fp, "w", encoding="utf-8").write(json.dumps(lesson, ensure_ascii=False, indent=2))
+                return self._json({
+                    "ok": True,
+                    "previewUrl": "/app/index.html?previewDuo=1&_t=" + str(int(time.time())),
+                    "stats": {"lesson_no": lno, "nodes": len(lesson["nodes"]), "words": words_cnt, "exercises": ex_cnt}
+                })
+
+            # publish permanently
+            rel_file = "content/experimental/lesson%d_duolingo.json" % lno
+            target_fp = os.path.join(UI, rel_file.replace("/", os.sep))
+            backup(target_fp)
+            raw_bytes = json.dumps(lesson, ensure_ascii=False, indent=2).encode("utf-8")
+            write_both(rel_file, raw_bytes)
+
+            idx_rel = "content/experimental/lessons_index.json"
+            idx_fp = os.path.join(UI, idx_rel.replace("/", os.sep))
+            idx_data = read_json_file(idx_fp) if os.path.exists(idx_fp) else {"lessons": []}
+            lessons_list = [x for x in (idx_data.get("lessons") or []) if int(x.get("lesson_no") or 0) != lno]
+            lessons_list.append({
+                "lesson_no": lno,
+                "title_zh": lesson.get("title_zh", ""),
+                "title_fa": lesson.get("title_fa", ""),
+                "file": rel_file
+            })
+            lessons_list.sort(key=lambda x: int(x.get("lesson_no") or 0))
+            idx_data["lessons"] = lessons_list
+            backup(idx_fp)
+            write_both(idx_rel, json.dumps(idx_data, ensure_ascii=False, indent=2).encode("utf-8"))
+            return self._json({"ok": True, "file": rel_file, "lessons": lessons_list})
+
+        if u.path == "/admin/api/duo-workbook":
+            ln = int(self.headers.get("Content-Length", 0))
+            try:
+                body = json.loads(self.rfile.read(ln).decode("utf-8")) if ln else {}
+            except Exception as ex:
+                return self._json({"ok": False, "error": "JSON نامعتبر: " + str(ex)}, 400)
+            lno = int(body.get("lesson_no") or 0)
+            wb_raw = body.get("workbook")
+            wb_nodes = wb_raw.get("nodes") if isinstance(wb_raw, dict) else wb_raw
+            if lno <= 0:
+                return self._json({"ok": False, "error": "شماره درس معتبر وارد کنید."}, 400)
+            if not isinstance(wb_nodes, list) or not wb_nodes:
+                return self._json({"ok": False, "error": "ورکبوک باید یک آرایه غیرخالی از حلقه‌ها (یا آبجکت دارای nodes) باشد."}, 400)
+
+            exp_dir = os.path.join(UI, "content", "experimental")
+            rel_file = "content/experimental/lesson%d_duolingo.json" % lno
+            target_fp = os.path.join(UI, rel_file.replace("/", os.sep))
+            if not os.path.exists(target_fp):
+                return self._json({"ok": False, "error": "ابتدا خود درس " + str(lno) + " را ثبت کنید."}, 404)
+
+            lesson = read_json_file(target_fp)
+            base_nodes = [n for n in (lesson.get("nodes") or []) if not n.get("is_special") and n.get("section") != "workbook"]
+            next_order = len(base_nodes) + 1
+            clean_wb = []
+            for idx_n, wn in enumerate(wb_nodes):
+                if not isinstance(wn, dict):
+                    continue
+                wn_copy = dict(wn)
+                wn_copy["section"] = "workbook"
+                wn_copy["is_special"] = True
+                wn_copy["order"] = next_order + idx_n
+                if not wn_copy.get("node_id"):
+                    wn_copy["node_id"] = "L%d_WB%02d" % (lno, idx_n + 1)
+                clean_wb.append(wn_copy)
+
+            lesson["nodes"] = base_nodes + clean_wb
+            ex_cnt = sum(len(n.get("exercises") or []) for n in clean_wb)
+
+            if body.get("preview"):
+                prev_fp = os.path.join(exp_dir, "_preview_lesson.json")
+                io.open(prev_fp, "w", encoding="utf-8").write(json.dumps(lesson, ensure_ascii=False, indent=2))
+                return self._json({
+                    "ok": True,
+                    "previewUrl": "/app/index.html?previewDuo=1&_t=" + str(int(time.time())),
+                    "wbNodes": clean_wb,
+                    "baseCount": len(base_nodes),
+                    "stats": {"lesson_no": lno, "wb_circles": len(clean_wb), "exercises": ex_cnt}
+                })
+
+            backup(target_fp)
+            write_both(rel_file, json.dumps(lesson, ensure_ascii=False, indent=2).encode("utf-8"))
+            return self._json({"ok": True, "file": rel_file, "wb_circles": len(clean_wb), "exercises": ex_cnt})
+
         if u.path == "/admin/api/build":
             run_task("build")
             return self._json({"ok": True, "started": True})

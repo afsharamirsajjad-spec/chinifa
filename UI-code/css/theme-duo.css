@@ -1,0 +1,1089 @@
+/* ============================================================
+   theme-duo.css — استایل تم روشن/تیره و مسیر دایره‌ای دولینگویی
+   ============================================================ */
+
+html[data-duo-theme="1"] {
+  --bg: #131F24 !important;
+  --bg-home: #131F24 !important;
+  --surf: #1B2B32 !important;
+  --surf-2: #22333B !important;
+  --card: #1B2B32 !important;
+  --card2: #22333B !important;
+  --sheet: #1B2B32 !important;
+  --text: #FFFFFF !important;
+  --text2: #CBD5E1 !important;
+  --text3: #94A3B8 !important;
+  --muted: #94A3B8 !important;
+  --line: #2B3B44 !important;
+  --line2: #23323A !important;
+  --hair: #37464F !important;
+  --chip: #1B2B32 !important;
+  --sunk: #17242A !important;
+  --track: #26353D !important;
+  --input-bg: #1B2B32 !important;
+  --bar: rgba(19, 31, 36, 0.96) !important;
+  --bar-line: #26353D !important;
+  --pill: rgba(88, 204, 2, 0.16) !important;
+  --accent-soft: rgba(88, 204, 2, 0.14) !important;
+  --tint: rgba(88, 204, 2, 0.16) !important;
+  --tint-line: rgba(88, 204, 2, 0.35) !important;
+  --on-soft: #58CC02 !important;
+  --ico: #58CC02 !important;
+  --brand: #58CC02 !important;
+  --brand-dark: #46A302 !important;
+  --brand-deep: #58CC02 !important;
+  --brand-light: #7CE229 !important;
+  --brand-mint: #58CC02 !important;
+  --btn: #1B2B32 !important;
+  --btn-hi: #24363F !important;
+  --accent: #58CC02 !important;
+  --green: #58CC02 !important;
+  --warn-bg: rgba(255, 200, 0, 0.12) !important;
+  --warn-line: rgba(255, 200, 0, 0.35) !important;
+  --danger-bg: rgba(255, 75, 75, 0.14) !important;
+  --danger-line: rgba(255, 75, 75, 0.35) !important;
+  --lock-veil: rgba(19, 31, 36, 0.85) !important;
+  --chevron: #64748B !important;
+  --primary-emerald: #58CC02 !important;
+  --primary-light: rgba(88, 204, 2, 0.16) !important;
+  --card-bg: #1B2B32 !important;
+  --card-border: #37464F !important;
+  color-scheme: dark;
+}
+
+/* سگمنت، چیپ‌ها، کارت دعوت و نشان‌ها در تب‌های کاوش، پادکست، واژگان و من */
+html[data-duo-theme="1"] .seg {
+  background: #1B2B32 !important;
+  border: 1.5px solid #2B3B44 !important;
+}
+html[data-duo-theme="1"] .seg__b {
+  color: #94A3B8 !important;
+}
+html[data-duo-theme="1"] .seg__b.on {
+  background: #58CC02 !important;
+  color: #131F24 !important;
+  font-weight: 900 !important;
+  box-shadow: 0 2px 0 #3E8E02 !important;
+}
+html[data-duo-theme="1"] .hm-cta--white {
+  background: #1B2B32 !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #37464F !important;
+}
+html[data-duo-theme="1"] .me-band {
+  background: linear-gradient(135deg, #1B3B2B 0%, #131F24 100%) !important;
+  border-bottom: 1px solid #26353D !important;
+}
+html[data-duo-theme="1"] .me-badge.on .me-badge__disc {
+  background: rgba(255, 200, 0, 0.18) !important;
+  color: #FFC800 !important;
+}
+
+html[data-duo-theme="1"],
+html[data-duo-theme="1"] body,
+html[data-duo-theme="1"] .stage,
+html[data-duo-theme="1"] .device,
+html[data-duo-theme="1"] .app,
+html[data-duo-theme="1"] .screen-host,
+html[data-duo-theme="1"] .scr,
+html[data-duo-theme="1"] .hm.hm--jr {
+  background: #131F24 !important;
+  color: #FFFFFF !important;
+}
+
+/* ── بازطراحی سراسری کارت‌ها، پنل‌ها و مودال‌ها در کل اپلیکیشن ── */
+html[data-duo-theme="1"] .card,
+html[data-duo-theme="1"] .panel,
+html[data-duo-theme="1"] .sheet,
+html[data-duo-theme="1"] .modal-card,
+html[data-duo-theme="1"] .kan-level-modal,
+html[data-duo-theme="1"] .kan-login-modal,
+html[data-duo-theme="1"] .kan-paywall-card,
+html[data-duo-theme="1"] .uc-card,
+html[data-duo-theme="1"] .uc-sec-card,
+html[data-duo-theme="1"] .lib-card,
+html[data-duo-theme="1"] .voc-card,
+html[data-duo-theme="1"] .exp-card,
+html[data-duo-theme="1"] .me-card {
+  background: #1B2B32 !important;
+  border-color: #37464F !important;
+  color: #FFFFFF !important;
+}
+
+html[data-duo-theme="1"] .topbar,
+html[data-duo-theme="1"] .hdr,
+html[data-duo-theme="1"] .scr-hdr,
+html[data-duo-theme="1"] .uc-topbar {
+  background: rgba(19, 31, 36, 0.96) !important;
+  border-bottom: 1.5px solid #26353D !important;
+  color: #FFFFFF !important;
+}
+
+html[data-duo-theme="1"] input,
+html[data-duo-theme="1"] textarea,
+html[data-duo-theme="1"] select {
+  background: #1B2B32 !important;
+  border-color: #37464F !important;
+  color: #FFFFFF !important;
+}
+
+/* ── هدر بالای صفحه خانه (فقط زنجیره + انتخاب سطح) ── */
+html[data-duo-theme="1"] .kan-home-top-bar {
+  background: rgba(19, 31, 36, 0.96) !important;
+  border-bottom: 1.5px solid #26353D !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+  padding: 10px 14px !important;
+}
+
+html[data-duo-theme="1"] .kan-chip-btn {
+  background: #1B2B32 !important;
+  border: 1.5px solid #37464F !important;
+  color: #F8FAFC !important;
+  box-shadow: 0 3px 0 #0E171B !important;
+  white-space: nowrap !important;
+  height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 14px !important;
+  font-size: 13px !important;
+}
+
+html[data-duo-theme="1"] .kan-chip-btn.kan-chip-streak {
+  background: rgba(255, 200, 0, 0.14) !important;
+  border-color: rgba(255, 200, 0, 0.45) !important;
+  color: #FFC800 !important;
+}
+
+html[data-duo-theme="1"] .kan-chip-btn.kan-level-chip {
+  background: rgba(88, 204, 2, 0.14) !important;
+  border-color: rgba(88, 204, 2, 0.45) !important;
+  color: #58CC02 !important;
+}
+
+html[data-duo-theme="1"] .kan-level-badge {
+  background: #58CC02 !important;
+  color: #131F24 !important;
+  border-radius: 8px !important;
+  padding: 2px 7px !important;
+  font-weight: 900 !important;
+}
+
+/* ── مسیر دایره‌ای یکپارچه برای هر دو تم روز (روشن) و شب (تیره) ── */
+/* کارت معرفی کتاب و شخصیت‌ها در بالای مسیر دایره‌ای */
+.kan-duo-intro-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  box-shadow: 0 4px 0 #E2E8F0;
+  cursor: pointer;
+  text-align: right;
+  color: #0F172A;
+  transition: transform 0.12s ease;
+}
+.kan-duo-intro-card:active { transform: translateY(3px); box-shadow: 0 1px 0 #E2E8F0; }
+.kan-duo-intro-ico {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: #fdffb6; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+}
+.kan-duo-intro-txt { flex: 1; min-width: 0; }
+.kan-duo-intro-title { font-size: 14px; font-weight: 900; color: #0F172A; }
+.kan-duo-intro-sub { font-size: 11.5px; font-weight: 700; color: #64748B; margin-top: 2px; }
+.kan-duo-intro-go { font-size: 20px; font-weight: 900; color: #94A3B8; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+html[data-duo-theme="1"] .kan-duo-intro-card {
+  background: #1B2B32 !important;
+  border-color: #37464F !important;
+  box-shadow: 0 4px 0 #0E171B !important;
+  color: #FFFFFF !important;
+}
+html[data-duo-theme="1"] .kan-duo-intro-title { color: #FFFFFF !important; }
+html[data-duo-theme="1"] .kan-duo-intro-sub { color: #94A3B8 !important; }
+html[data-duo-theme="1"] .ci-screen,
+html[data-duo-theme="1"] .ci-head {
+  background: #131F24 !important;
+  color: #FFFFFF !important;
+  border-color: #26353D !important;
+}
+html[data-duo-theme="1"] .ci-env-card {
+  background: #1B2B32 !important;
+  border-color: #37464F !important;
+  color: #FFFFFF !important;
+}
+
+.kan-duo-unit-wrap {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 8px 14px 14px;
+}
+
+.sec-banner {
+  position: relative;
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--unit-bg, #caffbf);
+  box-shadow: 0 5px 0 var(--unit-shadow, #8CE07B);
+  margin: 6px 0 18px;
+  color: #131F24;
+}
+.sec-banner > svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.35;
+}
+.sec-banner-txt { flex: 1; min-width: 0; text-align: center; padding: 0 28px; }
+.sec-banner-kicker { font-size: 11px; font-weight: 800; opacity: 0.78; margin-bottom: 3px; color: #131F24; }
+.sec-banner-zh { font-size: 17px; font-weight: 900; color: #131F24; line-height: 1.3; text-align: center; }
+.sec-banner-py { font-size: 12px; font-weight: 800; color: rgba(19, 31, 36, 0.78); line-height: 1.3; margin-bottom: 3px; text-align: center; }
+.sec-banner-title { font-size: 13.5px; font-weight: 800; color: #131F24; line-height: 1.4; text-align: center; }
+
+/* پالت رنگی اختصاصی هر درس */
+.kan-duo-unit--p1 { --unit-bg: #caffbf; --unit-shadow: #8CE07B; } /* Tea Green */
+.kan-duo-unit--p2 { --unit-bg: #9bf6ff; --unit-shadow: #52D1E0; } /* Electric Aqua */
+.kan-duo-unit--p3 { --unit-bg: #bdb2ff; --unit-shadow: #8E7DF0; } /* Periwinkle */
+.kan-duo-unit--p4 { --unit-bg: #ffadad; --unit-shadow: #E07B7B; } /* Powder Blush */
+.kan-duo-unit--p5 { --unit-bg: #ffd6a5; --unit-shadow: #E0A563; } /* Apricot Cream */
+.kan-duo-unit--p6 { --unit-bg: #a0c4ff; --unit-shadow: #6996E8; } /* Baby Blue Ice */
+.kan-duo-unit--p7 { --unit-bg: #ffc6ff; --unit-shadow: #D98CD9; } /* Mauve */
+.kan-duo-unit--p8 { --unit-bg: #fdffb6; --unit-shadow: #D8DC72; } /* Cream */
+
+.node-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 12px;
+  position: relative;
+  width: 100%;
+}
+.node-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.node-row.off-r .node-inner { transform: translateX(-34px); }
+.node-row.off-l .node-inner { transform: translateX(34px); }
+.node-row.off-c .node-inner { transform: translateX(0); }
+
+.path-side-art {
+  position: absolute;
+  top: 4px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.path-side-art.is-right { right: 10px; }
+.path-side-art.is-left { left: 10px; }
+.path-side-art.is-flipped svg { transform: scaleX(-1); }
+
+.path-dragon-float svg {
+  width: 96px;
+  height: 82px;
+  filter: drop-shadow(0 8px 16px rgba(88, 204, 2, 0.22));
+  animation: kanDragonFloat 3.4s ease-in-out infinite;
+}
+.path-dragon-float .mf-drift {
+  animation: kanDragonDrift 4.2s ease-in-out infinite;
+  transform-origin: center;
+}
+.path-dragon-float .mf-lift {
+  animation: kanDragonLift 2.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.path-lantern-float svg {
+  filter: drop-shadow(0 6px 16px rgba(239, 68, 68, 0.35));
+  transform-origin: top center;
+  animation: kanLanternSway 3.6s ease-in-out infinite;
+}
+
+.path-crest-float .path-mascot-pill {
+  width: 74px;
+  height: 74px;
+  border-radius: 22px;
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: kanDragonFloat 3.8s ease-in-out infinite;
+}
+html[data-duo-theme="1"] .path-crest-float .path-mascot-pill {
+  background: rgba(27, 43, 50, 0.85);
+  border: 1.5px solid #37464F;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+.path-mascot-glyph { font-size: 26px; font-weight: 900; color: #58CC02; line-height: 1; }
+.path-mascot-sub { font-size: 10px; font-weight: 800; color: #64748B; margin-top: 4px; }
+html[data-duo-theme="1"] .path-mascot-sub { color: #94A3B8; }
+
+@keyframes kanDragonFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes kanDragonDrift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(4px, -6px) rotate(1.5deg); }
+}
+@keyframes kanDragonLift {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+@keyframes kanLanternSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+.node-btn {
+  position: relative;
+  width: 98px;
+  height: 98px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.node-ring {
+  position: absolute;
+  inset: 0;
+  width: 98px;
+  height: 98px;
+  transform: rotate(-90deg);
+}
+.ring-bg { fill: none; stroke: #E2E8F0; stroke-width: 6; }
+html[data-duo-theme="1"] .ring-bg { stroke: #26353D; }
+.ring-fg { fill: none; stroke: #FFC800; stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.4s ease; }
+
+.node-core {
+  width: 74px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--unit-bg, #caffbf);
+  box-shadow: 0 6px 0 var(--unit-shadow, #8CE07B), 0 10px 20px rgba(0, 0, 0, 0.12);
+  color: #131F24;
+  transition: transform 0.1s ease;
+}
+.node-core svg {
+  width: 29px;
+  height: 29px;
+}
+.node-btn:active .node-core { transform: translateY(4px); }
+.node-btn.is-locked,
+.node-row.is-locked .node-btn {
+  cursor: default !important;
+  pointer-events: none !important;
+}
+.node-btn.is-locked:active .node-core { transform: none !important; }
+.node-btn.is-locked .node-core {
+  background: #E2E8F0 !important;
+  color: #94A3B8 !important;
+  box-shadow: 0 6px 0 #CBD5E1 !important;
+}
+.node-btn.is-locked .ring-bg { stroke: #E2E8F0 !important; }
+.node-row.is-locked .node-label { color: #94A3B8 !important; }
+.node-row.is-locked .node-stars { opacity: 0.35; }
+html[data-duo-theme="1"] .node-core { box-shadow: 0 6px 0 var(--unit-shadow, #8CE07B), 0 10px 20px rgba(0, 0, 0, 0.35); }
+html[data-duo-theme="1"] .node-btn.is-locked .node-core {
+  background: #334155 !important;
+  color: #64748B !important;
+  box-shadow: 0 6px 0 #1E293B !important;
+}
+html[data-duo-theme="1"] .node-btn.is-locked .ring-bg { stroke: #22353E !important; }
+html[data-duo-theme="1"] .node-row.is-locked .node-label { color: #64748B !important; }
+
+.node-done-dot {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFC800;
+  color: #131F24;
+  border: 2.5px solid #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html[data-duo-theme="1"] .node-done-dot { border-color: #131F24; }
+.node-stars {
+  display: flex;
+  gap: 3px;
+  margin-top: 6px;
+}
+.star-ico { color: #CBD5E1; }
+html[data-duo-theme="1"] .star-ico { color: #37464F; }
+.star-ico.is-lit { color: #FFC800; }
+.node-label {
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #1E293B;
+  white-space: nowrap;
+}
+html[data-duo-theme="1"] .node-label { color: #CBD5E1; }
+html[data-duo-theme="1"] .kan-duo-unit {
+  padding: 14px 14px 22px !important;
+  border-bottom: 1px solid #202F36 !important;
+}
+
+html[data-duo-theme="1"] .kan-duo-unit-banner {
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+  color: #FFFFFF;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.28);
+}
+
+html[data-duo-theme="1"] .kan-duo-unit--st-1 .kan-duo-unit-banner {
+  background: linear-gradient(135deg, #58CC02 0%, #46A302 100%);
+  box-shadow: 0 5px 0 #347A01;
+}
+html[data-duo-theme="1"] .kan-duo-unit--st-2 .kan-duo-unit-banner {
+  background: linear-gradient(135deg, #1CB0F6 0%, #0C8CE9 100%);
+  box-shadow: 0 5px 0 #0969B2;
+}
+html[data-duo-theme="1"] .kan-duo-unit--st-3 .kan-duo-unit-banner {
+  background: linear-gradient(135deg, #FFC800 0%, #E5A400 100%);
+  color: #131F24;
+  box-shadow: 0 5px 0 #B37D00;
+}
+html[data-duo-theme="1"] .kan-duo-unit--st-4 .kan-duo-unit-banner {
+  background: linear-gradient(135deg, #CE82FF 0%, #A855F7 100%);
+  box-shadow: 0 5px 0 #7E22CE;
+}
+html[data-duo-theme="1"] .kan-duo-unit--st-5 .kan-duo-unit-banner {
+  background: linear-gradient(135deg, #FF9600 0%, #EA580C 100%);
+  box-shadow: 0 5px 0 #B84207;
+}
+
+html[data-duo-theme="1"] .kan-duo-unit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+html[data-duo-theme="1"] .kan-duo-unit-title {
+  font-size: 15.5px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+
+html[data-duo-theme="1"] .kan-duo-unit-badge {
+  background: rgba(19, 31, 36, 0.22);
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+html[data-duo-theme="1"] .kan-duo-unit-sub {
+  margin-top: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+/* ── مسیر دایره‌ای مارپیچ ── */
+html[data-duo-theme="1"] .kan-duo-path-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 6px 0 8px;
+}
+
+html[data-duo-theme="1"] .kan-duo-node-wrap {
+  transform: translateX(var(--duo-x, 0px));
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+html[data-duo-theme="1"] .kan-duo-node,
+html[data-duo-theme="1"] .kan-duo-milestone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html[data-duo-theme="1"] .kan-duo-start-pill {
+  position: absolute;
+  top: -36px;
+  background: #FFFFFF;
+  color: #58CC02;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 5px 14px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 2px solid #E2E8F0;
+  white-space: nowrap;
+  z-index: 5;
+  animation: kanDuoBob 1.7s ease-in-out infinite;
+}
+
+html[data-duo-theme="1"] .kan-duo-start-pill::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 7px 6px 0 6px;
+  border-style: solid;
+  border-color: #FFFFFF transparent transparent transparent;
+}
+
+@keyframes kanDuoBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+html[data-duo-theme="1"] .kan-duo-node-ring {
+  padding: 6px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+}
+
+html[data-duo-theme="1"] .kan-duo-node.is-current .kan-duo-node-ring {
+  border-color: rgba(88, 204, 2, 0.45);
+  box-shadow: 0 0 24px rgba(88, 204, 2, 0.28);
+}
+
+html[data-duo-theme="1"] .kan-duo-node-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+html[data-duo-theme="1"] .kan-duo-node-circle svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+}
+
+html[data-duo-theme="1"] .kan-duo-node.is-current .kan-duo-node-circle,
+html[data-duo-theme="1"] .kan-duo-node.is-unlocked .kan-duo-node-circle {
+  background: linear-gradient(180deg, #6CE00B 0%, #58CC02 100%);
+  color: #131F24;
+  box-shadow: 0 7px 0 #3E8E02, 0 12px 22px rgba(0, 0, 0, 0.32);
+}
+
+html[data-duo-theme="1"] .kan-duo-node.is-done .kan-duo-node-circle {
+  background: linear-gradient(180deg, #49C0F8 0%, #1CB0F6 100%);
+  color: #131F24;
+  box-shadow: 0 7px 0 #0A7BB3, 0 12px 22px rgba(0, 0, 0, 0.3);
+}
+
+html[data-duo-theme="1"] .kan-duo-node.is-locked .kan-duo-node-circle {
+  background: #22333B;
+  color: #64748B;
+  box-shadow: 0 7px 0 #162228;
+}
+
+html[data-duo-theme="1"] .kan-duo-node:active .kan-duo-node-circle,
+html[data-duo-theme="1"] .kan-duo-milestone:active .kan-duo-milestone-circle {
+  transform: translateY(4px);
+}
+
+html[data-duo-theme="1"] .kan-duo-milestone-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FFD84D 0%, #FFC800 100%);
+  color: #131F24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 7px 0 #B37D00, 0 14px 26px rgba(255, 200, 0, 0.22);
+  transition: transform 0.12s ease;
+}
+
+html[data-duo-theme="1"] .kan-duo-milestone-circle svg {
+  width: 34px;
+  height: 34px;
+  fill: #131F24;
+}
+
+html[data-duo-theme="1"] .kan-duo-node-label {
+  margin-top: 10px;
+  text-align: center;
+  background: rgba(27, 43, 50, 0.9);
+  border: 1.5px solid #2B3B44;
+  border-radius: 12px;
+  padding: 5px 12px;
+  max-width: 220px;
+}
+
+html[data-duo-theme="1"] .kan-duo-node-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #F8FAFC;
+  line-height: 1.4;
+}
+
+html[data-duo-theme="1"] .kan-duo-node-title.is-gold {
+  color: #FFC800;
+}
+
+html[data-duo-theme="1"] .kan-duo-node-zh {
+  font-size: 11px;
+  font-weight: 700;
+  color: #49C0F8;
+  margin-top: 1px;
+}
+
+/* ── نوار ناوبری پایین (Tabbar) ── */
+html[data-duo-theme="1"] .tabbar {
+  background: rgba(19, 31, 36, 0.98) !important;
+  border-top: 1.5px solid #26353D !important;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+html[data-duo-theme="1"] .tabbar button,
+html[data-duo-theme="1"] .tabbar a,
+html[data-duo-theme="1"] .tabbar .tb-btn,
+html[data-duo-theme="1"] .tabbar .kan-tab-btn {
+  color: #94A3B8 !important;
+}
+
+html[data-duo-theme="1"] .tabbar .is-on,
+html[data-duo-theme="1"] .tabbar .kan-tab-btn.is-active,
+html[data-duo-theme="1"] .tabbar [aria-current="page"] {
+  color: #49C0F8 !important;
+}
+
+/* ── بازطراحی مودال انتخاب سطح آموزشی (HSK 1..5) با تم تیره دولینگویی ── */
+html[data-duo-theme="1"] .kan-level-modal-overlay {
+  background: rgba(9, 15, 18, 0.78) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+html[data-duo-theme="1"] .kan-level-modal-sheet {
+  background: #131F24 !important;
+  border-top: 2px solid #2B3B44 !important;
+  color: #FFFFFF !important;
+  border-radius: 26px 26px 0 0 !important;
+  padding: 18px 16px 26px !important;
+}
+
+html[data-duo-theme="1"] .kan-level-modal-header {
+  border-bottom: 1.5px solid #22323A !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 14px !important;
+}
+
+html[data-duo-theme="1"] .kan-level-modal-title {
+  color: #FFFFFF !important;
+  font-size: 16px !important;
+  font-weight: 900 !important;
+}
+
+html[data-duo-theme="1"] .kan-level-modal-close {
+  background: #1B2B32 !important;
+  border: 1.5px solid #37464F !important;
+  color: #CBD5E1 !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 12px !important;
+}
+
+html[data-duo-theme="1"] .kan-level-options {
+  gap: 10px !important;
+}
+
+html[data-duo-theme="1"] .kan-level-card {
+  background: #1B2B32 !important;
+  border: 2px solid #37464F !important;
+  border-bottom: 4px solid #0E171B !important;
+  border-radius: 18px !important;
+  padding: 12px 14px !important;
+  box-shadow: none !important;
+}
+
+html[data-duo-theme="1"] .kan-level-card.is-active {
+  background: rgba(88, 204, 2, 0.12) !important;
+  border-color: #58CC02 !important;
+  border-bottom: 4px solid #3E8E02 !important;
+}
+
+html[data-duo-theme="1"] .kan-level-icon-badge {
+  border-radius: 14px !important;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3) !important;
+  font-weight: 900 !important;
+}
+
+html[data-duo-theme="1"] .kan-level-card-name-row {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+
+html[data-duo-theme="1"] .kan-level-card-name {
+  color: #FFFFFF !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+}
+
+html[data-duo-theme="1"] .kan-level-card-sub {
+  color: #94A3B8 !important;
+  font-size: 11.5px !important;
+  margin-top: 4px !important;
+}
+
+html[data-duo-theme="1"] .kan-level-tag-free {
+  background: rgba(88, 204, 2, 0.16) !important;
+  color: #58CC02 !important;
+  border: 1px solid rgba(88, 204, 2, 0.35) !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  padding: 2px 8px !important;
+  border-radius: 8px !important;
+}
+
+html[data-duo-theme="1"] .kan-level-tag-free[style*="FEF3C7"] {
+  background: rgba(255, 200, 0, 0.14) !important;
+  color: #FFC800 !important;
+  border-color: rgba(255, 200, 0, 0.38) !important;
+}
+
+html[data-duo-theme="1"] .kan-level-tag-unlocked {
+  background: rgba(73, 192, 248, 0.16) !important;
+  color: #49C0F8 !important;
+  border: 1px solid rgba(73, 192, 248, 0.35) !important;
+  white-space: nowrap !important;
+}
+
+html[data-duo-theme="1"] .kan-level-check-icon {
+  background: #58CC02 !important;
+  color: #131F24 !important;
+  font-weight: 900 !important;
+  box-shadow: 0 2px 0 #3E8E02 !important;
+}
+
+html[data-duo-theme="1"] .kan-level-radio {
+  border: 2px solid #37464F !important;
+  background: #131F24 !important;
+}
+
+/* ── اصلاح کامل صفحه کاوش، پادکست، دستاوردها و ورود/ثبت‌نام ── */
+html[data-duo-theme="1"] .ex-tabs {
+  background: #1B2B32 !important;
+  border: 1.5px solid #2B3B44 !important;
+}
+html[data-duo-theme="1"] .ex-tab {
+  color: #94A3B8 !important;
+}
+html[data-duo-theme="1"] .ex-tab.is-on {
+  background: #58CC02 !important;
+  color: #131F24 !important;
+  font-weight: 900 !important;
+  box-shadow: 0 2px 0 #3E8E02 !important;
+}
+
+html[data-duo-theme="1"] .hm-streak {
+  background: rgba(255, 200, 0, 0.14) !important;
+  color: #FFC800 !important;
+  border: 1.5px solid rgba(255, 200, 0, 0.35) !important;
+}
+
+html[data-duo-theme="1"] .hx-card,
+html[data-duo-theme="1"] .hx-it,
+html[data-duo-theme="1"] .st-card,
+html[data-duo-theme="1"] .cs-sr,
+html[data-duo-theme="1"] .cs-lv {
+  background: #1B2B32 !important;
+  box-shadow: 0 0 0 1.5px #2B3B44 !important;
+  color: #FFFFFF !important;
+}
+html[data-duo-theme="1"] .hx-bar {
+  background: #26353D !important;
+}
+html[data-duo-theme="1"] .hx-seg .st-chip.is-on,
+html[data-duo-theme="1"] .st-chip.is-on {
+  background: #58CC02 !important;
+  color: #131F24 !important;
+  font-weight: 800 !important;
+}
+html[data-duo-theme="1"] .st-tag--free {
+  background: rgba(88, 204, 2, 0.16) !important;
+  color: #58CC02 !important;
+}
+
+/* پیش‌نمایش دستاوردها و نشان‌ها */
+html[data-duo-theme="1"] .me-scr .me-badge {
+  background: #1B2B32 !important;
+  box-shadow: 0 0 0 1.5px #2B3B44 !important;
+}
+html[data-duo-theme="1"] .me-badge:not(.on) .me-badge__lv {
+  background: #22333B !important;
+  color: #94A3B8 !important;
+}
+html[data-duo-theme="1"] .pg-sh__btn--save,
+html[data-duo-theme="1"] .pg-medal__lock,
+html[data-duo-theme="1"] .pg-wk--today i,
+html[data-duo-theme="1"] .pg-wk--ahead i,
+html[data-duo-theme="1"] .pg-flake,
+html[data-duo-theme="1"] .ws,
+html[data-duo-theme="1"] .sheet,
+html[data-duo-theme="1"] .hx-sheet {
+  background: #1B2B32 !important;
+  color: #FFFFFF !important;
+  border-color: #37464F !important;
+}
+
+/* صفحه ورود / ثبت‌نام / آنبوردینگ */
+html[data-duo-theme="1"] .au-field input,
+html[data-duo-theme="1"] .ac-pf__row input {
+  background: transparent !important;
+  color: #FFFFFF !important;
+}
+html[data-duo-theme="1"] .au-err span {
+  color: #FCA5A5 !important;
+}
+html[data-duo-theme="1"] .au-google,
+html[data-duo-theme="1"] .ob2-gbtn,
+html[data-duo-theme="1"] .ob2-words span,
+html[data-duo-theme="1"] .ob3,
+html[data-duo-theme="1"] .ob3-bub,
+html[data-duo-theme="1"] .ob3-opt,
+html[data-duo-theme="1"] .ob3-btn--line {
+  background: #1B2B32 !important;
+  color: #FFFFFF !important;
+  border-color: #37464F !important;
+}
+html[data-duo-theme="1"] .ob3-bub:after {
+  background: #1B2B32 !important;
+  border-color: #37464F !important;
+}
+html[data-duo-theme="1"] .au-apple {
+  border: 1.5px solid #37464F !important;
+}
+
+/* ── اصلاح کامل پلیر پادکست (متن فعال، دکمه‌ها و کنترل‌پنل پایین) ── */
+html[data-duo-theme="1"] .pd-seg {
+  background: #1B2B32 !important;
+  border: 1.5px solid #2B3B44 !important;
+}
+html[data-duo-theme="1"] .pd-seg button {
+  color: #94A3B8 !important;
+}
+html[data-duo-theme="1"] .pd-seg button.on {
+  background: #58CC02 !important;
+  color: #131F24 !important;
+  font-weight: 900 !important;
+  box-shadow: none !important;
+}
+html[data-duo-theme="1"] .pd-ic.is-on,
+html[data-duo-theme="1"] .pd-chip,
+html[data-duo-theme="1"] .pd-spd,
+html[data-duo-theme="1"] .pd-entg.on {
+  background: rgba(88, 204, 2, 0.16) !important;
+  color: #58CC02 !important;
+  border-color: rgba(88, 204, 2, 0.35) !important;
+}
+html[data-duo-theme="1"] .pd-entg {
+  background: #1B2B32 !important;
+  border-color: #37464F !important;
+  color: #94A3B8 !important;
+}
+html[data-duo-theme="1"] .pd-ln.is-now {
+  background: rgba(88, 204, 2, 0.14) !important;
+  border: 1.5px solid rgba(88, 204, 2, 0.38) !important;
+}
+html[data-duo-theme="1"] .pd-ln.is-now .pd-ln__zh,
+html[data-duo-theme="1"] .pd-ln.is-now .pd-rb__c b,
+html[data-duo-theme="1"] .pd-ln.is-now .pd-rb__p {
+  color: #FFFFFF !important;
+}
+html[data-duo-theme="1"] .pd-ln.is-now .pd-rb__c i {
+  color: #49C0F8 !important;
+}
+html[data-duo-theme="1"] .pd-panel {
+  background: #1B2B32 !important;
+  border-top: 1.5px solid #2B3B44 !important;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+html[data-duo-theme="1"] .pd-big {
+  background: #1B2B32 !important;
+  border: 1.5px solid #2B3B44 !important;
+}
+html[data-duo-theme="1"] .pd-dock__bar {
+  background: #26353D !important;
+}
+
+/* ── چپ‌چین شدن جمله‌ها و پین‌یین چینی در بخش کتابخانه ── */
+html[data-duo-theme="1"] .lb-ex__zh,
+html[data-duo-theme="1"] .lb-ex__py,
+html[data-duo-theme="1"] .lb-in--han,
+html[data-duo-theme="1"] .lb-in--py {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+}
+
+/* ── اصلاح صفحه جزئیات واژه (wp-hero) و کارگاه نوشتن و شیت‌های پرو ── */
+html[data-duo-theme="1"] .wp-hero--say,
+html[data-duo-theme="1"] .wp-hero {
+  background: #17242A !important;
+}
+html[data-duo-theme="1"] .wp-fab,
+html[data-duo-theme="1"] .wp-pill {
+  background: #1B2B32 !important;
+  border: 1.5px solid #37464F !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+html[data-duo-theme="1"] .wp-fab .i,
+html[data-duo-theme="1"] .wp-fab svg {
+  color: #FFFFFF !important;
+}
+html[data-duo-theme="1"] .wp-say__zh,
+html[data-duo-theme="1"] .wp-hero__hz {
+  color: #FFFFFF !important;
+}
+html[data-duo-theme="1"] .wp-say__py,
+html[data-duo-theme="1"] .wp-say__en {
+  color: #CBD5E1 !important;
+}
+html[data-duo-theme="1"] .wp-chip {
+  background: #58CC02 !important;
+  color: #131F24 !important;
+}
+
+html[data-duo-theme="1"] .u-head--ex {
+  background: #131F24 !important;
+  border-bottom-color: #26353D !important;
+}
+html[data-duo-theme="1"] .u-subtask-item {
+  background: #1B2B32 !important;
+  border-color: #37464F !important;
+  color: #FFFFFF !important;
+}
+html[data-duo-theme="1"] .u-subtask-item.is-done {
+  background: rgba(88, 204, 2, 0.12) !important;
+  border-color: #58CC02 !important;
+}
+html[data-duo-theme="1"] .u-subtask-item.is-cur {
+  background: #1B2B32 !important;
+  border-color: #58CC02 !important;
+}
+html[data-duo-theme="1"] .kan-pro-sheet {
+  background: #131F24 !important;
+  color: #FFFFFF !important;
+  border-top: 2px solid #2B3B44 !important;
+}
+html[data-duo-theme="1"] .wk-soon__s {
+  background: #22333B !important;
+  color: #94A3B8 !important;
+}
+
+/* ── اصلاح شیت برگه تمرین (انتخاب نویسه‌ها و دکمه همرسانی) ── */
+html[data-duo-theme="1"] .ws-char.is-on {
+  background: rgba(88, 204, 2, 0.18) !important;
+  border-color: #58CC02 !important;
+  color: #FFFFFF !important;
+}
+html[data-duo-theme="1"] .ws-btn--quiet {
+  background: #1B2B32 !important;
+  border: 1.5px solid #37464F !important;
+  color: #58CC02 !important;
+}
+
+/* ── اصلاح کامل صفحه زنجیره و عملکرد ماهانه (.wk-page) ── */
+html[data-duo-theme="1"] .wk-page {
+  background: #131F24 !important;
+  color: #FFFFFF !important;
+}
+html[data-duo-theme="1"] .wk-top {
+  background: linear-gradient(135deg, #D97706 0%, #B45309 100%) !important;
+  border-bottom: 1.5px solid #37464F !important;
+}
+html[data-duo-theme="1"] .wk-sec-t,
+html[data-duo-theme="1"] .wk-mnav__t,
+html[data-duo-theme="1"] .wk-ch__top b {
+  color: #FFFFFF !important;
+}
+html[data-duo-theme="1"] .wk-sec-pill {
+  background: rgba(255, 200, 0, 0.16) !important;
+  color: #FFC800 !important;
+  border: 1px solid rgba(255, 200, 0, 0.35) !important;
+}
+html[data-duo-theme="1"] .wk-challenge,
+html[data-duo-theme="1"] .wk-card--freeze,
+html[data-duo-theme="1"] .wk-cal,
+html[data-duo-theme="1"] .wk-mnav__btn {
+  background: #1B2B32 !important;
+  border-color: #37464F !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 0 #0E171B !important;
+}
+html[data-duo-theme="1"] .wk-ch__top span,
+html[data-duo-theme="1"] .wk-ch__sub,
+html[data-duo-theme="1"] .wk-card--freeze span {
+  color: #94A3B8 !important;
+}
+html[data-duo-theme="1"] .wk-card--freeze small {
+  color: #58CC02 !important;
+}
+html[data-duo-theme="1"] .wk-track__bar {
+  background: #26353D !important;
+}
+html[data-duo-theme="1"] .wk-ms__cal {
+  background: #1B2B32 !important;
+  border-color: #37464F !important;
+}
+html[data-duo-theme="1"] .wk-ms__top {
+  background: #37464F !important;
+}
+html[data-duo-theme="1"] .wk-ms__cal b {
+  color: #CBD5E1 !important;
+}
+html[data-duo-theme="1"] .wk-freeze-ico {
+  background: rgba(73, 192, 248, 0.16) !important;
+  color: #49C0F8 !important;
+}
+html[data-duo-theme="1"] .wk-perfect--act {
+  background: rgba(88, 204, 2, 0.18) !important;
+  color: #58CC02 !important;
+  border: 1px solid rgba(88, 204, 2, 0.35) !important;
+}
+html[data-duo-theme="1"] .wk-day {
+  color: #CBD5E1 !important;
+}
+html[data-duo-theme="1"] .wk-day.is-today {
+  background: #131F24 !important;
+  color: #58CC02 !important;
+  border-color: #58CC02 !important;
+}

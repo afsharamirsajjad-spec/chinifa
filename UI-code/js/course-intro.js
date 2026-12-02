@@ -480,11 +480,7 @@
       stopSpeech();
       window.CourseIntro.markSeen();
       if (window.Audio2 && Audio2.sfx) Audio2.sfx("known");
-      if (window.UnitSystem && UnitSystem.openUnit) {
-        UnitSystem.openUnit("hsk1", 0, undefined, true);
-      } else if (window.App && App.go) {
-        App.go("unit");
-      }
+      window.location.href = "lesson.html?lesson=1&direct=1&node=0";
     },
     openCourseIntro: function() {
       window.CourseIntro.open({ afterLesson: false });

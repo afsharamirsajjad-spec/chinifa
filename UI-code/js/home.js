@@ -1,8 +1,7 @@
 /* ============================================================
-   home-enhanced.js — جایگزینی کامل صفحه خانه و نوار پایین (chinifa / کان‌چینی)
-   شامل: نقشه جامع ۱۵ درس در ۵ ایستگاه + نوار ۶ گزینه‌ای با آیکون‌های سه‌بعدی
+   home.js — صفحه خانه و نوار پایین (chinifa / کان‌چینی)
+   مسیر دایره‌ای دولینگویی HSK 1 + ایستگاه‌های HSK 2-5 + نوار ۶ گزینه‌ای
    کاملاً منطبق با CSP بدون هیچ‌گونه onclick درون‌خطی
-   پشتیبانی کامل از ناوبری تب‌ها، بازگشت به خانه، باز کردن درس‌ها و تعاملات
    ============================================================ */
 !function(w) {
   'use strict';
@@ -10,82 +9,8 @@
   var BASE = 'art/';
 
   // ════════════════════════════════════════════════════════════
-  // داده‌های ۱۵ درس در ۵ ایستگاه (هر ۳ درس = ۱ شهر)
+  // داده‌های ایستگاه‌های HSK 2 تا 5 (HSK 1 از lessons_index.json بارگذاری می‌شود)
   // ════════════════════════════════════════════════════════════
-  var STATIONS_HSK1 = [
-    {
-      id: 1,
-      title: 'ایستگاه اول: کوهستان و شکوفه‌های بهاری',
-      badge: 'درس ۰ تا ۳',
-      bgImg: BASE + 'bg_station1.jpg',
-      bubbleSide: 'right',
-      dragonQuote: { title: 'خوش آمدید به دنیای زبان چینی!', sub: 'از اینجا سفر جادویی یادگیری رو با هم شروع می‌کنیم 🌸' },
-      lessons: [
-        { num: 0, idx: 'lesson0', numFa: 'درس صفر', title: 'الفبای پین‌یین و خط چینی', zh: '拼音与汉字', py: 'Pīnyīn yǔ Hànzì', mascot: BASE + 'mascot-star.webp' },
-        { num: 1, idx: 0, numFa: 'درس اول', title: 'سلام و احوالپرسی اولیه', zh: '你好，中国！', py: 'Nǐ hǎo, Zhōngguó!', mascot: BASE + 'mascot-wave.webp' },
-        { num: 2, idx: 1, numFa: 'درس دوم', title: 'معرفی خود، نام و ملیت', zh: '我叫李强，我是中国人', py: 'Wǒ jiào Lǐ Qiáng, wǒ shì Zhōngguórén', mascot: BASE + 'mascot-idle.webp' },
-        { num: 3, idx: 2, numFa: 'درس سوم', title: 'خانواده و دوستان من', zh: '这是我的家人', py: 'Zhè shì wǒ de jiārén', mascot: BASE + 'mascot-read.webp' }
-      ],
-      review: { tag: 'مرور فصل ۱', title: 'آزمون کوهستان مه', sub: 'سنجش لغات و مباحث ایستگاه اول', isGrand: false }
-    },
-    {
-      id: 2,
-      title: 'ایستگاه دوم: دهکده بر فراز ابرها',
-      badge: 'درس ۴ تا ۶',
-      bgImg: BASE + 'bg_station2.jpg',
-      bubbleSide: 'right',
-      dragonQuote: { title: 'آفرین! به شهر دوم رسیدیم', sub: 'توی این ایستگاه خرید روزمره و سفارش غذا را یاد می‌گیری ☁️' },
-      lessons: [
-        { num: 4, idx: 3, numFa: 'درس چهارم', title: 'اعداد، پول و خرید کردن', zh: '这个多少钱？', py: 'Zhège duōshao qián?', mascot: BASE + 'mascot-read.webp' },
-        { num: 5, idx: 4, numFa: 'درس پنجم', title: 'پرداخت با بارکد و تلفن همراه', zh: '我用手机扫码支付', py: 'Wǒ yòng shǒujī sǎomǎ zhīfù', mascot: BASE + 'mascot-book.webp' },
-        { num: 6, idx: 5, numFa: 'درس ششم', title: 'سفارش غذا و نوشیدنی در رستوران', zh: '我想吃中国菜，喝茶', py: 'Wǒ xiǎng chī Zhōngguócài, hē chá', mascot: BASE + 'mascot-cheer.webp' }
-      ],
-      review: { tag: 'مرور فصل ۲', title: 'آزمون روستای ابری', sub: 'تثبیت لغات و قواعد خرید و پرداخت دیجیتال', isGrand: false }
-    },
-    {
-      id: 3,
-      title: 'ایستگاه سوم: شهر رویایی فانوس‌ها',
-      badge: 'درس ۷ تا ۹',
-      bgImg: BASE + 'bg_station3.jpg',
-      bubbleSide: 'right',
-      dragonQuote: { title: 'شب‌های درخشان و فانوس‌های سرخ!', sub: 'زمان‌بندی، تاریخ و چیدمان وسایل خانه را تمرین کن 🏮' },
-      lessons: [
-        { num: 7, idx: 6, numFa: 'درس هفتم', title: 'ساعت و زمان‌بندی روزمره', zh: '现在几点了？', py: 'Xiànzài jǐ diǎn le?', mascot: BASE + 'mascot-score.webp' },
-        { num: 8, idx: 7, numFa: 'درس هشتم', title: 'تقویم، روزهای هفته و تاریخ', zh: '今天几月几号？', py: 'Jīntiān jǐ yuè jǐ hào?', mascot: BASE + 'mascot-run.webp' },
-        { num: 9, idx: 8, numFa: 'درس نهم', title: 'موقعیت مکانی و اشیاء', zh: '电脑在桌子上', py: 'Diànnǎo zài zhuōzi shang', mascot: BASE + 'mascot-flame.webp' }
-      ],
-      review: { tag: 'مرور فصل ۳', title: 'آزمون شهر فانوس‌ها', sub: 'سنجش مهارت‌های کاربردی زمان و مکان', isGrand: false }
-    },
-    {
-      id: 4,
-      title: 'ایستگاه چهارم: معبد آرامش و پاگودای برفی',
-      badge: 'درس ۱۰ تا ۱۲',
-      bgImg: BASE + 'bg_station4.jpg',
-      bubbleSide: 'left',
-      dragonQuote: { title: 'هوای برفی و تمرین‌های گرم!', sub: 'مترو، آب‌وهوا و مراقبت‌های پزشکی ❄️' },
-      lessons: [
-        { num: 10, idx: 9, numFa: 'درس دهم', title: 'حمل‌ونقل عمومی و مترو', zh: '坐地铁去学校', py: 'Zuò dìtiě qù xuéxiào', mascot: BASE + 'mascot-search.webp' },
-        { num: 11, idx: 10, numFa: 'درس یازدهم', title: 'آب‌وهوا، فصل‌ها و لباس', zh: '今天天气很冷，多穿衣服', py: 'Jīntiān tiānqì hěn lěng, duō chuān yīfu', mascot: BASE + 'mascot-peek.webp' },
-        { num: 12, idx: 11, numFa: 'درس دوازدهم', title: 'سلامت، احساس بیماری و پزشک', zh: '我有点儿不舒服', py: 'Wǒ yǒudiǎnr bù shūfu', mascot: BASE + 'mascot-grad.webp' }
-      ],
-      review: { tag: 'مرور فصل ۴', title: 'آزمون پاگودای برفی', sub: 'سنجش جامع سفر درون‌شهری، اقلیم و سلامتی', isGrand: false }
-    },
-    {
-      id: 5,
-      title: 'ایستگاه پنجم: قصر آسمانی اژدها',
-      badge: 'درس ۱۳ تا ۱۵',
-      bgImg: BASE + 'bg_station5.jpg',
-      bubbleSide: 'left',
-      dragonQuote: { title: 'تبریک! به قصر نهایی رسیدی!', sub: 'آماده‌ای برای آزمون جامع و جشن پایان HSK 1؟ 🏆' },
-      lessons: [
-        { num: 13, idx: 12, numFa: 'درس سیزدهم', title: 'خانه، اتاق و وسایل زندگی', zh: '我的新房间很干净', py: 'Wǒ de xīn fángjiān hěn gānjìng', mascot: BASE + 'mascot-cheer.webp' },
-        { num: 14, idx: 13, numFa: 'درس چهاردهم', title: 'سرگرمی‌ها، ورزش و علایق', zh: '你喜欢什么运动？', py: 'Nǐ xǐhuan shénme yùndòng?', mascot: BASE + 'mascot-star.webp' },
-        { num: 15, idx: 14, numFa: 'درس پانزدهم', title: 'سفر، احساسات و جمع‌بندی سطح ۱', zh: '我们一起去旅游吧！', py: 'Wǒmen yìqǐ qù lǚyóu ba!', mascot: BASE + 'mascot-sleep.webp' }
-      ],
-      review: { tag: 'جشن پایان سطح ۱', title: 'قصر آسمانی و دریافت نشان اژدها', sub: 'سنجش ۱۵۰ کلمه کلیدی + جشن فارغ‌التحصیلی HSK 1', isGrand: true }
-    }
-  ];
-
   var STATIONS_HSK2 = [
     {
       id: 1,
@@ -406,7 +331,7 @@
     if (c === 'hsk4') return STATIONS_HSK4;
     if (c === 'hsk3') return STATIONS_HSK3;
     if (c === 'hsk2') return STATIONS_HSK2;
-    return STATIONS_HSK1;
+    return [];
   }
   // ════════════════════════════════════════════════════════════
   // ۱. رندر نقشه هوم (Home Roadmap HTML)
@@ -463,7 +388,14 @@
   function getHomeStateSig() {
     var cp = (window.Store && Store.state && Store.state.courseProgress) ? JSON.stringify(Store.state.courseProgress) : '';
     var st = (window.Store && Store.state && Store.state.streak) || 0;
-    return getCurrentCourse() + '|' + (isSuspendedAccount() ? 'S' : 'A') + '|' + (isUserSignedIn() ? '1' : '0') + '|' + (isProUser() ? '1' : '0') + '|' + st + '|' + cp;
+    var duoSig = '';
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('chinifa_duo_done_') === 0) duoSig += k + ',';
+      }
+    } catch(_) {}
+    return getCurrentCourse() + '|' + (isSuspendedAccount() ? 'S' : 'A') + '|' + (isUserSignedIn() ? '1' : '0') + '|' + (isProUser() ? '1' : '0') + '|' + st + '|' + cp + '|' + duoSig;
   }
 
   function isCourseLocked(courseId) {
@@ -474,21 +406,9 @@
   // توابع اعتبارسنجی باز بودن و تکمیل دروس
   function isLessonUnlocked(lessonIdx) {
     if (isSuspendedAccount()) return false;
-    var curCourse = getCurrentCourse();
-    var signedIn = isUserSignedIn();
-    if (!signedIn) {
-      // قبل از ورود به حساب کاربری: فقط درس صفر (مقدمه الفبا) و درس ۱ (HSK 1) باز است
-      if (curCourse === 'hsk1' && (lessonIdx === 'lesson0' || lessonIdx === 0 || lessonIdx === '0')) {
-        return true;
-      }
-      return false;
-    }
-    // پس از ورود به حساب کاربری: تمامی درس‌های HSK 1 به طور کامل باز هستند
-    if (curCourse === 'hsk1') {
-      return true;
-    }
-    // سایر دوره‌ها (HSK 2 تا HSK 5) نیازمند خرید اشتراک PRO هستند
-    return isProUser();
+    var num = Number(lessonIdx);
+    if (isNaN(num) || num <= 0) return true;
+    return isLessonCompleted(num - 1);
   }
 
   function isLessonCompleted(lessonIdx) {
@@ -537,6 +457,8 @@
     h += '      <span>' + courseLabel + '</span>';
     h += '      <span class="kan-level-badge">' + courseBadge + '</span>';
     h += '    </button>';
+    var isDarkTheme = document.documentElement.getAttribute('data-duo-theme') === '1';
+    h += '    <button class="kan-chip-btn kan-theme-toggle-btn" data-act="toggleDuoTheme" type="button" aria-label="تغییر تم شب و روز" style="padding:0 10px;min-width:34px;justify-content:center;">' + (isDarkTheme ? '☀️' : '🌙') + '</button>';
     h += '  </div>';
 
     // بنر پروموشن اشتراک پرو در سطوح HSK 2 و 3 و 4 و 5 برای کاربران غیرپرو
@@ -554,99 +476,253 @@
       h += '  </div>';
     }
 
-    // ۵ ایستگاه
+    var DUO_OFFSET_PATTERN = ['off-c', 'off-r', 'off-c', 'off-l', 'off-c', 'off-r', 'off-c', 'off-l', 'off-c', 'off-c'];
+    var DUO_CIRC = 2 * Math.PI * 37;
+    var DUO_SVG = {
+      vocab: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+      dialogue: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
+      pronunciation: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+      grammar: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>',
+      workbook: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+      check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+    };
+    var DUO_STAR_SVG = '<svg class="star-ico" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+    var DUO_TITLE_META = {
+      1: { zh: '你好！', py: 'Nǐ hǎo!', fa: 'سلام، تشکر و خداحافظی' },
+      2: { zh: '我叫李文', py: 'Wǒ jiào Lǐ Wén', fa: 'اسم من لی ون است' },
+      3: { zh: '我是中国人', py: 'Wǒ shì Zhōngguó rén', fa: 'من چینی هستم' },
+      4: { zh: '我有两个孩子', py: 'Wǒ yǒu liǎng gè háizi', fa: 'من دو فرزند دارم' },
+      5: { zh: '今天我休息', py: 'Jīntiān wǒ xiūxi', fa: 'امروز استراحت می‌کنم (تعطیل هستم)' },
+      6: { zh: '你的手机号是多少？', py: 'Nǐ de shǒujīhào shì duōshao?', fa: 'شماره موبایل تو چیست؟' },
+      7: { zh: '我晚上六点半下班', py: 'Wǒ wǎnshang liù diǎn bàn xiàbān', fa: 'من ساعت شش و نیم شب کارم تمام می‌شود' },
+      8: { zh: '我爸爸也在医院工作', py: 'Wǒ bàba yě zài yīyuàn gōngzuò', fa: 'پدر من هم در بیمارستان کار می‌کند' },
+      9: { zh: '我明天上午在学校学习', py: 'Wǒ míngtiān shàngwǔ zài xuéxiào xuéxí', fa: 'من فردا صبح در مدرسه درس می‌خوانم' },
+      10: { zh: '这儿的苹果真便宜！', py: 'Zhèr de píngguǒ zhēn piányi!', fa: 'سیب‌های اینجا واقعاً ارزان هستند!' },
+      11: { zh: '我读大学呢', py: 'Wǒ dú dàxué ne', fa: 'من در دانشگاه درس می‌خوانم (دانشجو هستم)' }
+    };
+
+    function renderDuoLessonsHTML(lessonsList) {
+      var out = '';
+      if (w.CourseIntro && typeof w.CourseIntro.open === 'function') {
+        out += '<div class="kan-duo-unit-wrap" style="padding-bottom:4px;">';
+        out += '  <button type="button" class="kan-duo-intro-card" data-act="openCourseIntro">';
+        out += '    <div class="kan-duo-intro-ico">📖</div>';
+        out += '    <div class="kan-duo-intro-txt">';
+        out += '      <div class="kan-duo-intro-title">معرفی کتاب و شخصیت‌ها <span dir="ltr" style="opacity:0.7;font-size:12px;">(课程介绍)</span></div>';
+        out += '    </div>';
+        out += '    <div class="kan-duo-intro-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>';
+        out += '  </button>';
+        out += '</div>';
+      }
+      var isPrevMode = w.location && w.location.search && w.location.search.indexOf('previewDuo=1') >= 0;
+      var prevLessonCompleted = true;
+      var bannerColors = ['', 'is-blue', 'is-purple'];
+      lessonsList.forEach(function(lessonData, lIdx) {
+        var lNo = lessonData.lesson_no || (lIdx + 1);
+        var bCls = bannerColors[lIdx % bannerColors.length];
+        var nodes = Array.isArray(lessonData.nodes) ? lessonData.nodes : [];
+        var lessonUnlocked = isPrevMode || lIdx === 0 || prevLessonCompleted;
+        var prevNodeDone = true;
+        var meta = DUO_TITLE_META[lNo] || {};
+        var tZh = meta.zh || lessonData.title_zh || '';
+        var tPy = meta.py || lessonData.title_pinyin || '';
+        var tFa = meta.fa || lessonData.title_fa || '';
+
+        out += '<div class="kan-duo-unit-wrap kan-duo-unit--p' + (((lNo - 1) % 8) + 1) + '" id="kan-duo-lesson-' + lNo + '">';
+        out += '  <div class="sec-banner">';
+        out += '    <div class="sec-banner-txt">';
+        out += '      <div class="sec-banner-kicker">درس ' + lNo + ' · ' + (lessonData.level || 'HSK1') + '</div>';
+        if (tZh) out += '      <div class="sec-banner-zh" dir="ltr">' + tZh + '</div>';
+        if (tPy) out += '      <div class="sec-banner-py" dir="ltr">' + tPy + '</div>';
+        out += '      <div class="sec-banner-title">' + tFa + '</div>';
+        out += '    </div>';
+        out += '    ' + DUO_SVG.vocab;
+        out += '  </div>';
+
+        nodes.forEach(function(node, idx) {
+          var isDone = false;
+          try { isDone = localStorage.getItem('chinifa_duo_done_L' + lNo + '_N' + idx) === '1'; } catch (_) {}
+          var nodeUnlocked = isPrevMode || (lessonUnlocked && (idx === 0 || prevNodeDone));
+          prevNodeDone = isDone;
+          var totalR = 1;
+          if (node.type === 'vocab') {
+            var wLen = (node.words || []).length;
+            var exLen = (node.exercises || []).length;
+            totalR = (wLen > 1 ? 2 : 1) + (wLen >= 2 ? 1 : 0) + (exLen ? 1 : 0);
+          } else if (node.type === 'dialogue') {
+            var dExLen = (node.exercises || []).length;
+            var lLen = (node.lines || []).length;
+            totalR = 1 + (dExLen ? 1 : 0) + (lLen >= 2 ? 1 : 0);
+          } else if (node.type === 'pronunciation') {
+            var pExLen = (node.exercises || []).length;
+            var pExmLen = (node.examples || []).length;
+            totalR = 1 + (pExLen || pExmLen ? 1 : 0);
+          } else {
+            totalR = (node.exercises || []).length >= 4 ? 2 : 1;
+          }
+          var savedR = 0;
+          try { savedR = parseInt(localStorage.getItem('chinifa_duo_rounds_L' + lNo + '_N' + idx) || '0', 10) || 0; } catch (_) {}
+          var doneR = isDone ? totalR : Math.min(totalR, savedR);
+          var pct = Math.round((doneR / totalR) * 100);
+          var offset = DUO_CIRC * (1 - pct / 100);
+          var coreCls = node.is_special ? 'core-workbook' : ('core-' + (node.type || 'vocab'));
+          var ico = node.is_special ? DUO_SVG.workbook : (DUO_SVG[node.type] || DUO_SVG.vocab);
+          var offCls = DUO_OFFSET_PATTERN[idx % DUO_OFFSET_PATTERN.length];
+
+          var starsHtml = '';
+          for (var s = 0; s < totalR; s++) {
+            starsHtml += DUO_STAR_SVG.replace('class="star-ico"', 'class="star-ico' + (s < doneR ? ' is-lit' : '') + '"');
+          }
+
+          var dragonSvg = (w.MascotArt && w.MascotArt.fly) ? w.MascotArt.fly : '';
+          var lanternSvg = '<svg viewBox="0 0 64 80" width="56" height="70"><line x1="32" y1="2" x2="32" y2="14" stroke="#FFC800" stroke-width="2.5"/><rect x="23" y="13" width="18" height="5" rx="2" fill="#FFC800"/><ellipse cx="32" cy="39" rx="20" ry="22" fill="#EF4444"/><ellipse cx="32" cy="39" rx="12" ry="22" fill="#DC2626" opacity="0.6"/><line x1="32" y1="17" x2="32" y2="61" stroke="#FFC800" stroke-width="1.5" opacity="0.5"/><rect x="23" y="60" width="18" height="5" rx="2" fill="#FFC800"/><line x1="32" y1="65" x2="32" y2="77" stroke="#FFC800" stroke-width="2.5"/><circle cx="32" cy="39" r="5" fill="#FFC800" opacity="0.9"/></svg>';
+          var mascotHtml = '';
+          if (idx === 1 && dragonSvg) {
+            mascotHtml = '<div class="path-side-art is-right path-dragon-float">' + dragonSvg + '</div>';
+          } else if (idx === 3) {
+            mascotHtml = '<div class="path-side-art is-left path-lantern-float">' + lanternSvg + '</div>';
+          } else if (idx === 5) {
+            mascotHtml = '<div class="path-side-art is-right path-crest-float"><div class="path-mascot-pill"><span class="path-mascot-glyph">汉</span><span class="path-mascot-sub">چینی‌فا</span></div></div>';
+          } else if (idx === 7 && dragonSvg) {
+            mascotHtml = '<div class="path-side-art is-left path-dragon-float is-flipped">' + dragonSvg + '</div>';
+          }
+
+          out += '<div class="node-row ' + offCls + (nodeUnlocked ? '' : ' is-locked') + '">';
+          out +=    mascotHtml;
+          out += '  <div class="node-inner">';
+          out += '    <button class="node-btn' + (nodeUnlocked ? '' : ' is-locked') + '" type="button" data-duo-lesson="' + lNo + '" data-duo-node="' + idx + '"' + (nodeUnlocked ? '' : ' disabled aria-disabled="true"') + ' aria-label="' + (node.title_fa || '') + '">';
+          out += '      <svg class="node-ring" viewBox="0 0 88 88">';
+          out += '        <circle class="ring-bg" cx="44" cy="44" r="37"></circle>';
+          out += '        <circle class="ring-fg" cx="44" cy="44" r="37" stroke-dasharray="' + DUO_CIRC.toFixed(2) + '" stroke-dashoffset="' + offset.toFixed(2) + '"></circle>';
+          out += '      </svg>';
+          out += '      <div class="node-core ' + coreCls + '">' + ico + '</div>';
+          if (nodeUnlocked && doneR >= totalR) {
+            out += '    <span class="node-done-dot">' + DUO_SVG.check + '</span>';
+          }
+          out += '    </button>';
+          out += '    <div class="node-stars">' + starsHtml + '</div>';
+          out += '    <div class="node-label">' + (node.title_fa || '') + '</div>';
+          out += '  </div>';
+          out += '</div>';
+        });
+        prevLessonCompleted = nodes.length > 0 && prevNodeDone;
+
+        out += '</div>';
+      });
+      return out;
+    }
+
+    if (curCourse === 'hsk1') {
+      var isPreviewDuo = w.location && w.location.search && w.location.search.indexOf('previewDuo=1') >= 0;
+      h += '<div id="kan-duo-units-root">';
+      if (isPreviewDuo) {
+        h += '  <div style="padding:40px 20px;text-align:center;color:#94A3B8;font-weight:800;">در حال بارگذاری پیش‌نمایش درس...</div>';
+        fetch('content/experimental/_preview_lesson.json?_t=' + Date.now())
+          .then(function(r) { return r.json(); })
+          .then(function(prevLesson) {
+            var rootEl = document.getElementById('kan-duo-units-root');
+            if (rootEl) rootEl.innerHTML = renderDuoLessonsHTML([prevLesson]);
+          });
+      } else if (w.__DUO_LESSONS_CACHE && w.__DUO_LESSONS_CACHE.length) {
+        h += renderDuoLessonsHTML(w.__DUO_LESSONS_CACHE);
+      } else {
+        h += '  <div style="padding:40px 20px;text-align:center;color:#94A3B8;font-weight:800;">در حال بارگذاری مسیر یادگیری...</div>';
+        if (!w.__DUO_LESSONS_PROMISE) {
+          w.__DUO_LESSONS_PROMISE = fetch('content/experimental/lessons_index.json')
+            .then(function(r) { return r.json(); })
+            .then(function(idx) {
+              var files = (idx && idx.lessons ? idx.lessons : []).map(function(l) { return l.file; });
+              return Promise.all(files.map(function(f) { return fetch(f).then(function(r) { return r.json(); }); }));
+            })
+            .then(function(allLessons) {
+              w.__DUO_LESSONS_CACHE = allLessons;
+              var rootEl = document.getElementById('kan-duo-units-root');
+              if (rootEl) rootEl.innerHTML = renderDuoLessonsHTML(allLessons);
+              return allLessons;
+            })
+            .catch(function() { w.__DUO_LESSONS_PROMISE = null; });
+        } else {
+          w.__DUO_LESSONS_PROMISE.then(function(allLessons) {
+            if (!allLessons) return;
+            var rootEl = document.getElementById('kan-duo-units-root');
+            if (rootEl) rootEl.innerHTML = renderDuoLessonsHTML(allLessons);
+          });
+        }
+      }
+      h += '</div>';
+      h += '</div>'; // end kan-home-roadmap
+      return h;
+    }
+
+    // سایر سطوح (HSK 2 تا 5) — مسیر دایره‌ای بر اساس ایستگاه‌ها
+    var duoOffsets = [0, 44, 0, -44];
+    var foundCurrentNode = false;
     getStations().forEach(function(station) {
-      h += '  <div class="station-section" id="kan-st-' + station.id + '">';
-      h += '    <img src="' + station.bgImg + '" alt="' + station.title + '" class="station-full-bg-art" decoding="async">';
-      h += '    <div class="station-content-layer">';
+      h += '  <div class="station-section kan-duo-unit kan-duo-unit--st-' + station.id + '" id="kan-st-' + station.id + '">';
 
-      // نوار عنوان ایستگاه در بالاترین نقطه ایستگاه (معرفی ایستگاه بدون پوشاندن تصویر اژدها)
-      h += '      <div class="station-title-strip">';
-      h += '        <div class="station-name">';
-      h += '          <svg class="station-pin-svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>';
-      h += '          <span>' + station.title + '</span>';
-      h += '        </div>';
-      h += '        <span class="station-pill-tag">' + station.badge + '</span>';
+      // بنر بالای هر ایستگاه / واحد
+      h += '    <div class="kan-duo-unit-banner">';
+      h += '      <div class="kan-duo-unit-head">';
+      h += '        <div class="kan-duo-unit-title">' + station.title + '</div>';
+      h += '        <span class="kan-duo-unit-badge">' + station.badge + '</span>';
       h += '      </div>';
+      if (station.dragonQuote && station.dragonQuote.title) {
+        h += '      <div class="kan-duo-unit-sub">' + station.dragonQuote.title + '</div>';
+      }
+      h += '    </div>';
 
-      // پاپ‌آپ معرفی شهر و حباب پیام اژدها (با دید کامل و شفاف از اژدهای نمادین)
-      h += '      <div class="station-top-header-area">';
-      h += '        <div class="dragon-dialogue-bubble ' + (station.bubbleSide === 'left' ? 'bubble-left' : '') + '">';
-      h += '          <div class="speech-title">' + station.dragonQuote.title + '</div>';
-      h += '          <div class="speech-sub">' + station.dragonQuote.sub + '</div>';
-      h += '        </div>';
-      h += '      </div>';
-
-      // جریان درس‌ها
-      h += '      <div class="station-nodes-flow flow-st-' + station.id + '">';
+      // مسیر دایره‌ای مارپیچ درس‌ها
+      h += '    <div class="kan-duo-path-flow">';
       station.lessons.forEach(function(lesson, idx) {
         var isUnlocked = isLessonUnlocked(lesson.idx);
         var isDone = isLessonCompleted(lesson.idx);
-        var alignCls = (station.id === 1) ? 'align-right' : (station.id === 5) ? 'align-center' : 'align-left';
-        
-        h += '        <div class="roadmap-row ' + alignCls + ' ' + (isUnlocked ? 'row--unlocked' : 'row--locked') + '">';
-        if (isUnlocked) {
-          var cardCls = isDone ? 'lesson-card--done' : 'lesson-card--active';
-          var statusHtml = isDone 
-            ? '<span class="card-status-label status--done"><svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> تکمیل شده</span>'
-            : '<span class="card-status-label status--active"><span class="status-indicator-dot"></span> آماده یادگیری</span>';
-          var actionCircleHtml = isDone
-            ? '<div class="play-action-circle play-action--done"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>'
-            : '<div class="play-action-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>';
-
-          h += '          <div class="lesson-card-item ' + cardCls + '" data-lesson-idx="' + lesson.idx + '" data-lesson-num="' + lesson.numFa + '" role="button" tabindex="0" aria-label="' + lesson.numFa + ': ' + lesson.title + '">';
-          h += '            <div class="card-info">';
-          h += '              <div class="card-topline">';
-          h += '                <span class="card-num-text">' + lesson.numFa + '</span>';
-          h += '                ' + statusHtml;
-          h += '              </div>';
-          h += '              <div class="card-title-fa">' + lesson.title + '</div>';
-          h += '              <div class="card-hanzi-line">' + lesson.zh + ' · ' + lesson.py + '</div>';
-          h += '            </div>';
-          h += '            ' + actionCircleHtml;
-          h += '          </div>';
-        } else {
-          h += '          <div class="lesson-card-item lesson-card--locked" data-lesson-idx="' + lesson.idx + '" data-lesson-num="' + lesson.numFa + '" role="button" tabindex="0" aria-label="' + lesson.numFa + ': ' + lesson.title + ' (قفل)">';
-          h += '            <div class="card-info">';
-          h += '              <div class="card-topline">';
-          h += '                <span class="card-num-text text--muted">' + lesson.numFa + '</span>';
-          h += '                <span class="card-status-label status--locked">';
-          h += '                  <svg viewBox="0 0 24 24" class="card-lock-svg"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>';
-          h += '                  قفل شده';
-          h += '                </span>';
-          h += '              </div>';
-          h += '              <div class="card-title-fa text--muted">' + lesson.title + '</div>';
-          h += '              <div class="card-hanzi-line text--muted">' + lesson.zh + ' · ' + lesson.py + '</div>';
-          h += '            </div>';
-          h += '            <div class="lock-action-circle">';
-          h += '              <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>';
-          h += '            </div>';
-          h += '          </div>';
+        var isCurrent = false;
+        if (isUnlocked && !isDone && !foundCurrentNode) {
+          isCurrent = true;
+          foundCurrentNode = true;
         }
-        h += '        </div>';
-      });
-      h += '      </div>';
+        var offsetX = duoOffsets[idx % duoOffsets.length];
+        var stateCls = !isUnlocked ? 'is-locked' : (isDone ? 'is-done' : (isCurrent ? 'is-current' : 'is-unlocked'));
+        var iconSvg = !isUnlocked
+          ? '<svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>'
+          : isDone
+            ? '<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>'
+            : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 
-      // کادر آزمون / مدال
+        h += '      <div class="kan-duo-node-wrap" style="--duo-x:' + offsetX + 'px">';
+        h += '        <div class="kan-duo-node ' + stateCls + '" data-lesson-idx="' + lesson.idx + '" data-lesson-num="' + lesson.numFa + '" role="button" tabindex="0" aria-label="' + lesson.numFa + ': ' + lesson.title + '">';
+        if (isCurrent) {
+          h += '          <div class="kan-duo-start-pill">شروع</div>';
+        }
+        h += '          <div class="kan-duo-node-ring">';
+        h += '            <div class="kan-duo-node-circle">' + iconSvg + '</div>';
+        h += '          </div>';
+        h += '          <div class="kan-duo-node-label">';
+        h += '            <div class="kan-duo-node-title">' + lesson.numFa + ' · ' + lesson.title + '</div>';
+        h += '            <div class="kan-duo-node-zh">' + lesson.zh + ' · ' + lesson.py + '</div>';
+        h += '          </div>';
+        h += '        </div>';
+        h += '      </div>';
+      });
+
+      // گره طلایی آزمون / مرور پایان ایستگاه روی همان مسیر دایره‌ای
       var rev = station.review;
       var lastLessonIdx = station.lessons[station.lessons.length - 1].idx;
-      var iconHtml = rev.isGrand
-        ? '<img src="' + BASE + 'icon_trophy_3d.webp" alt="Trophy" class="milestone-3d-art grand-trophy">'
-        : '<img src="' + BASE + 'icon_medal_3d.webp" alt="Medal" class="milestone-3d-art">';
-
-      h += '      <div class="milestone-review-box ' + (rev.isGrand ? 'grand-finale-box' : '') + '" data-lesson-idx="' + lastLessonIdx + '" role="button" tabindex="0" aria-label="' + rev.title + '">';
-      h += '        <div class="milestone-texts">';
-      h += '          <div class="milestone-tag"><img src="' + BASE + 'star3d.webp" class="mini-3d-star" alt="Star"> ' + rev.tag + '</div>';
-      h += '          <div class="milestone-title-text">' + rev.title + '</div>';
-      h += '          <div class="milestone-sub-text">' + rev.sub + '</div>';
-      h += '        </div>';
-      h += '        <div class="milestone-icon-btn">';
-      h += '          ' + iconHtml;
-      h += '          <div class="chevron-circle">›</div>';
+      var trophyOffset = duoOffsets[station.lessons.length % duoOffsets.length];
+      h += '      <div class="kan-duo-node-wrap" style="--duo-x:' + trophyOffset + 'px">';
+      h += '        <div class="kan-duo-milestone" data-lesson-idx="' + lastLessonIdx + '" role="button" tabindex="0" aria-label="' + rev.title + '">';
+      h += '          <div class="kan-duo-milestone-circle">';
+      h += '            <svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>';
+      h += '          </div>';
+      h += '          <div class="kan-duo-node-label">';
+      h += '            <div class="kan-duo-node-title is-gold">' + rev.title + '</div>';
+      h += '            <div class="kan-duo-node-zh">' + rev.tag + '</div>';
+      h += '          </div>';
       h += '        </div>';
       h += '      </div>';
 
-      h += '    </div>'; // end station-content-layer
+      h += '    </div>'; // end kan-duo-path-flow
       h += '  </div>'; // end station-section
     });
 
@@ -753,6 +829,11 @@
     }
     var numIdx = Number(idx);
     if (isNaN(numIdx)) numIdx = 0;
+
+    if (curCourse === 'hsk1' && numIdx === 0 && customKey !== 'lesson0') {
+      w.location.href = 'lesson.html?lesson=1&direct=1&node=0';
+      return;
+    }
 
     if (w.UnitSystem && typeof w.UnitSystem.openUnit === 'function') {
       w.UnitSystem.openUnit(curCourse, numIdx, customKey);
@@ -1142,8 +1223,29 @@
       }
     }
 
-    // ۲. بررسی کلیک روی کارت‌های درس، سکوها یا کادرهای آزمون مرور
-    var lessonEl = e.target.closest('.lesson-card-item, .milestone-review-box');
+    // ۱.۵ بررسی کلیک روی گره‌های مسیر دایره‌ای (درس ۱ تا ۳)
+    var duoNodeEl = e.target.closest('[data-duo-lesson][data-duo-node]');
+    if (duoNodeEl) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (duoNodeEl.classList.contains('is-locked') || duoNodeEl.disabled || duoNodeEl.getAttribute('aria-disabled') === 'true') {
+        return;
+      }
+      var dLesson = duoNodeEl.getAttribute('data-duo-lesson');
+      var dNode = duoNodeEl.getAttribute('data-duo-node');
+      var isPrevMode = w.location && w.location.search && w.location.search.indexOf('previewDuo=1') >= 0;
+      if (isPrevMode) {
+        w.location.href = 'lesson.html?file=content/experimental/_preview_lesson.json&direct=1&prev=1&node=' + encodeURIComponent(dNode);
+      } else if (String(dLesson) === '1' && String(dNode) === '0' && w.CourseIntro && typeof w.CourseIntro.isSeen === 'function' && !w.CourseIntro.isSeen()) {
+        w.CourseIntro.open({ afterLesson: true });
+      } else {
+        w.location.href = 'lesson.html?lesson=' + encodeURIComponent(dLesson) + '&direct=1&node=' + encodeURIComponent(dNode);
+      }
+      return;
+    }
+
+    // ۲. بررسی کلیک روی کارت‌های درس، گره‌های دایره‌ای یا کادرهای آزمون مرور
+    var lessonEl = e.target.closest('.lesson-card-item, .milestone-review-box, .kan-duo-node, .kan-duo-milestone');
     if (lessonEl) {
       var lessonIdx = lessonEl.getAttribute('data-lesson-idx');
       if (lessonIdx !== null && lessonIdx !== undefined) {
@@ -1183,6 +1285,17 @@
       return;
     }
 
+    // ۴.۵ دکمه بستن صفحه زنجیره و عملکرد ماهانه (✕)
+    var wkBackBtn = e.target.closest('.wk-top__btn[data-act="back"]');
+    if (wkBackBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (w.App && typeof w.App.go === 'function') {
+        w.App.go('home');
+      }
+      return;
+    }
+
     // بررسی کلیک روی بنر ارتقا به پرو
     var proBanner = e.target.closest('.kan-pro-roadmap-banner, [data-act="openProPaywall"]');
     if (proBanner) {
@@ -1198,6 +1311,45 @@
       e.preventDefault();
       e.stopPropagation();
       w.kanOpenLevelPicker();
+      return;
+    }
+
+    // ۵.۵ تغییر تم روز / شب
+    var themeToggleBtn = e.target.closest('[data-act="toggleDuoTheme"]');
+    if (themeToggleBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var nextVal = document.documentElement.getAttribute('data-duo-theme') === '1' ? '0' : '1';
+      document.documentElement.setAttribute('data-duo-theme', nextVal);
+      try { localStorage.setItem('chinifa_duo_theme', nextVal); } catch (_) {}
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', nextVal === '1' ? '#131F24' : '#0FA968');
+      themeToggleBtn.textContent = nextVal === '1' ? '☀️' : '🌙';
+      return;
+    }
+
+    // ۵.۶ باز کردن بخش معرفی کتاب و شخصیت‌ها
+    var introBtn = e.target.closest('[data-act="openCourseIntro"]');
+    if (introBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (w.CourseIntro && typeof w.CourseIntro.open === 'function') {
+        w.CourseIntro.open({ afterLesson: false });
+      }
+      return;
+    }
+
+    // ۵.۵ تغییر تم روشن/تیره (تستی و قابل بازگشت)
+    var themeBtn = e.target.closest('[data-act="toggleDuoTheme"]');
+    if (themeBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var nextVal = document.documentElement.getAttribute('data-duo-theme') === '1' ? '0' : '1';
+      document.documentElement.setAttribute('data-duo-theme', nextVal);
+      try { localStorage.setItem('chinifa_duo_theme', nextVal); } catch (_) {}
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', nextVal === '1' ? '#131F24' : '#0FA968');
+      themeBtn.textContent = nextVal === '1' ? '☀️ روشن' : '🌙 تیره';
       return;
     }
 

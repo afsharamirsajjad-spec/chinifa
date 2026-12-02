@@ -252,6 +252,7 @@ details.ml .mlbody{padding:10px 14px}
       <a class="btn ghost" href="/website/" target="_blank" title="مشاهده وب‌سایت معرفی">🌐 وب‌سایت</a>
       <button class="btn" id="saveBtn" onclick="saveAll()">💾 ذخیره</button>
       <button class="btn dangb sm" onclick="adminLogout()" title="خروج از پنل">خروج</button>
+      <a class="btn" href="#/duo-lessons" style="background:var(--brand);color:#fff">➕ آپلود درس (JSON)</a>
       <a class="btn gray" href="#/build">🔨 ساخت APK</a>
     </div>
     <div class="body" id="body"></div>
@@ -329,6 +330,7 @@ const NAV = [
   {id:"user_stats", icon:"chart", label:"داشبورد آماری کاربران"},
   {id:"feedback", icon:"feedback", label:"پیام‌ها و نظرات کاربران", cnt:() => (FEEDBACK_LIST ? FEEDBACK_LIST.length : (STATS && STATS.feedback ? STATS.feedback : ""))},
   {grp:"محتوای آموزشی"},
+  {id:"duo-lessons", icon:"lessons", label:"درس‌های دایره‌ای (JSON)"},
   {id:"lessons", icon:"lessons", label:"درس‌ها و یونیت‌ها", cnt:() => (STATS ? STATS.courses.reduce((a,c)=>a+c.lessons,0) : "")},
   {id:"drills", icon:"drill", label:"تمرین‌های دوره‌ای (Drills)", cnt:() => (STATS && STATS.drills ? STATS.drills : "")},
   {id:"stories", icon:"story", label:"داستان‌ها", cnt:() => STATS ? STATS.stories : ""},
@@ -564,6 +566,7 @@ async function route(){
     if(name === "pinyin") return await vPinyin();
     if(name === "reviews") return await vReviews();
     if(name === "appsettings") return await vAppSettings();
+    if(name === "duo-lessons") return await vDuoLessons();
     if(name === "lessons") return await vLessons(p1, p2);
     if(name === "unit") return await vUnit(p1);
     if(name === "stories") return await vStories(p1);
@@ -582,6 +585,269 @@ async function route(){
     body.innerHTML = "";
     body.appendChild(el("div", "hint", "خطا در بارگذاری: " + esc(e.message)));
   }
+}
+
+async function vDuoLessons(){
+  body.innerHTML = "";
+  const head = viewhead("درس‌های دایره‌ای (آپلود و پیش‌نمایش JSON)", "فایل JSON درس جدید را آپلود یا پیست کنید، پیش‌نمایش زنده بگیرید و در صورت تایید به اپلیکیشن اضافه کنید.");
+  body.appendChild(head);
+
+  const grid = el("div");
+  grid.style.cssText = "display:grid;grid-template-columns:minmax(0,1.2fr) 390px;gap:16px;align-items:start;";
+  body.appendChild(grid);
+
+  const left = el("div");
+  left.style.cssText = "display:flex;flex-direction:column;gap:14px;";
+  const right = el("div");
+  right.style.cssText = "position:sticky;top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;";
+  grid.appendChild(left);
+  grid.appendChild(right);
+
+  const wbCard = el("div", "card");
+  wbCard.style.padding = "16px";
+  wbCard.innerHTML =
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">' +
+      '<b style="font-size:14.5px;">🏆 آپلود جداگانه ورکبوک (Workbook)</b>' +
+      '<input id="wbLessonNo" type="number" min="1" value="1" style="width:74px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);text-align:center;" title="شماره درس">' +
+      '<label class="btn gray sm" style="cursor:pointer;">📂 فایل ورکبوک<input type="file" id="wbFileIn" accept=".json,application/json" style="display:none"></label>' +
+      '<button class="btn gray sm" type="button" id="wbTplBtn">📋 الگوی ۳ حلقه ورکبوک</button>' +
+      '<div style="flex:1"></div>' +
+      '<button class="btn sm" type="button" id="wbPrevBtn" style="background:#0EA5E9;color:#fff">🔍 پیش‌نمایش ورکبوک</button>' +
+      '<button class="btn sm" type="button" id="wbPubBtn" style="background:#F59E0B;color:#fff">✅ افزودن ورکبوک به درس</button>' +
+    '</div>' +
+    '<div id="wbStatsBox" style="margin-bottom:8px;font-size:12px;color:var(--text2);"></div>' +
+    '<textarea id="wbJsonTa" dir="ltr" spellcheck="false" style="width:100%;height:180px;font-family:monospace;font-size:12px;padding:10px;border-radius:12px;border:1px solid var(--line);background:#0F172A;color:#E2E8F0;resize:vertical;" placeholder="آرایه حلقه‌های ورکبوک [...] یا آبجکت { &quot;nodes&quot;: [...] } را اینجا پیست کنید..."></textarea>';
+  left.appendChild(wbCard);
+
+  const editorCard = el("div", "card");
+  editorCard.style.padding = "16px";
+  editorCard.innerHTML =
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">' +
+      '<label class="btn gray sm" style="cursor:pointer;">📂 انتخاب فایل JSON<input type="file" id="duoFileIn" accept=".json,application/json" style="display:none"></label>' +
+      '<button class="btn gray sm" type="button" id="duoTplBtn">📋 بارگذاری الگوی آماده</button>' +
+      '<div style="flex:1"></div>' +
+      '<button class="btn sm" type="button" id="duoPrevBtn" style="background:#0EA5E9;color:#fff">🔍 پیش‌نمایش زنده</button>' +
+      '<button class="btn sm" type="button" id="duoPubBtn" style="background:#10B981;color:#fff">✅ تایید و اضافه کردن به اپ</button>' +
+    '</div>' +
+    '<div id="duoStatsBox" style="margin-bottom:10px;font-size:12.5px;color:var(--text2);"></div>' +
+    '<textarea id="duoJsonTa" dir="ltr" spellcheck="false" style="width:100%;height:380px;font-family:monospace;font-size:12.5px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0F172A;color:#E2E8F0;resize:vertical;" placeholder="کد JSON درس جدید را اینجا پیست کنید یا فایل .json انتخاب کنید..."></textarea>';
+  left.appendChild(editorCard);
+
+  const listCard = el("div", "card");
+  listCard.style.padding = "16px";
+  listCard.innerHTML = '<div style="font-weight:800;margin-bottom:10px;">📚 درس‌های فعال فعلی در اپ</div><div id="duoInstalledList" class="hint">در حال بارگذاری…</div>';
+  left.appendChild(listCard);
+
+  right.innerHTML =
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">' +
+      '<b style="font-size:13.5px;">📱 پیش‌نمایش زنده دقیقاً داخل اپ</b>' +
+      '<a id="duoOpenTabLink" href="/app/index.html" target="_blank" style="font-size:12px;">باز کردن در تب جدید ↗</a>' +
+    '</div>' +
+    '<div id="duoNodeJumps" style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;"></div>' +
+    '<iframe id="duoPrevFrame" src="/app/index.html" style="width:100%;height:660px;border:2px solid var(--line);border-radius:24px;background:#F8FAFC;"></iframe>';
+
+  const ta = $("#duoJsonTa"), statsBox = $("#duoStatsBox"), frame = $("#duoPrevFrame"), tabLink = $("#duoOpenTabLink");
+
+  function cleanJsonText(raw){
+    let s = String(raw || "").trim();
+    s = s.replace(/^```(?:json)?\s*/i, "").replace(/```(?:\[cite:[^\]]*\])?\s*$/i, "").trim();
+    s = s.replace(/\[cite:[^\]]*\]\s*$/g, "").trim();
+    return s;
+  }
+
+  function parseEditorJson(){
+    const raw = cleanJsonText(ta.value);
+    if(!raw) throw new Error("ابتدا فایل JSON را آپلود یا کد را وارد کنید.");
+    return JSON.parse(raw);
+  }
+
+  async function refreshInstalled(){
+    try{
+      const data = await apiGet("duo-lessons");
+      const box = $("#duoInstalledList");
+      const arr = (data && data.lessons) ? data.lessons : [];
+      if(!arr.length){ box.innerHTML = '<div class="hint">هیچ درسی ثبت نشده است.</div>'; return; }
+      box.innerHTML = "";
+      arr.forEach(item => {
+        const row = el("div");
+        row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;";
+        row.innerHTML = '<div><b>درس ' + esc(item.lesson_no) + ' · ' + esc(item.title_fa) + '</b><div style="font-size:11.5px;color:var(--text3)">' + esc(item.file) + '</div></div>';
+        const btns = el("div");
+        btns.style.cssText = "display:flex;gap:6px;";
+        const bPrev = el("button", "btn gray sm", "پیش‌نمایش");
+        bPrev.onclick = () => {
+          const url = "/app/index.html?_t=" + Date.now() + "#kan-duo-lesson-" + encodeURIComponent(item.lesson_no);
+          frame.src = url; tabLink.href = url;
+        };
+        const bLoad = el("button", "btn gray sm", "ویرایش");
+        bLoad.onclick = async () => {
+          const f = await apiFile(item.file);
+          if(f && f.raw){
+            ta.value = f.raw;
+            try{
+              const parsed = JSON.parse(f.raw);
+              const wbNodes = (parsed.nodes || []).filter(n => n && (n.is_special || n.section === "workbook"));
+              $("#wbLessonNo").value = item.lesson_no;
+              $("#wbJsonTa").value = JSON.stringify(wbNodes, null, 2);
+              $("#wbStatsBox").innerHTML = "📚 ورکبوک <b>درس " + esc(item.lesson_no) + "</b> بارگذاری شد: " + wbNodes.length + " حلقه";
+            }catch(_){}
+            toast("درس " + item.lesson_no + " و ورکبوک آن در ادیتور بارگذاری شدند ✓");
+          }
+        };
+        btns.appendChild(bPrev); btns.appendChild(bLoad);
+        row.appendChild(btns);
+        box.appendChild(row);
+      });
+    }catch(e){
+      $("#duoInstalledList").textContent = "خطا: " + e.message;
+    }
+  }
+
+  $("#duoFileIn").onchange = e => {
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = () => { ta.value = String(reader.result || ""); toast("فایل " + file.name + " خوانده شد — دکمه پیش‌نمایش را بزنید."); };
+    reader.readAsText(file, "utf-8");
+  };
+
+  $("#duoTplBtn").onclick = () => {
+    ta.value = JSON.stringify({
+      lesson_no: 4, level: "HSK1", title_zh: "这个多少钱？", title_fa: "اعداد، پول و خرید کردن",
+      nodes: [
+        { node_id: "L4_N01", order: 1, section: 1, type: "vocab", title_fa: "لغات ۱ · خرید",
+          words: [{ zh: "多少", pinyin: "duōshao", fa: "چند / چقدر" }, { zh: "钱", pinyin: "qián", fa: "پول" }],
+          exercises: [{ type: "mcq", question: "معنی «钱» چیست؟", options: ["پول", "آب", "سلام", "استاد"], answer: 0, explanation_fa: "«钱» یعنی پول." }] },
+        { node_id: "L4_N02", order: 2, section: 1, is_special: true, title_fa: "تمرین جامع درس ۴",
+          exercises: [{ skill: "vocab", type: "match", pairs: [{ zh: "多少", fa: "چقدر" }, { zh: "钱", fa: "پول" }] }] }
+      ]
+    }, null, 2);
+    toast("الگوی آماده بارگذاری شد ✓");
+  };
+
+  $("#duoPrevBtn").onclick = async () => {
+    try{
+      const lesson = parseEditorJson();
+      const res = await fetch("/admin/api/duo-preview", {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({lesson})
+      }).then(r => r.json());
+      if(!res.ok) throw new Error(res.error || "خطا در پیش‌نمایش");
+      statsBox.innerHTML = "✅ معتبر است: <b>درس " + res.stats.lesson_no + "</b> · " + res.stats.nodes + " مرحله · " + res.stats.words + " واژه · " + res.stats.exercises + " تمرین";
+      const jumps = $("#duoNodeJumps");
+      if(jumps){
+        jumps.innerHTML = "";
+        (lesson.nodes || []).forEach((nd, ni) => {
+          const jb = el("button", "btn gray sm", (ni + 1) + ". " + (nd.title_fa || nd.type || "مرحله"));
+          jb.style.fontSize = "11px";
+          jb.onclick = () => {
+            const u = "/app/lesson.html?file=content/experimental/_preview_lesson.json&direct=1&prev=1&node=" + ni + "&_t=" + Date.now();
+            frame.src = u; tabLink.href = u;
+          };
+          jumps.appendChild(jb);
+        });
+      }
+      frame.src = res.previewUrl;
+      tabLink.href = res.previewUrl;
+      toast("پیش‌نمایش آماده شد ✓", "ok");
+    }catch(e){ toast(e.message, "err"); }
+  };
+
+  $("#duoPubBtn").onclick = async () => {
+    try{
+      const lesson = parseEditorJson();
+      const res = await fetch("/admin/api/duo-publish", {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({lesson})
+      }).then(r => r.json());
+      if(!res.ok) throw new Error(res.error || "خطا در ذخیره");
+      toast("✅ درس " + lesson.lesson_no + " با موفقیت به اپلیکیشن اضافه شد!", "ok");
+      await refreshInstalled();
+    }catch(e){ toast(e.message, "err"); }
+  };
+
+  $("#wbFileIn").onchange = e => {
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = () => { $("#wbJsonTa").value = String(reader.result || ""); toast("فایل ورکبوک خوانده شد ✓"); };
+    reader.readAsText(file, "utf-8");
+  };
+
+  $("#wbTplBtn").onclick = () => {
+    const lno = Number($("#wbLessonNo").value || 1);
+    $("#wbJsonTa").value = JSON.stringify([
+      {
+        title_fa: "ورکبوک ۱ · واژگان و جفت‌سازی",
+        exercises: [
+          { skill: "vocab", type: "match", pairs: [{ zh: "你好", fa: "سلام" }, { zh: "谢谢", fa: "ممنون" }] },
+          { skill: "vocab", type: "mcq", question: "معنی «谢谢» چیست؟", options: ["ممنون", "سلام", "خداحافظ", "استاد"], answer: 0, explanation_fa: "«谢谢» یعنی ممنون." }
+        ]
+      },
+      {
+        title_fa: "ورکبوک ۲ · جمله‌سازی و مکالمه",
+        exercises: [
+          { skill: "dialogue", type: "order", parts: ["好！", "老师"], correct_order: ["老师", "好！"], explanation_fa: "老师好！" },
+          { skill: "dialogue", type: "mcq", question: "پاسخ «谢谢» چیست؟", options: ["不客气", "你好", "再见", "大家"], answer: 0, explanation_fa: "پاسخ مودبانه: 不客气" }
+        ]
+      },
+      {
+        title_fa: "ورکبوک ۳ · آزمون نهایی درس " + lno,
+        exercises: [
+          { skill: "vocab", type: "match", pairs: [{ zh: "再见", fa: "خداحافظ" }, { zh: "大家", fa: "همه" }] },
+          { skill: "grammar", type: "mcq", question: "کدام جمله درست است؟", options: ["同学们好！", "好同学们！", "们同学好！", "同学好们！"], answer: 0, explanation_fa: "同学们好！" }
+        ]
+      }
+    ], null, 2);
+    toast("الگوی ۳ حلقه ورکبوک بارگذاری شد ✓");
+  };
+
+  async function submitWorkbook(isPreview){
+    const lno = Number($("#wbLessonNo").value || 0);
+    const raw = cleanJsonText($("#wbJsonTa").value);
+    if(!raw) throw new Error("ابتدا JSON ورکبوک را وارد یا آپلود کنید.");
+    const wb = JSON.parse(raw);
+    const res = await fetch("/admin/api/duo-workbook", {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ lesson_no: lno, workbook: wb, preview: isPreview })
+    }).then(r => r.json());
+    if(!res.ok) throw new Error(res.error || "خطا در پردازش ورکبوک");
+    return res;
+  }
+
+  $("#wbPrevBtn").onclick = async () => {
+    try{
+      const res = await submitWorkbook(true);
+      $("#wbStatsBox").innerHTML = "✅ ورکبوک معتبر: <b>درس " + res.stats.lesson_no + "</b> · " + res.stats.wb_circles + " حلقه ورکبوک · " + res.stats.exercises + " تمرین";
+      const jumps = $("#duoNodeJumps");
+      if(jumps){
+        jumps.innerHTML = "";
+        (res.wbNodes || []).forEach((nd, wi) => {
+          const nodeIdx = (res.baseCount || 0) + wi;
+          const jb = el("button", "btn gray sm", "🏆 " + (nd.title_fa || ("ورکبوک " + (wi + 1))));
+          jb.style.fontSize = "11px";
+          jb.onclick = () => {
+            const u = "/app/lesson.html?file=content/experimental/_preview_lesson.json&direct=1&prev=1&node=" + nodeIdx + "&_t=" + Date.now();
+            frame.src = u; tabLink.href = u;
+          };
+          jumps.appendChild(jb);
+        });
+      }
+      frame.src = res.previewUrl;
+      tabLink.href = res.previewUrl;
+      toast("پیش‌نمایش ورکبوک آماده شد ✓", "ok");
+    }catch(e){ toast(e.message, "err"); }
+  };
+
+  $("#wbPubBtn").onclick = async () => {
+    try{
+      const res = await submitWorkbook(false);
+      toast("✅ ورکبوک (" + res.wb_circles + " حلقه) به درس اضافه شد!", "ok");
+      await refreshInstalled();
+    }catch(e){ toast(e.message, "err"); }
+  };
+
+  await refreshInstalled();
 }
 window.addEventListener("hashchange", route);
 

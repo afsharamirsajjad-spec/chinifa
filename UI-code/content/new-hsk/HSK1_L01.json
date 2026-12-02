@@ -786,6 +786,400 @@
           "tip_zh": "“您”，敬称，对年长者或尊敬的人使用。"
         }
       ]
+    },
+    {
+      "sub_index": 2,
+      "sub_id": "HSK1_L01_S03",
+      "slot_type": "dialogue_or_text",
+      "title_fa": "مرحله ۳",
+      "new_words": [
+        "谢谢",
+        "不客气",
+        "同学",
+        "再见"
+      ],
+      "vocabulary": [
+        {
+          "vocab_id": "v_03_1",
+          "hanzi": "谢谢",
+          "pinyin": "xièxie",
+          "tones": [
+            4,
+            5
+          ],
+          "meaning_fa": "ممنون / تشکر کردن",
+          "pos": "v.",
+          "is_core": true,
+          "example_zh": "谢谢老师！",
+          "example_fa": "ممنون، استاد!"
+        },
+        {
+          "vocab_id": "v_03_2",
+          "hanzi": "不客气",
+          "pinyin": "bú kèqi",
+          "tones": [
+            2,
+            4,
+            5
+          ],
+          "meaning_fa": "خواهش می‌کنم / قابلی ندارد",
+          "pos": "phr.",
+          "is_core": true,
+          "example_zh": "谢谢！— 不客气！",
+          "example_fa": "ممنون! — خواهش می‌کنم!"
+        },
+        {
+          "vocab_id": "v_03_3",
+          "hanzi": "同学",
+          "pinyin": "tóngxué",
+          "tones": [
+            2,
+            2
+          ],
+          "meaning_fa": "هم‌کلاسی",
+          "pos": "n.",
+          "is_core": true,
+          "example_zh": "他是我的同学。",
+          "example_fa": "او هم‌کلاسی من است."
+        },
+        {
+          "vocab_id": "v_03_4",
+          "hanzi": "再见",
+          "pinyin": "zàijiàn",
+          "tones": [
+            4,
+            4
+          ],
+          "meaning_fa": "خداحافظ",
+          "pos": "v.",
+          "is_core": true,
+          "example_zh": "老师，再见！",
+          "example_fa": "استاد، خداحافظ!"
+        }
+      ],
+      "context_card": {
+        "mode": "reading_dialogue",
+        "scene_zh": "开学第一天，课堂上，学生们学习致谢语、告别语。",
+        "scene_fa": "در اولین روز بازگشایی مدرسه، در کلاس درس، دانش‌آموزان عبارات تشکر و خداحافظی را یاد می‌گیرند.",
+        "lines": [
+          {
+            "speaker": "学生们",
+            "speaker_fa": "دانش‌آموزان",
+            "speaker_role": "student",
+            "hanzi": "谢谢！",
+            "pinyin": "Xièxie!",
+            "meaning_fa": "ممنون! (متشکریم!)",
+            "tokens": [
+              [
+                "谢谢",
+                "xièxie",
+                "ممنون / تشکر کردن"
+              ],
+              [
+                "！",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "speaker": "小语",
+            "speaker_fa": "شیائویو",
+            "speaker_role": "ai",
+            "hanzi": "不客气！",
+            "pinyin": "Bú kèqi!",
+            "meaning_fa": "خواهش می‌کنم! (قابلی ندارد!)",
+            "tokens": [
+              [
+                "不客气",
+                "bú kèqi",
+                "خواهش می‌کنم"
+              ],
+              [
+                "！",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "speaker": "王一飞",
+            "speaker_fa": "وانگ ییفِی",
+            "speaker_role": "teacher",
+            "hanzi": "同学们，再见！",
+            "pinyin": "Tóngxuémen, zàijiàn!",
+            "meaning_fa": "بچه‌ها (هم‌کلاسی‌ها)، خداحافظ!",
+            "tokens": [
+              [
+                "同学们",
+                "Tóngxuémen",
+                "هم‌کلاسی‌ها"
+              ],
+              [
+                "，",
+                "",
+                ""
+              ],
+              [
+                "再见",
+                "zàijiàn",
+                "خداحافظ"
+              ],
+              [
+                "！",
+                "",
+                ""
+              ]
+            ]
+          },
+          {
+            "speaker": "学生们",
+            "speaker_fa": "دانش‌آموزان",
+            "speaker_role": "student",
+            "hanzi": "老师，再见！",
+            "pinyin": "Lǎoshī, zàijiàn!",
+            "meaning_fa": "استاد (معلم)، خداحافظ!",
+            "tokens": [
+              [
+                "老师",
+                "lǎoshī",
+                "استاد"
+              ],
+              [
+                "，",
+                "",
+                ""
+              ],
+              [
+                "再见",
+                "zàijiàn",
+                "خداحافظ"
+              ],
+              [
+                "！",
+                "",
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "grammar_card": {
+        "has_grammar": true,
+        "formula": "谢谢 → 不客气 | 再见",
+        "explanation_fa": "برای تشکر کردن «谢谢» (xièxie) می‌گوییم و پاسخ مؤدبانه آن «不客气» (bú kèqi) است؛ این عبارت از نفی «客气» (تعارف) ساخته شده و یعنی «تعارف نکنید، قابلی ندارد». برای خداحافظی نیز «再见» (zàijiàn) به کار می‌رود.",
+        "example_zh": "谢谢！— 不客气！同学们，再见！",
+        "example_fa": "ممنون! — خواهش می‌کنم! بچه‌ها، خداحافظ!",
+        "persian_learner_tip": "«再见» از 再 (دوباره) و 见 (دیدن) ساخته شده؛ برخلاف «خداحافظ» فارسی که فقط کنای خداحافظی است، چینی‌ها با «再见» وعده دیدار دوباره می‌دهند."
+      },
+      "exercises": [
+        {
+          "ex_id": "S03_E01",
+          "widget": "W1_VOCAB_SELECT",
+          "skill_tag": "vocabulary",
+          "target_vocab_ids": [
+            "v_03_1"
+          ],
+          "prompt_fa": "معنی واژه زیر کدام است؟",
+          "stimulus": {
+            "hanzi": "谢谢",
+            "pinyin": "xièxie",
+            "text_fa": ""
+          },
+          "options": [
+            "ممنون / تشکر کردن",
+            "خداحافظ",
+            "استاد",
+            "هم‌کلاسی"
+          ],
+          "answer_index": 0,
+          "feedback_fa": "«谢谢» (xièxie) به معنی «ممنون؛ تشکر کردن» است."
+        },
+        {
+          "ex_id": "S03_E02",
+          "widget": "W1_VOCAB_SELECT",
+          "skill_tag": "vocabulary",
+          "target_vocab_ids": [
+            "v_03_2"
+          ],
+          "prompt_fa": "معنی واژه زیر کدام است؟",
+          "stimulus": {
+            "hanzi": "不客气",
+            "pinyin": "bú kèqi",
+            "text_fa": ""
+          },
+          "options": [
+            "خواهش می‌کنم / قابلی ندارد",
+            "ممنون",
+            "همه",
+            "دانش‌آموز"
+          ],
+          "answer_index": 0,
+          "feedback_fa": "«不客气» (bú kèqi) پاسخ مؤدبانه به تشکر است: «خواهش می‌کنم؛ قابلی ندارد»."
+        },
+        {
+          "ex_id": "S03_E03",
+          "widget": "W1_VOCAB_SELECT",
+          "skill_tag": "vocabulary",
+          "target_vocab_ids": [
+            "v_03_3"
+          ],
+          "prompt_fa": "معنی واژه زیر کدام است؟",
+          "stimulus": {
+            "hanzi": "同学",
+            "pinyin": "tóngxué",
+            "text_fa": ""
+          },
+          "options": [
+            "هم‌کلاسی",
+            "استاد",
+            "ممنون",
+            "شما"
+          ],
+          "answer_index": 0,
+          "feedback_fa": "«同学» (tóngxué) به معنی «هم‌کلاسی» است و با پسوند جمع «们» می‌شود «同学们»: بچه‌ها، هم‌کلاسی‌ها."
+        },
+        {
+          "ex_id": "S03_E04",
+          "widget": "W1_VOCAB_SELECT",
+          "skill_tag": "vocabulary",
+          "target_vocab_ids": [
+            "v_03_4"
+          ],
+          "prompt_fa": "معنی واژه زیر کدام است؟",
+          "stimulus": {
+            "hanzi": "再见",
+            "pinyin": "zàijiàn",
+            "text_fa": ""
+          },
+          "options": [
+            "خداحافظ",
+            "خوب",
+            "هم‌کلاسی",
+            "خواهش می‌کنم"
+          ],
+          "answer_index": 0,
+          "feedback_fa": "«再见» (zàijiàn) به معنی «خداحافظ» است (به امید دیدار دوباره)."
+        },
+        {
+          "ex_id": "S03_E05",
+          "widget": "W_MATCH",
+          "skill_tag": "vocabulary",
+          "target_vocab_ids": [
+            "v_03_1",
+            "v_03_2",
+            "v_03_3",
+            "v_03_4"
+          ],
+          "prompt_fa": "هر واژه چینی را به معنی فارسی آن وصل کنید.",
+          "pairs": [
+            {
+              "zh": "谢谢",
+              "fa": "ممنون"
+            },
+            {
+              "zh": "不客气",
+              "fa": "خواهش می‌کنم"
+            },
+            {
+              "zh": "同学",
+              "fa": "هم‌کلاسی"
+            },
+            {
+              "zh": "再见",
+              "fa": "خداحافظ"
+            }
+          ],
+          "feedback_fa": "آفرین! تمام واژگان را درست وصل کردی."
+        },
+        {
+          "ex_id": "S03_E06",
+          "widget": "W5_DIALOGUE_REPLY",
+          "skill_tag": "dialogue_or_speaking",
+          "target_vocab_ids": [
+            "v_03_1",
+            "v_03_2"
+          ],
+          "prompt_fa": "پاسخ مناسب به این جمله کدام است؟",
+          "stimulus": {
+            "hanzi": "谢谢！",
+            "pinyin": "Xièxie!",
+            "text_fa": "ممنون!"
+          },
+          "options": [
+            "不客气！",
+            "同学们好！",
+            "再见！",
+            "老师好！"
+          ],
+          "answer_index": 0,
+          "feedback_fa": "در پاسخ به تشکر، چینی‌ها می‌گویند «不客气» (خواهش می‌کنم؛ قابلی ندارد)."
+        },
+        {
+          "ex_id": "S03_E07",
+          "widget": "W3_SENTENCE_BUILD",
+          "skill_tag": "grammar",
+          "target_vocab_ids": [
+            "v_03_3",
+            "v_03_4"
+          ],
+          "prompt_fa": "واژه‌ها را مرتب کنید تا جمله درست ساخته شود.",
+          "stimulus": {
+            "hanzi": "同学们，再见！",
+            "pinyin": "Tóngxuémen, zàijiàn!",
+            "text_fa": "بچه‌ها، خداحافظ!"
+          },
+          "tiles": [
+            "同学们",
+            "再见"
+          ],
+          "target": "同学们再见",
+          "options": [
+            "同学们再见",
+            "再见同学们"
+          ],
+          "answer_index": 0,
+          "feedback_fa": "ابتدا خطاب (同学们) و سپس خداحافظی (再见) می‌آید."
+        },
+        {
+          "ex_id": "S03_E08",
+          "widget": "W_GRAMMAR_TIP",
+          "skill_tag": "grammar",
+          "mark": "不客气",
+          "title_fa": "نکته آموزشی شیائویو · 小语助力",
+          "formula": "谢谢 → 不客气",
+          "explanation_fa": "«不客气» (bú kèqi) از 不 (نفی) و «客气» (تعارف) ساخته شده است؛ یعنی «تعارف نکنید» و همان «خواهش می‌کنم؛ قابلی ندارد» فارسی است. این پاسخ استاندارد به «谢谢» است.",
+          "example_zh": "谢谢！— 不客气！",
+          "example_fa": "ممنون! — خواهش می‌کنم!",
+          "tip_zh": "“不客气”，回答感谢的礼貌用语，意思是“不用谢”。"
+        },
+        {
+          "ex_id": "S03_E09",
+          "widget": "W7_SHADOW_SPEAK",
+          "skill_tag": "listening",
+          "target_vocab_ids": [],
+          "prompt_fa": "تمرین پیچ‌گویی (跟读绕口令): به تلفظ گوش دهید و با صدای بلند تکرار کنید.",
+          "stimulus": {
+            "hanzi": "妈种麻，我放马。",
+            "pinyin": "Mā zhòng má, wǒ fàng mǎ.",
+            "text_fa": "مامان کتان می‌کارد، من اسب می‌چرانم."
+          },
+          "feedback_fa": "سه تُن خانواده «ma» کنار هم: mā (تُن ۱: مامان)، má (تُن ۲: کتان)، mǎ (تُن ۳: اسب). تُن هر هجا را دقیق رعایت کنید."
+        },
+        {
+          "ex_id": "S03_E10",
+          "widget": "W7_SHADOW_SPEAK",
+          "skill_tag": "listening",
+          "target_vocab_ids": [],
+          "prompt_fa": "تمرین پیچ‌گویی (跟读绕口令): به تلفظ گوش دهید و با صدای بلند تکرار کنید.",
+          "stimulus": {
+            "hanzi": "马吃麻，妈骂马。",
+            "pinyin": "Mǎ chī má, mā mà mǎ.",
+            "text_fa": "اسب کتان را می‌خورد، مامان اسب را دعوا (سرزنش) می‌کند."
+          },
+          "feedback_fa": "دقت کنید: mǎ (اسب، تُن ۳) و mà (سرزنش می‌کند، تُن ۴) فقط در تُن تفاوت دارند؛ تُن چهارم باید افت تند و کوتاه داشته باشد."
+        }
+      ]
     }
   ]
 }

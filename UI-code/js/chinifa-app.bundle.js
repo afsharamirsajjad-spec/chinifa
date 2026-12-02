@@ -8530,7 +8530,7 @@ resolvePy: function(str) {
         var completedCount = (prog.miniProgress && prog.miniProgress[sec.id]) || 0;
         var totalCount = (sec.miniLessons && sec.miniLessons.length) || 4;
         var isDone = completedCount >= totalCount;
-        var isLocked = !isPreviousDone;
+        var isLocked = false;
         isPreviousDone = isDone;
         var secTitle = isSixSubMode ? (faNum(idx + 1) + '. ' + (sec.titleFa || sec.title || ('زیردرس ' + faNum(idx + 1)))) : (legacyTitles[idx] || sec.titleFa);
 
@@ -8804,7 +8804,7 @@ resolvePy: function(str) {
       (sec.miniLessons || []).forEach(function(mini, mIdx) {
         var isDone = (mIdx < completedCount);
         var isCurrent = (mIdx === completedCount);
-        var isLocked = !isDone && !isCurrent;
+        var isLocked = false;
         var iconSrc = getStageIcon(sec.id, mIdx);
         
         // نشان و عنوان مرحله؛ بدون جملات توضیحی طولانی، کاملاً مینیمال و یکپارچه
@@ -28698,7 +28698,7 @@ unitPlaySay: function(arg) {
 ;
 /* === js/new-hsk-lessons.js === */
 /* Auto-generated from UI-code/content/new-hsk/*.json by tools/rebuild_bundles.py */
-!function(w){if(w.UnitSystem&&w.UnitSystem.registerNewHskLessons){w.UnitSystem.registerNewHskLessons([{"meta": {"level": "HSK1", "lesson_number": 1, "lesson_id": "HSK1_L01", "phase": "phonetics", "show_pinyin_default": true, "title_zh": "你好！", "title_fa": "سلام و احوالپرسی اولیه"}, "new_words": ["你好", "老师"], "bonus_card": {"title_zh": "小语的彩蛋 · 「你」与「您」", "title_fa": "نکته فرهنگی شیائویو: تفاوت صمیمیت و احترام در سلام چینی", "content_fa": "در زبان چینی، کاراکتر «您» (nín) از ترکیب «你» (تو) در بالا و «心» (قلب) در پایین ساخته شده است؛ یعنی وقتی کسی را با قلب و احترام خطاب می‌کنید، به‌جای «你好» از «您好» استفاده می‌کنید. در درس بعد یاد می‌گیریم چطور نام و ملیت خود را معرفی کنیم!"}, "sub_lessons": [{"sub_index": 0, "sub_id": "HSK1_L01_S01", "slot_type": "dialogue_or_text", "title_fa": "مرحله ۱", "vocabulary": [{"vocab_id": "v_01", "hanzi": "你好", "pinyin": "nǐ hǎo", "tones": [3, 3], "meaning_fa": "سلام", "pos": "phr.", "is_core": true, "example_zh": "你好！", "example_fa": "سلام!"}, {"vocab_id": "v_02", "hanzi": "老师", "pinyin": "lǎoshī", "tones": [3, 1], "meaning_fa": "استاد", "pos": "n.", "is_core": true, "example_zh": "王老师，你好！", "example_fa": "سلام، استاد وانگ!"}], "context_card": {"mode": "reading_dialogue", "lines": [{"speaker": "王老师", "speaker_fa": "معلم وانگ", "speaker_role": "teacher", "hanzi": "AI小语，你好！", "pinyin": "AI Xiǎoyǔ, nǐ hǎo!", "meaning_fa": "سلام، شیائویو!", "tokens": [["AI小语", "AI Xiǎoyǔ", "شیائویو (دستیار هوش مصنوعی)"], ["，", "", ""], ["你好", "nǐ hǎo", "سلام"], ["！", "", ""]]}, {"speaker": "AI小语", "speaker_fa": "دستیار هوش مصنوعی", "speaker_role": "ai", "hanzi": "王老师，你好！", "pinyin": "Wáng lǎoshī, nǐ hǎo!", "meaning_fa": "سلام، استاد وانگ!", "tokens": [["王", "Wáng", "وانگ"], ["老师", "lǎoshī", "استاد"], ["，", "", ""], ["你好", "nǐ hǎo", "سلام"], ["！", "", ""]]}]}, "grammar_card": {"has_grammar": true, "formula": "你 / 您 / 你们 + 好", "explanation_fa": "برای سلام کردن در چینی، کافی است ضمیر مخاطب را پیش از صفت «好» (خوب) بیاورید. برای دوستان «你好»، برای افراد مسن‌تر یا استادان «您好»، و برای چند نفر «你们好» می‌گوییم.", "example_zh": "您好！你们好！", "example_fa": "سلام (محترمانه)! سلام به همگی!", "persian_learner_tip": "در فارسی «شما» هم برای احترام به یک نفر و هم برای جمع به کار می‌رود، اما در چینی حتماً بین «您» (یک نفر محترمانه) و «你们» (چند نفر) تفاوت بگذارید."}, "exercises": [{"ex_id": "S01_E01", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_01"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "你好", "pinyin": "nǐ hǎo", "text_fa": "", "media_placeholder": ""}, "options": ["سلام", "استاد", "خداحافظ", "ممنون"], "answer_index": 0, "feedback_fa": "«你好» (nǐ hǎo) به معنی «سلام» است."}, {"ex_id": "S01_E02", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "老师", "pinyin": "lǎoshī", "text_fa": "", "media_placeholder": ""}, "options": ["استاد", "سلام", "دوست", "شاگرد"], "answer_index": 0, "feedback_fa": "«老师» (lǎoshī) به معنی «استاد» است."}, {"ex_id": "S01_E03", "widget": "W_MATCH", "skill_tag": "vocabulary", "target_vocab_ids": ["v_01", "v_02"], "prompt_fa": "هر واژه چینی را به معنی فارسی آن وصل کنید.", "pairs": [{"zh": "你好", "fa": "سلام"}, {"zh": "老师", "fa": "استاد"}, {"zh": "王老师", "fa": "استاد وانگ"}, {"zh": "AI小语", "fa": "شیائویو"}], "feedback_fa": "آفرین! تمام واژگان را درست وصل کردی."}, {"ex_id": "S01_E04", "widget": "W3_SENTENCE_BUILD", "skill_tag": "grammar", "target_vocab_ids": ["v_01", "v_02"], "prompt_fa": "واژه‌ها را مرتب کنید تا جمله درست ساخته شود.", "stimulus": {"hanzi": "王老师，你好！", "pinyin": "Wáng lǎoshī, nǐ hǎo!", "text_fa": "سلام، استاد وانگ!", "media_placeholder": ""}, "tiles": ["王老师", "你好"], "target": "王老师你好", "options": ["王老师你好", "你好王老师"], "answer_index": 0, "feedback_fa": "ابتدا نام یا لقب (王老师) و سپس سلام (你好) می‌آید."}, {"ex_id": "S01_E05", "widget": "W_PINYIN_PART", "skill_tag": "listening", "part": 1, "prompt_fa": "آشنایی با پین‌یین و ۴ تُن اولیه"}, {"ex_id": "S01_E06", "widget": "W_TONE_PICK", "skill_tag": "listening", "prompt_fa": "به صدا گوش دهید؛ کدام تُن را شنیدید؟", "stimulus": {"hanzi": "妈", "pinyin": "mā", "syllable": "ma"}, "options": ["تُن ۱ (mā)", "تُن ۲ (má)", "تُن ۳ (mǎ)", "تُن ۴ (mà)"], "answer_index": 0, "feedback_fa": "«mā» با صدای صاف و کشیده در بالا، تُن اول است."}, {"ex_id": "S01_E07", "widget": "W_TONE_PICK", "skill_tag": "listening", "prompt_fa": "به صدا گوش دهید؛ کدام تُن را شنیدید؟", "stimulus": {"hanzi": "麻", "pinyin": "má", "syllable": "ma"}, "options": ["تُن ۲ (má)", "تُن ۱ (mā)", "تُن ۳ (mǎ)", "تُن ۴ (mà)"], "answer_index": 0, "feedback_fa": "«má» با صدای بالارونده، تُن دوم است."}, {"ex_id": "S01_E08", "widget": "W_TONE_PICK", "skill_tag": "listening", "prompt_fa": "به صدا گوش دهید؛ کدام تُن را شنیدید؟", "stimulus": {"hanzi": "马", "pinyin": "mǎ", "syllable": "ma"}, "options": ["تُن ۳ (mǎ)", "تُن ۱ (mā)", "تُن ۲ (má)", "تُن ۴ (mà)"], "answer_index": 0, "feedback_fa": "«mǎ» ابتدا پایین می‌آید و سپس بالا می‌رود (تُن سوم)."}, {"ex_id": "S01_E09", "widget": "W_TONE_PICK", "skill_tag": "listening", "prompt_fa": "به صدا گوش دهید؛ کدام تُن را شنیدید؟", "stimulus": {"hanzi": "骂", "pinyin": "mà", "syllable": "ma"}, "options": ["تُن ۴ (mà)", "تُن ۱ (mā)", "تُن ۲ (má)", "تُن ۳ (mǎ)"], "answer_index": 0, "feedback_fa": "«mà» با افت تند و سریع به پایین، تُن چهارم است."}]}, {"sub_index": 1, "sub_id": "HSK1_L01_S02", "slot_type": "dialogue_or_text", "title_fa": "مرحله ۲", "new_words": ["大家", "好", "学生", "们", "老师", "您", "你们"], "vocabulary": [{"vocab_id": "v_02_1", "hanzi": "大家", "pinyin": "dàjiā", "tones": [4, 1], "meaning_fa": "همه", "pos": "pron.", "is_core": true, "example_zh": "大家好！", "example_fa": "سلام به همه!"}, {"vocab_id": "v_02_2", "hanzi": "好", "pinyin": "hǎo", "tones": [3], "meaning_fa": "خوب", "pos": "adj.", "is_core": true, "example_zh": "你们好！", "example_fa": "سلام به همگی شما!"}, {"vocab_id": "v_02_3", "hanzi": "学生", "pinyin": "xuésheng", "tones": [2, 5], "meaning_fa": "دانش‌آموز", "pos": "n.", "is_core": true, "example_zh": "学生们", "example_fa": "دانش‌آموزان"}, {"vocab_id": "v_02_4", "hanzi": "们", "pinyin": "men", "tones": [5], "meaning_fa": "پسوند جمع", "pos": "suf.", "is_core": true, "example_zh": "你们", "example_fa": "شماها"}, {"vocab_id": "v_02_5", "hanzi": "老师", "pinyin": "lǎoshī", "tones": [3, 1], "meaning_fa": "استاد", "pos": "n.", "is_core": true, "example_zh": "老师，您好！", "example_fa": "سلام، استاد!"}, {"vocab_id": "v_02_6", "hanzi": "您", "pinyin": "nín", "tones": [2], "meaning_fa": "شما", "pos": "pron.", "is_core": true, "example_zh": "您好！", "example_fa": "سلام!"}, {"vocab_id": "v_02_7", "hanzi": "你们", "pinyin": "nǐmen", "tones": [3, 5], "meaning_fa": "شماها", "pos": "pron.", "is_core": true, "example_zh": "你们好！", "example_fa": "سلام به همگی شما!"}], "context_card": {"mode": "reading_dialogue", "scene_zh": "开学第一天，课堂上，学生们学习打招呼用语。", "scene_fa": "در اولین روز بازگشایی مدرسه، در کلاس درس، دانش‌آموزان عبارات سلام و احوالپرسی را یاد می‌گیرند.", "lines": [{"speaker": "王一飞", "speaker_fa": "وانگ ییفِی", "speaker_role": "teacher", "hanzi": "大家好！", "pinyin": "Dàjiā hǎo!", "meaning_fa": "سلام به همه!", "tokens": [["大家", "dàjiā", "همه"], ["好", "hǎo", "خوب"], ["！", "", ""]]}, {"speaker": "学生们", "speaker_fa": "دانش‌آموزان", "speaker_role": "student", "hanzi": "老师，您好！", "pinyin": "Lǎoshī, nín hǎo!", "meaning_fa": "سلام، استاد!", "tokens": [["老师", "lǎoshī", "استاد"], ["，", "", ""], ["您", "nín", "شما"], ["好", "hǎo", "خوب"], ["！", "", ""]]}, {"speaker": "小语", "speaker_fa": "شیائویو", "speaker_role": "ai", "hanzi": "你们好！", "pinyin": "Nǐmen hǎo!", "meaning_fa": "سلام به همگی شما!", "tokens": [["你们", "nǐmen", "شماها"], ["好", "hǎo", "خوب"], ["！", "", ""]]}, {"speaker": "学生们", "speaker_fa": "دانش‌آموزان", "speaker_role": "student", "hanzi": "你好，小语！", "pinyin": "Nǐ hǎo, Xiǎoyǔ!", "meaning_fa": "سلام، شیائویو!", "tokens": [["你好", "nǐ hǎo", "سلام"], ["，", "", ""], ["小语", "Xiǎoyǔ", "شیائویو"], ["！", "", ""]]}]}, "grammar_card": {"has_grammar": true, "formula": "您 + 好", "explanation_fa": "واژه «您» (nín) یک ضمیر محترمانه است که برای خطاب قرار دادن افراد مسن‌تر یا کسانی که به آن‌ها احترام می‌گذارید استفاده می‌شود.", "example_zh": "老师，您好！", "example_fa": "سلام، استاد!", "persian_learner_tip": "«您» فقط برای احترام به یک نفر به کار می‌رود و برای چند نفر از «你们» استفاده می‌کنیم."}, "exercises": [{"ex_id": "S02_E01", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_1"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "大家", "pinyin": "dàjiā", "text_fa": ""}, "options": ["همه", "استاد", "شما", "خوب"], "answer_index": 0, "feedback_fa": "«大家» (dàjiā) به معنی «همه» است."}, {"ex_id": "S02_E02", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_2"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "好", "pinyin": "hǎo", "text_fa": ""}, "options": ["خوب", "همه", "دانش‌آموز", "شماها"], "answer_index": 0, "feedback_fa": "«好» (hǎo) به معنی «خوب» است."}, {"ex_id": "S02_E03", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_3"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "学生", "pinyin": "xuésheng", "text_fa": ""}, "options": ["دانش‌آموز", "استاد", "همه", "شما"], "answer_index": 0, "feedback_fa": "«学生» (xuésheng) به معنی «دانش‌آموز» است."}, {"ex_id": "S02_E04", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_4"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "们", "pinyin": "men", "text_fa": ""}, "options": ["پسوند جمع", "استاد", "خوب", "همه"], "answer_index": 0, "feedback_fa": "«们» (men) پسوند جمع‌ساز است."}, {"ex_id": "S02_E05", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_5"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "老师", "pinyin": "lǎoshī", "text_fa": ""}, "options": ["استاد", "دانش‌آموز", "شماها", "همه"], "answer_index": 0, "feedback_fa": "«老师» (lǎoshī) به معنی «استاد» است."}, {"ex_id": "S02_E06", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_6"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "您", "pinyin": "nín", "text_fa": ""}, "options": ["شما", "همه", "خوب", "دانش‌آموز"], "answer_index": 0, "feedback_fa": "«您» (nín) ضمیر محترمانه «شما» است."}, {"ex_id": "S02_E07", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_7"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "你们", "pinyin": "nǐmen", "text_fa": ""}, "options": ["شماها", "استاد", "همه", "شما"], "answer_index": 0, "feedback_fa": "«你们» (nǐmen) به معنی «شماها» (جمع) است."}, {"ex_id": "S02_E08", "widget": "W_MATCH", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_1", "v_02_3", "v_02_6", "v_02_7"], "prompt_fa": "هر واژه چینی را به معنی فارسی آن وصل کنید.", "pairs": [{"zh": "大家", "fa": "همه"}, {"zh": "学生", "fa": "دانش‌آموز"}, {"zh": "您", "fa": "شما"}, {"zh": "你们", "fa": "شماها"}], "feedback_fa": "آفرین! تمام واژگان را درست وصل کردی."}, {"ex_id": "S02_E09", "widget": "W3_SENTENCE_BUILD", "skill_tag": "grammar", "target_vocab_ids": ["v_02_5", "v_02_6", "v_02_2"], "prompt_fa": "واژه‌ها را مرتب کنید تا جمله درست ساخته شود.", "stimulus": {"hanzi": "老师，您好！", "pinyin": "Lǎoshī, nín hǎo!", "text_fa": "سلام، استاد!"}, "tiles": ["老师", "您好"], "target": "老师您好", "options": ["老师您好", "您好老师"], "answer_index": 0, "feedback_fa": "ابتدا «老师» و سپس «您好» می‌آید."}, {"ex_id": "S02_E10", "widget": "W_GRAMMAR_TIP", "skill_tag": "grammar", "mark": "您", "title_fa": "نکته آموزشی شیائویو · 小语助力", "formula": "您 + 好", "explanation_fa": "واژه «您» (nín) یک ضمیر محترمانه است که برای خطاب قرار دادن افراد مسن‌تر یا کسانی که به آن‌ها احترام می‌گذارید استفاده می‌شود.", "example_zh": "老师，您好！", "example_fa": "سلام، استاد!", "tip_zh": "“您”，敬称，对年长者或尊敬的人使用。"}]}]}]);}}(window);
+!function(w){if(w.UnitSystem&&w.UnitSystem.registerNewHskLessons){w.UnitSystem.registerNewHskLessons([{"meta": {"level": "HSK1", "lesson_number": 1, "lesson_id": "HSK1_L01", "phase": "phonetics", "show_pinyin_default": true, "title_zh": "你好！", "title_fa": "سلام و احوالپرسی اولیه"}, "new_words": ["你好", "老师"], "bonus_card": {"title_zh": "小语的彩蛋 · 「你」与「您」", "title_fa": "نکته فرهنگی شیائویو: تفاوت صمیمیت و احترام در سلام چینی", "content_fa": "در زبان چینی، کاراکتر «您» (nín) از ترکیب «你» (تو) در بالا و «心» (قلب) در پایین ساخته شده است؛ یعنی وقتی کسی را با قلب و احترام خطاب می‌کنید، به‌جای «你好» از «您好» استفاده می‌کنید. در درس بعد یاد می‌گیریم چطور نام و ملیت خود را معرفی کنیم!"}, "sub_lessons": [{"sub_index": 0, "sub_id": "HSK1_L01_S01", "slot_type": "dialogue_or_text", "title_fa": "مرحله ۱", "vocabulary": [{"vocab_id": "v_01", "hanzi": "你好", "pinyin": "nǐ hǎo", "tones": [3, 3], "meaning_fa": "سلام", "pos": "phr.", "is_core": true, "example_zh": "你好！", "example_fa": "سلام!"}, {"vocab_id": "v_02", "hanzi": "老师", "pinyin": "lǎoshī", "tones": [3, 1], "meaning_fa": "استاد", "pos": "n.", "is_core": true, "example_zh": "王老师，你好！", "example_fa": "سلام، استاد وانگ!"}], "context_card": {"mode": "reading_dialogue", "lines": [{"speaker": "王老师", "speaker_fa": "معلم وانگ", "speaker_role": "teacher", "hanzi": "AI小语，你好！", "pinyin": "AI Xiǎoyǔ, nǐ hǎo!", "meaning_fa": "سلام، شیائویو!", "tokens": [["AI小语", "AI Xiǎoyǔ", "شیائویو (دستیار هوش مصنوعی)"], ["，", "", ""], ["你好", "nǐ hǎo", "سلام"], ["！", "", ""]]}, {"speaker": "AI小语", "speaker_fa": "دستیار هوش مصنوعی", "speaker_role": "ai", "hanzi": "王老师，你好！", "pinyin": "Wáng lǎoshī, nǐ hǎo!", "meaning_fa": "سلام، استاد وانگ!", "tokens": [["王", "Wáng", "وانگ"], ["老师", "lǎoshī", "استاد"], ["，", "", ""], ["你好", "nǐ hǎo", "سلام"], ["！", "", ""]]}]}, "grammar_card": {"has_grammar": true, "formula": "你 / 您 / 你们 + 好", "explanation_fa": "برای سلام کردن در چینی، کافی است ضمیر مخاطب را پیش از صفت «好» (خوب) بیاورید. برای دوستان «你好»، برای افراد مسن‌تر یا استادان «您好»، و برای چند نفر «你们好» می‌گوییم.", "example_zh": "您好！你们好！", "example_fa": "سلام (محترمانه)! سلام به همگی!", "persian_learner_tip": "در فارسی «شما» هم برای احترام به یک نفر و هم برای جمع به کار می‌رود، اما در چینی حتماً بین «您» (یک نفر محترمانه) و «你们» (چند نفر) تفاوت بگذارید."}, "exercises": [{"ex_id": "S01_E01", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_01"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "你好", "pinyin": "nǐ hǎo", "text_fa": "", "media_placeholder": ""}, "options": ["سلام", "استاد", "خداحافظ", "ممنون"], "answer_index": 0, "feedback_fa": "«你好» (nǐ hǎo) به معنی «سلام» است."}, {"ex_id": "S01_E02", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "老师", "pinyin": "lǎoshī", "text_fa": "", "media_placeholder": ""}, "options": ["استاد", "سلام", "دوست", "شاگرد"], "answer_index": 0, "feedback_fa": "«老师» (lǎoshī) به معنی «استاد» است."}, {"ex_id": "S01_E03", "widget": "W_MATCH", "skill_tag": "vocabulary", "target_vocab_ids": ["v_01", "v_02"], "prompt_fa": "هر واژه چینی را به معنی فارسی آن وصل کنید.", "pairs": [{"zh": "你好", "fa": "سلام"}, {"zh": "老师", "fa": "استاد"}, {"zh": "王老师", "fa": "استاد وانگ"}, {"zh": "AI小语", "fa": "شیائویو"}], "feedback_fa": "آفرین! تمام واژگان را درست وصل کردی."}, {"ex_id": "S01_E04", "widget": "W3_SENTENCE_BUILD", "skill_tag": "grammar", "target_vocab_ids": ["v_01", "v_02"], "prompt_fa": "واژه‌ها را مرتب کنید تا جمله درست ساخته شود.", "stimulus": {"hanzi": "王老师，你好！", "pinyin": "Wáng lǎoshī, nǐ hǎo!", "text_fa": "سلام، استاد وانگ!", "media_placeholder": ""}, "tiles": ["王老师", "你好"], "target": "王老师你好", "options": ["王老师你好", "你好王老师"], "answer_index": 0, "feedback_fa": "ابتدا نام یا لقب (王老师) و سپس سلام (你好) می‌آید."}, {"ex_id": "S01_E05", "widget": "W_PINYIN_PART", "skill_tag": "listening", "part": 1, "prompt_fa": "آشنایی با پین‌یین و ۴ تُن اولیه"}, {"ex_id": "S01_E06", "widget": "W_TONE_PICK", "skill_tag": "listening", "prompt_fa": "به صدا گوش دهید؛ کدام تُن را شنیدید؟", "stimulus": {"hanzi": "妈", "pinyin": "mā", "syllable": "ma"}, "options": ["تُن ۱ (mā)", "تُن ۲ (má)", "تُن ۳ (mǎ)", "تُن ۴ (mà)"], "answer_index": 0, "feedback_fa": "«mā» با صدای صاف و کشیده در بالا، تُن اول است."}, {"ex_id": "S01_E07", "widget": "W_TONE_PICK", "skill_tag": "listening", "prompt_fa": "به صدا گوش دهید؛ کدام تُن را شنیدید؟", "stimulus": {"hanzi": "麻", "pinyin": "má", "syllable": "ma"}, "options": ["تُن ۲ (má)", "تُن ۱ (mā)", "تُن ۳ (mǎ)", "تُن ۴ (mà)"], "answer_index": 0, "feedback_fa": "«má» با صدای بالارونده، تُن دوم است."}, {"ex_id": "S01_E08", "widget": "W_TONE_PICK", "skill_tag": "listening", "prompt_fa": "به صدا گوش دهید؛ کدام تُن را شنیدید؟", "stimulus": {"hanzi": "马", "pinyin": "mǎ", "syllable": "ma"}, "options": ["تُن ۳ (mǎ)", "تُن ۱ (mā)", "تُن ۲ (má)", "تُن ۴ (mà)"], "answer_index": 0, "feedback_fa": "«mǎ» ابتدا پایین می‌آید و سپس بالا می‌رود (تُن سوم)."}, {"ex_id": "S01_E09", "widget": "W_TONE_PICK", "skill_tag": "listening", "prompt_fa": "به صدا گوش دهید؛ کدام تُن را شنیدید؟", "stimulus": {"hanzi": "骂", "pinyin": "mà", "syllable": "ma"}, "options": ["تُن ۴ (mà)", "تُن ۱ (mā)", "تُن ۲ (má)", "تُن ۳ (mǎ)"], "answer_index": 0, "feedback_fa": "«mà» با افت تند و سریع به پایین، تُن چهارم است."}]}, {"sub_index": 1, "sub_id": "HSK1_L01_S02", "slot_type": "dialogue_or_text", "title_fa": "مرحله ۲", "new_words": ["大家", "好", "学生", "们", "老师", "您", "你们"], "vocabulary": [{"vocab_id": "v_02_1", "hanzi": "大家", "pinyin": "dàjiā", "tones": [4, 1], "meaning_fa": "همه", "pos": "pron.", "is_core": true, "example_zh": "大家好！", "example_fa": "سلام به همه!"}, {"vocab_id": "v_02_2", "hanzi": "好", "pinyin": "hǎo", "tones": [3], "meaning_fa": "خوب", "pos": "adj.", "is_core": true, "example_zh": "你们好！", "example_fa": "سلام به همگی شما!"}, {"vocab_id": "v_02_3", "hanzi": "学生", "pinyin": "xuésheng", "tones": [2, 5], "meaning_fa": "دانش‌آموز", "pos": "n.", "is_core": true, "example_zh": "学生们", "example_fa": "دانش‌آموزان"}, {"vocab_id": "v_02_4", "hanzi": "们", "pinyin": "men", "tones": [5], "meaning_fa": "پسوند جمع", "pos": "suf.", "is_core": true, "example_zh": "你们", "example_fa": "شماها"}, {"vocab_id": "v_02_5", "hanzi": "老师", "pinyin": "lǎoshī", "tones": [3, 1], "meaning_fa": "استاد", "pos": "n.", "is_core": true, "example_zh": "老师，您好！", "example_fa": "سلام، استاد!"}, {"vocab_id": "v_02_6", "hanzi": "您", "pinyin": "nín", "tones": [2], "meaning_fa": "شما", "pos": "pron.", "is_core": true, "example_zh": "您好！", "example_fa": "سلام!"}, {"vocab_id": "v_02_7", "hanzi": "你们", "pinyin": "nǐmen", "tones": [3, 5], "meaning_fa": "شماها", "pos": "pron.", "is_core": true, "example_zh": "你们好！", "example_fa": "سلام به همگی شما!"}], "context_card": {"mode": "reading_dialogue", "scene_zh": "开学第一天，课堂上，学生们学习打招呼用语。", "scene_fa": "در اولین روز بازگشایی مدرسه، در کلاس درس، دانش‌آموزان عبارات سلام و احوالپرسی را یاد می‌گیرند.", "lines": [{"speaker": "王一飞", "speaker_fa": "وانگ ییفِی", "speaker_role": "teacher", "hanzi": "大家好！", "pinyin": "Dàjiā hǎo!", "meaning_fa": "سلام به همه!", "tokens": [["大家", "dàjiā", "همه"], ["好", "hǎo", "خوب"], ["！", "", ""]]}, {"speaker": "学生们", "speaker_fa": "دانش‌آموزان", "speaker_role": "student", "hanzi": "老师，您好！", "pinyin": "Lǎoshī, nín hǎo!", "meaning_fa": "سلام، استاد!", "tokens": [["老师", "lǎoshī", "استاد"], ["，", "", ""], ["您", "nín", "شما"], ["好", "hǎo", "خوب"], ["！", "", ""]]}, {"speaker": "小语", "speaker_fa": "شیائویو", "speaker_role": "ai", "hanzi": "你们好！", "pinyin": "Nǐmen hǎo!", "meaning_fa": "سلام به همگی شما!", "tokens": [["你们", "nǐmen", "شماها"], ["好", "hǎo", "خوب"], ["！", "", ""]]}, {"speaker": "学生们", "speaker_fa": "دانش‌آموزان", "speaker_role": "student", "hanzi": "你好，小语！", "pinyin": "Nǐ hǎo, Xiǎoyǔ!", "meaning_fa": "سلام، شیائویو!", "tokens": [["你好", "nǐ hǎo", "سلام"], ["，", "", ""], ["小语", "Xiǎoyǔ", "شیائویو"], ["！", "", ""]]}]}, "grammar_card": {"has_grammar": true, "formula": "您 + 好", "explanation_fa": "واژه «您» (nín) یک ضمیر محترمانه است که برای خطاب قرار دادن افراد مسن‌تر یا کسانی که به آن‌ها احترام می‌گذارید استفاده می‌شود.", "example_zh": "老师，您好！", "example_fa": "سلام، استاد!", "persian_learner_tip": "«您» فقط برای احترام به یک نفر به کار می‌رود و برای چند نفر از «你们» استفاده می‌کنیم."}, "exercises": [{"ex_id": "S02_E01", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_1"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "大家", "pinyin": "dàjiā", "text_fa": ""}, "options": ["همه", "استاد", "شما", "خوب"], "answer_index": 0, "feedback_fa": "«大家» (dàjiā) به معنی «همه» است."}, {"ex_id": "S02_E02", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_2"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "好", "pinyin": "hǎo", "text_fa": ""}, "options": ["خوب", "همه", "دانش‌آموز", "شماها"], "answer_index": 0, "feedback_fa": "«好» (hǎo) به معنی «خوب» است."}, {"ex_id": "S02_E03", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_3"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "学生", "pinyin": "xuésheng", "text_fa": ""}, "options": ["دانش‌آموز", "استاد", "همه", "شما"], "answer_index": 0, "feedback_fa": "«学生» (xuésheng) به معنی «دانش‌آموز» است."}, {"ex_id": "S02_E04", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_4"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "们", "pinyin": "men", "text_fa": ""}, "options": ["پسوند جمع", "استاد", "خوب", "همه"], "answer_index": 0, "feedback_fa": "«们» (men) پسوند جمع‌ساز است."}, {"ex_id": "S02_E05", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_5"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "老师", "pinyin": "lǎoshī", "text_fa": ""}, "options": ["استاد", "دانش‌آموز", "شماها", "همه"], "answer_index": 0, "feedback_fa": "«老师» (lǎoshī) به معنی «استاد» است."}, {"ex_id": "S02_E06", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_6"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "您", "pinyin": "nín", "text_fa": ""}, "options": ["شما", "همه", "خوب", "دانش‌آموز"], "answer_index": 0, "feedback_fa": "«您» (nín) ضمیر محترمانه «شما» است."}, {"ex_id": "S02_E07", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_7"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "你们", "pinyin": "nǐmen", "text_fa": ""}, "options": ["شماها", "استاد", "همه", "شما"], "answer_index": 0, "feedback_fa": "«你们» (nǐmen) به معنی «شماها» (جمع) است."}, {"ex_id": "S02_E08", "widget": "W_MATCH", "skill_tag": "vocabulary", "target_vocab_ids": ["v_02_1", "v_02_3", "v_02_6", "v_02_7"], "prompt_fa": "هر واژه چینی را به معنی فارسی آن وصل کنید.", "pairs": [{"zh": "大家", "fa": "همه"}, {"zh": "学生", "fa": "دانش‌آموز"}, {"zh": "您", "fa": "شما"}, {"zh": "你们", "fa": "شماها"}], "feedback_fa": "آفرین! تمام واژگان را درست وصل کردی."}, {"ex_id": "S02_E09", "widget": "W3_SENTENCE_BUILD", "skill_tag": "grammar", "target_vocab_ids": ["v_02_5", "v_02_6", "v_02_2"], "prompt_fa": "واژه‌ها را مرتب کنید تا جمله درست ساخته شود.", "stimulus": {"hanzi": "老师，您好！", "pinyin": "Lǎoshī, nín hǎo!", "text_fa": "سلام، استاد!"}, "tiles": ["老师", "您好"], "target": "老师您好", "options": ["老师您好", "您好老师"], "answer_index": 0, "feedback_fa": "ابتدا «老师» و سپس «您好» می‌آید."}, {"ex_id": "S02_E10", "widget": "W_GRAMMAR_TIP", "skill_tag": "grammar", "mark": "您", "title_fa": "نکته آموزشی شیائویو · 小语助力", "formula": "您 + 好", "explanation_fa": "واژه «您» (nín) یک ضمیر محترمانه است که برای خطاب قرار دادن افراد مسن‌تر یا کسانی که به آن‌ها احترام می‌گذارید استفاده می‌شود.", "example_zh": "老师，您好！", "example_fa": "سلام، استاد!", "tip_zh": "“您”，敬称，对年长者或尊敬的人使用。"}]}, {"sub_index": 2, "sub_id": "HSK1_L01_S03", "slot_type": "dialogue_or_text", "title_fa": "مرحله ۳", "new_words": ["谢谢", "不客气", "同学", "再见"], "vocabulary": [{"vocab_id": "v_03_1", "hanzi": "谢谢", "pinyin": "xièxie", "tones": [4, 5], "meaning_fa": "ممنون / تشکر کردن", "pos": "v.", "is_core": true, "example_zh": "谢谢老师！", "example_fa": "ممنون، استاد!"}, {"vocab_id": "v_03_2", "hanzi": "不客气", "pinyin": "bú kèqi", "tones": [2, 4, 5], "meaning_fa": "خواهش می‌کنم / قابلی ندارد", "pos": "phr.", "is_core": true, "example_zh": "谢谢！— 不客气！", "example_fa": "ممنون! — خواهش می‌کنم!"}, {"vocab_id": "v_03_3", "hanzi": "同学", "pinyin": "tóngxué", "tones": [2, 2], "meaning_fa": "هم‌کلاسی", "pos": "n.", "is_core": true, "example_zh": "他是我的同学。", "example_fa": "او هم‌کلاسی من است."}, {"vocab_id": "v_03_4", "hanzi": "再见", "pinyin": "zàijiàn", "tones": [4, 4], "meaning_fa": "خداحافظ", "pos": "v.", "is_core": true, "example_zh": "老师，再见！", "example_fa": "استاد، خداحافظ!"}], "context_card": {"mode": "reading_dialogue", "scene_zh": "开学第一天，课堂上，学生们学习致谢语、告别语。", "scene_fa": "در اولین روز بازگشایی مدرسه، در کلاس درس، دانش‌آموزان عبارات تشکر و خداحافظی را یاد می‌گیرند.", "lines": [{"speaker": "学生们", "speaker_fa": "دانش‌آموزان", "speaker_role": "student", "hanzi": "谢谢！", "pinyin": "Xièxie!", "meaning_fa": "ممنون! (متشکریم!)", "tokens": [["谢谢", "xièxie", "ممنون / تشکر کردن"], ["！", "", ""]]}, {"speaker": "小语", "speaker_fa": "شیائویو", "speaker_role": "ai", "hanzi": "不客气！", "pinyin": "Bú kèqi!", "meaning_fa": "خواهش می‌کنم! (قابلی ندارد!)", "tokens": [["不客气", "bú kèqi", "خواهش می‌کنم"], ["！", "", ""]]}, {"speaker": "王一飞", "speaker_fa": "وانگ ییفِی", "speaker_role": "teacher", "hanzi": "同学们，再见！", "pinyin": "Tóngxuémen, zàijiàn!", "meaning_fa": "بچه‌ها (هم‌کلاسی‌ها)، خداحافظ!", "tokens": [["同学们", "Tóngxuémen", "هم‌کلاسی‌ها"], ["，", "", ""], ["再见", "zàijiàn", "خداحافظ"], ["！", "", ""]]}, {"speaker": "学生们", "speaker_fa": "دانش‌آموزان", "speaker_role": "student", "hanzi": "老师，再见！", "pinyin": "Lǎoshī, zàijiàn!", "meaning_fa": "استاد (معلم)، خداحافظ!", "tokens": [["老师", "lǎoshī", "استاد"], ["，", "", ""], ["再见", "zàijiàn", "خداحافظ"], ["！", "", ""]]}]}, "grammar_card": {"has_grammar": true, "formula": "谢谢 → 不客气 | 再见", "explanation_fa": "برای تشکر کردن «谢谢» (xièxie) می‌گوییم و پاسخ مؤدبانه آن «不客气» (bú kèqi) است؛ این عبارت از نفی «客气» (تعارف) ساخته شده و یعنی «تعارف نکنید، قابلی ندارد». برای خداحافظی نیز «再见» (zàijiàn) به کار می‌رود.", "example_zh": "谢谢！— 不客气！同学们，再见！", "example_fa": "ممنون! — خواهش می‌کنم! بچه‌ها، خداحافظ!", "persian_learner_tip": "«再见» از 再 (دوباره) و 见 (دیدن) ساخته شده؛ برخلاف «خداحافظ» فارسی که فقط کنای خداحافظی است، چینی‌ها با «再见» وعده دیدار دوباره می‌دهند."}, "exercises": [{"ex_id": "S03_E01", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_03_1"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "谢谢", "pinyin": "xièxie", "text_fa": ""}, "options": ["ممنون / تشکر کردن", "خداحافظ", "استاد", "هم‌کلاسی"], "answer_index": 0, "feedback_fa": "«谢谢» (xièxie) به معنی «ممنون؛ تشکر کردن» است."}, {"ex_id": "S03_E02", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_03_2"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "不客气", "pinyin": "bú kèqi", "text_fa": ""}, "options": ["خواهش می‌کنم / قابلی ندارد", "ممنون", "همه", "دانش‌آموز"], "answer_index": 0, "feedback_fa": "«不客气» (bú kèqi) پاسخ مؤدبانه به تشکر است: «خواهش می‌کنم؛ قابلی ندارد»."}, {"ex_id": "S03_E03", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_03_3"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "同学", "pinyin": "tóngxué", "text_fa": ""}, "options": ["هم‌کلاسی", "استاد", "ممنون", "شما"], "answer_index": 0, "feedback_fa": "«同学» (tóngxué) به معنی «هم‌کلاسی» است و با پسوند جمع «们» می‌شود «同学们»: بچه‌ها، هم‌کلاسی‌ها."}, {"ex_id": "S03_E04", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_03_4"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "再见", "pinyin": "zàijiàn", "text_fa": ""}, "options": ["خداحافظ", "خوب", "هم‌کلاسی", "خواهش می‌کنم"], "answer_index": 0, "feedback_fa": "«再见» (zàijiàn) به معنی «خداحافظ» است (به امید دیدار دوباره)."}, {"ex_id": "S03_E05", "widget": "W_MATCH", "skill_tag": "vocabulary", "target_vocab_ids": ["v_03_1", "v_03_2", "v_03_3", "v_03_4"], "prompt_fa": "هر واژه چینی را به معنی فارسی آن وصل کنید.", "pairs": [{"zh": "谢谢", "fa": "ممنون"}, {"zh": "不客气", "fa": "خواهش می‌کنم"}, {"zh": "同学", "fa": "هم‌کلاسی"}, {"zh": "再见", "fa": "خداحافظ"}], "feedback_fa": "آفرین! تمام واژگان را درست وصل کردی."}, {"ex_id": "S03_E06", "widget": "W5_DIALOGUE_REPLY", "skill_tag": "dialogue_or_speaking", "target_vocab_ids": ["v_03_1", "v_03_2"], "prompt_fa": "پاسخ مناسب به این جمله کدام است؟", "stimulus": {"hanzi": "谢谢！", "pinyin": "Xièxie!", "text_fa": "ممنون!"}, "options": ["不客气！", "同学们好！", "再见！", "老师好！"], "answer_index": 0, "feedback_fa": "در پاسخ به تشکر، چینی‌ها می‌گویند «不客气» (خواهش می‌کنم؛ قابلی ندارد)."}, {"ex_id": "S03_E07", "widget": "W3_SENTENCE_BUILD", "skill_tag": "grammar", "target_vocab_ids": ["v_03_3", "v_03_4"], "prompt_fa": "واژه‌ها را مرتب کنید تا جمله درست ساخته شود.", "stimulus": {"hanzi": "同学们，再见！", "pinyin": "Tóngxuémen, zàijiàn!", "text_fa": "بچه‌ها، خداحافظ!"}, "tiles": ["同学们", "再见"], "target": "同学们再见", "options": ["同学们再见", "再见同学们"], "answer_index": 0, "feedback_fa": "ابتدا خطاب (同学们) و سپس خداحافظی (再见) می‌آید."}, {"ex_id": "S03_E08", "widget": "W_GRAMMAR_TIP", "skill_tag": "grammar", "mark": "不客气", "title_fa": "نکته آموزشی شیائویو · 小语助力", "formula": "谢谢 → 不客气", "explanation_fa": "«不客气» (bú kèqi) از 不 (نفی) و «客气» (تعارف) ساخته شده است؛ یعنی «تعارف نکنید» و همان «خواهش می‌کنم؛ قابلی ندارد» فارسی است. این پاسخ استاندارد به «谢谢» است.", "example_zh": "谢谢！— 不客气！", "example_fa": "ممنون! — خواهش می‌کنم!", "tip_zh": "“不客气”，回答感谢的礼貌用语，意思是“不用谢”。"}, {"ex_id": "S03_E09", "widget": "W7_SHADOW_SPEAK", "skill_tag": "listening", "target_vocab_ids": [], "prompt_fa": "تمرین پیچ‌گویی (跟读绕口令): به تلفظ گوش دهید و با صدای بلند تکرار کنید.", "stimulus": {"hanzi": "妈种麻，我放马。", "pinyin": "Mā zhòng má, wǒ fàng mǎ.", "text_fa": "مامان کتان می‌کارد، من اسب می‌چرانم."}, "feedback_fa": "سه تُن خانواده «ma» کنار هم: mā (تُن ۱: مامان)، má (تُن ۲: کتان)، mǎ (تُن ۳: اسب). تُن هر هجا را دقیق رعایت کنید."}, {"ex_id": "S03_E10", "widget": "W7_SHADOW_SPEAK", "skill_tag": "listening", "target_vocab_ids": [], "prompt_fa": "تمرین پیچ‌گویی (跟读绕口令): به تلفظ گوش دهید و با صدای بلند تکرار کنید.", "stimulus": {"hanzi": "马吃麻，妈骂马。", "pinyin": "Mǎ chī má, mā mà mǎ.", "text_fa": "اسب کتان را می‌خورد، مامان اسب را دعوا (سرزنش) می‌کند."}, "feedback_fa": "دقت کنید: mǎ (اسب، تُن ۳) و mà (سرزنش می‌کند، تُن ۴) فقط در تُن تفاوت دارند؛ تُن چهارم باید افت تند و کوتاه داشته باشد."}]}]}, {"meta": {"level": "HSK1", "lesson_number": 2, "lesson_id": "HSK1_L02", "phase": "phonetics", "show_pinyin_default": true, "title_zh": "谢谢！再见！", "title_fa": "تشکر و خداحافظی"}, "new_words": ["谢谢", "不客气", "同学", "再见"], "bonus_card": {"title_zh": "小语的彩蛋 · 「客气」", "title_fa": "نکته فرهنگی شیائویو: مفهوم «客气» در فرهنگ چینی", "content_fa": "در چین «客气» (kèqi) یعنی ادب و تعارف؛ میزبان‌ها معمولاً می‌گویند «不要客气» (تعارف نکنید) و مهمان هم جواب می‌دهد. وقتی به تشکر کسی پاسخ می‌دهید «不客气»، در واقع می‌گویید «بین ما تعارف لازم نیست». این واژه ریشه در فرهنگ مهمان‌نوازی چینی دارد و در رفتار روزمره خیلی به کار می‌رود. در درس بعد یاد می‌گیریم چطور نام خود را معرفی کنیم!"}, "sub_lessons": [{"sub_index": 0, "sub_id": "HSK1_L02_S01", "slot_type": "dialogue_or_text", "title_fa": "مرحله ۱", "new_words": ["谢谢", "不客气", "同学", "再见"], "vocabulary": [{"vocab_id": "v_01_1", "hanzi": "谢谢", "pinyin": "xièxie", "tones": [4, 5], "meaning_fa": "ممنون / تشکر کردن", "pos": "v.", "is_core": true, "example_zh": "谢谢老师！", "example_fa": "ممنون، استاد!"}, {"vocab_id": "v_01_2", "hanzi": "不客气", "pinyin": "bú kèqi", "tones": [2, 4, 5], "meaning_fa": "خواهش می‌کنم / قابلی ندارد", "pos": "phr.", "is_core": true, "example_zh": "谢谢！— 不客气！", "example_fa": "ممنون! — خواهش می‌کنم!"}, {"vocab_id": "v_01_3", "hanzi": "同学", "pinyin": "tóngxué", "tones": [2, 2], "meaning_fa": "هم‌کلاسی", "pos": "n.", "is_core": true, "example_zh": "他是我的同学。", "example_fa": "او هم‌کلاسی من است."}, {"vocab_id": "v_01_4", "hanzi": "再见", "pinyin": "zàijiàn", "tones": [4, 4], "meaning_fa": "خداحافظ", "pos": "v.", "is_core": true, "example_zh": "老师，再见！", "example_fa": "استاد، خداحافظ!"}], "context_card": {"mode": "reading_dialogue", "scene_zh": "开学第一天，课堂上，学生们学习致谢语、告别语。", "scene_fa": "در اولین روز بازگشایی مدرسه، در کلاس درس، دانش‌آموزان عبارات تشکر و خداحافظی را یاد می‌گیرند.", "lines": [{"speaker": "学生们", "speaker_fa": "دانش‌آموزان", "speaker_role": "student", "hanzi": "谢谢！", "pinyin": "Xièxie!", "meaning_fa": "ممنون! (متشکریم!)", "tokens": [["谢谢", "xièxie", "ممنون / تشکر کردن"], ["！", "", ""]]}, {"speaker": "小语", "speaker_fa": "شیائویو", "speaker_role": "ai", "hanzi": "不客气！", "pinyin": "Bú kèqi!", "meaning_fa": "خواهش می‌کنم! (قابلی ندارد!)", "tokens": [["不客气", "bú kèqi", "خواهش می‌کنم"], ["！", "", ""]]}, {"speaker": "王一飞", "speaker_fa": "وانگ ییفِی", "speaker_role": "teacher", "hanzi": "同学们，再见！", "pinyin": "Tóngxuémen, zàijiàn!", "meaning_fa": "بچه‌ها (هم‌کلاسی‌ها)، خداحافظ!", "tokens": [["同学们", "Tóngxuémen", "هم‌کلاسی‌ها"], ["，", "", ""], ["再见", "zàijiàn", "خداحافظ"], ["！", "", ""]]}, {"speaker": "学生们", "speaker_fa": "دانش‌آموزان", "speaker_role": "student", "hanzi": "老师，再见！", "pinyin": "Lǎoshī, zàijiàn!", "meaning_fa": "استاد (معلم)، خداحافظ!", "tokens": [["老师", "lǎoshī", "استاد"], ["，", "", ""], ["再见", "zàijiàn", "خداحافظ"], ["！", "", ""]]}]}, "grammar_card": {"has_grammar": true, "formula": "谢谢 → 不客气 | 再见", "explanation_fa": "برای تشکر کردن «谢谢» (xièxie) می‌گوییم و پاسخ مؤدبانه آن «不客气» (bú kèqi) است؛ این عبارت از نفی «客气» (تعارف) ساخته شده و یعنی «تعارف نکنید، قابلی ندارد». برای خداحافظی نیز «再见» (zàijiàn) به کار می‌رود.", "example_zh": "谢谢！— 不客气！同学们，再见！", "example_fa": "ممنون! — خواهش می‌کنم! بچه‌ها، خداحافظ!", "persian_learner_tip": "«再见» از 再 (دوباره) و 见 (دیدن) ساخته شده؛ برخلاف «خداحافظ» فارسی که فقط کنای خداحافظی است، چینی‌ها با «再见» وعده دیدار دوباره می‌دهند."}, "exercises": [{"ex_id": "S01_E01", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_01_1"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "谢谢", "pinyin": "xièxie", "text_fa": ""}, "options": ["ممنون / تشکر کردن", "خداحافظ", "استاد", "هم‌کلاسی"], "answer_index": 0, "feedback_fa": "«谢谢» (xièxie) به معنی «ممنون؛ تشکر کردن» است."}, {"ex_id": "S01_E02", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_01_2"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "不客气", "pinyin": "bú kèqi", "text_fa": ""}, "options": ["خواهش می‌کنم / قابلی ندارد", "ممنون", "همه", "دانش‌آموز"], "answer_index": 0, "feedback_fa": "«不客气» (bú kèqi) پاسخ مؤدبانه به تشکر است: «خواهش می‌کنم؛ قابلی ندارد»."}, {"ex_id": "S01_E03", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_01_3"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "同学", "pinyin": "tóngxué", "text_fa": ""}, "options": ["هم‌کلاسی", "استاد", "ممنون", "شما"], "answer_index": 0, "feedback_fa": "«同学» (tóngxué) به معنی «هم‌کلاسی» است و با پسوند جمع «们» می‌شود «同学们»: بچه‌ها، هم‌کلاسی‌ها."}, {"ex_id": "S01_E04", "widget": "W1_VOCAB_SELECT", "skill_tag": "vocabulary", "target_vocab_ids": ["v_01_4"], "prompt_fa": "معنی واژه زیر کدام است؟", "stimulus": {"hanzi": "再见", "pinyin": "zàijiàn", "text_fa": ""}, "options": ["خداحافظ", "خوب", "هم‌کلاسی", "خواهش می‌کنم"], "answer_index": 0, "feedback_fa": "«再见» (zàijiàn) به معنی «خداحافظ» است (به امید دیدار دوباره)."}, {"ex_id": "S01_E05", "widget": "W_MATCH", "skill_tag": "vocabulary", "target_vocab_ids": ["v_01_1", "v_01_2", "v_01_3", "v_01_4"], "prompt_fa": "هر واژه چینی را به معنی فارسی آن وصل کنید.", "pairs": [{"zh": "谢谢", "fa": "ممنون"}, {"zh": "不客气", "fa": "خواهش می‌کنم"}, {"zh": "同学", "fa": "هم‌کلاسی"}, {"zh": "再见", "fa": "خداحافظ"}], "feedback_fa": "آفرین! تمام واژگان را درست وصل کردی."}, {"ex_id": "S01_E06", "widget": "W5_DIALOGUE_REPLY", "skill_tag": "dialogue_or_speaking", "target_vocab_ids": ["v_01_1", "v_01_2"], "prompt_fa": "پاسخ مناسب به این جمله کدام است؟", "stimulus": {"hanzi": "谢谢！", "pinyin": "Xièxie!", "text_fa": "ممنون!"}, "options": ["不客气！", "同学们好！", "再见！", "老师好！"], "answer_index": 0, "feedback_fa": "در پاسخ به تشکر، چینی‌ها می‌گویند «不客气» (خواهش می‌کنم؛ قابلی ندارد)."}, {"ex_id": "S01_E07", "widget": "W3_SENTENCE_BUILD", "skill_tag": "grammar", "target_vocab_ids": ["v_01_3", "v_01_4"], "prompt_fa": "واژه‌ها را مرتب کنید تا جمله درست ساخته شود.", "stimulus": {"hanzi": "同学们，再见！", "pinyin": "Tóngxuémen, zàijiàn!", "text_fa": "بچه‌ها، خداحافظ!"}, "tiles": ["同学们", "再见"], "target": "同学们再见", "options": ["同学们再见", "再见同学们"], "answer_index": 0, "feedback_fa": "ابتدا خطاب (同学们) و سپس خداحافظی (再见) می‌آید."}, {"ex_id": "S01_E08", "widget": "W_GRAMMAR_TIP", "skill_tag": "grammar", "mark": "不客气", "title_fa": "نکته آموزشی شیائویو · 小语助力", "formula": "谢谢 → 不客气", "explanation_fa": "«不客气» (bú kèqi) از 不 (نفی) و «客气» (تعارف) ساخته شده است؛ یعنی «تعارف نکنید» و همان «خواهش می‌کنم؛ قابلی ندارد» فارسی است. این پاسخ استاندارد به «谢谢» است.", "example_zh": "谢谢！— 不客气！", "example_fa": "ممنون! — خواهش می‌کنم!", "tip_zh": "“不客气”，回答感谢的礼貌用语，意思是“不用谢”。", "target_vocab_ids": []}, {"ex_id": "S01_E09", "widget": "W7_SHADOW_SPEAK", "skill_tag": "listening", "target_vocab_ids": [], "prompt_fa": "تمرین پیچ‌گویی (跟读绕口令): به تلفظ گوش دهید و با صدای بلند تکرار کنید.", "stimulus": {"hanzi": "妈种麻，我放马。", "pinyin": "Mā zhòng má, wǒ fàng mǎ.", "text_fa": "مامان کتان می‌کارد، من اسب می‌چرانم."}, "feedback_fa": "سه تُن خانواده «ma» کنار هم: mā (تُن ۱: مامان)، má (تُن ۲: کتان)، mǎ (تُن ۳: اسب). تُن هر هجا را دقیق رعایت کنید."}, {"ex_id": "S01_E10", "widget": "W7_SHADOW_SPEAK", "skill_tag": "listening", "target_vocab_ids": [], "prompt_fa": "تمرین پیچ‌گویی (跟读绕口令): به تلفظ گوش دهید و با صدای بلند تکرار کنید.", "stimulus": {"hanzi": "马吃麻，妈骂马。", "pinyin": "Mǎ chī má, mā mà mǎ.", "text_fa": "اسب کتان را می‌خورد، مامان اسب را دعوا (سرزنش) می‌کند."}, "feedback_fa": "دقت کنید: mǎ (اسب، تُن ۳) و mà (سرزنش می‌کند، تُن ۴) فقط در تُن تفاوت دارند؛ تُن چهارم باید افت تند و کوتاه داشته باشد."}]}]}]);}}(window);
 
 ;
 /* === js/course-intro.js === */
@@ -29184,11 +29184,7 @@ unitPlaySay: function(arg) {
       stopSpeech();
       window.CourseIntro.markSeen();
       if (window.Audio2 && Audio2.sfx) Audio2.sfx("known");
-      if (window.UnitSystem && UnitSystem.openUnit) {
-        UnitSystem.openUnit("hsk1", 0, undefined, true);
-      } else if (window.App && App.go) {
-        App.go("unit");
-      }
+      window.location.href = "lesson.html?lesson=1&direct=1&node=0";
     },
     openCourseIntro: function() {
       window.CourseIntro.open({ afterLesson: false });
@@ -29242,12 +29238,11 @@ unitPlaySay: function(arg) {
   UI.closeLayer();
 },pgBadge:function(e){Progress.badgeHow(e.id)},openAvatar:function(){UI.openAvatar()},avatarPick:function(e){UI.pickAvatar(e.v)},avatarDone:function(){Store.set({avatarPic:UI.avatarDraft()||""}),UI.closeLayer(),_();var e=document.querySelector("#screen-host .me-face__av, #screen-host .me-band__av");e&&e.classList&&v()&&(e.classList.remove("is-landed"),e.offsetWidth,e.classList.add("is-landed"))},avatarPhoto:function(){var e=document.getElementById("av-file");e||((e=document.createElement("input")).type="file",e.accept="image/*",e.id="av-file",e.style.cssText="position:fixed;left:-9999px;width:1px;height:1px;opacity:0",e.addEventListener("change",function(){var t=(e.files||[])[0];t&&UI.takePhoto(t)}),document.body.appendChild(e)),e.value="",e.click()},profileSave:function(){var e=document.querySelector('[data-model="nick"]');e&&Store.set({nick:e.value.replace(/\s+/g," ").trim().slice(0,24)}),UI.toast(t("meSaved")),fe()},remindTime:function(){UI.layer('<button class="scrim" '+UI.act("closeSheet")+' aria-label="'+UI.esc(t("close"))+'"></button><div class="sheet me-time" role="dialog" aria-label="'+UI.esc(t("prefTime"))+'"><div class="sheet__grab"></div><div class="me-time__title">'+UI.esc(t("meTimeTitle"))+'</div><input class="me-time__in" id="me-time" type="time" value="'+UI.esc(Store.state.remindTime||"20:00")+'"><button class="hm-cta" '+UI.act("remindTimeSave")+">"+UI.esc(t("save"))+"</button></div>")},remindTimeSave:function(){var t=document.getElementById("me-time"),n=t&&/^\d{2}:\d{2}$/.test(t.value)?t.value:"";n&&Store.set({remindTime:n,remindSet:!0}),UI.closeLayer(),_(),n&&e.Notify&&Notify.sync&&Notify.sync()},diagToggle:function(){a.v.diagOpen=!a.v.diagOpen,_()},onbLevel:function(e){Audio2.sfx("pick"),a.v.onbLevel=e.id,_(),R(".ob3-opt.on"),E(),"unsure"===e.id&&setTimeout(function(){"onbLevel"===a.screen&&"unsure"===a.v.onbLevel&&oe("csCheck")},v()?240:0)},onbLevelNext:function(){if(a.v.onbLevel){var t=(e.ObLevels||[]).filter(function(e){return e.id===a.v.onbLevel})[0];if(t&&t.level){var lm=(/\d/.exec(String(t.level))||[])[0],cc=lm?"hsk"+Math.min(5,Math.max(1,Number(lm)||1)):"hsk1";try{localStorage.setItem("chinifa_current_course",cc)}catch(_e){}Store.set({level:t.level,currentCourse:cc,bootstrapped:!0})}a.v.obViaTest=!1,oe("onbPinyin")}else{var n=document.querySelector("#screen-host .ob3-opts");n&&n.animate&&v()&&n.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(5px)"},{transform:"translateX(-3px)"},{transform:"none"}],{duration:360,easing:"ease-out"})}},onbGoal:function(e){Audio2.sfx("pick"),Store.set({goal:e.n,dailyNew:e.n}),_(),R(".ob3-opt.on"),E();var t=document.querySelector("#screen-host .ob-pace");t&&t.animate&&v()&&t.animate([{opacity:0,transform:"translateY(4px)"},{opacity:1,transform:"none"}],{duration:260,easing:"ease-out"})},onbStart:function(){Store.set({onboarded:!0,bootstrapped:!0}),a.stack=[],a.v.homeIn=!0,oe("home",{replace:!0});var t=document.getElementById("tabbar");t&&t.classList&&v()&&(t.classList.add("is-rising"),setTimeout(function(){t.classList.remove("is-rising")},600)),e.Notify&&Notify.sync&&Notify.sync()},onbSkip:function(){lt.onbStart()},toggleReason:function(e){var t=Store.state.reasons.slice(),n=t.indexOf(e.id);n>=0?t.splice(n,1):t.push(e.id),Audio2.sfx(n>=0?"tap":"pick"),Store.set({reasons:t}),_(),n<0&&E()},setGoal:function(e){Audio2.sfx("pick"),Store.set({goal:e.n}),_()},accSet:function(e){Audio2.sfx("pick"),Store.set({accent:e.k}),document.documentElement.setAttribute("data-accent",e.k||"green"),document.querySelector('meta[name=theme-color]')&&document.querySelector('meta[name=theme-color]').setAttribute("content","red"===e.k?"#C93A3F":"#0FA968"),_()},toggleRemind:function(){Store.state.remind=!Store.state.notif.daily,lt.toggleFlag({path:"notif.daily"})},setLevel:function(e){var n=(/\d/.exec(String(e.l||""))||[])[0],cc=n?"hsk"+Math.min(5,Math.max(1,Number(n)||1)):"hsk1";try{localStorage.setItem("chinifa_current_course",cc)}catch(_e){}Store.set({level:e.l,currentCourse:cc,homeCourse:""}),Xe(e.l),_()},placementTest:function(){oe("csCheck")},setUiLang:function(e){Store.setUi(e.k),_()},toggleMeaningLang:function(e){Store.toggleMeaning(e.k),_()},toggleWriteReview:function(){Store.set({writeReview:!1===Store.state.writeReview}),_()},toggleSfx:function(){Store.set({sfxOff:!Store.state.sfxOff}),Store.state.sfxOff||Audio2.sfx("known"),_()},toggleHaptics:function(){Store.set({haptics:!1===Store.state.haptics}),Audio2.sfx("tap"),_()},toggleTrad:function(){Store.state.tradOn=!Store.state.tradOn,Store.save(),Store.state.tradOn&&e.Trad&&Trad.load().then(function(){_()}),_()},togglePinyin:function(){Audio2.sfx("tap");var n=!(!1!==Store.state.pinyinOn);Store.set({pinyinOn:n,lessonPy:n});if(window.UnitSystem&&UnitSystem.runner)UnitSystem.runner.showPinyin=n;if(window.App&&App.rerender)App.rerender();else _();},setToneStyle:function(e){Store.set({toneStyle:e.id}),_()},toggleNewColor:function(){Store.set({newWordPlain:!Store.state.newWordPlain}),_()},toggleWifi:function(){Store.set({wifiOnly:!Store.state.wifiOnly}),_()},toggleStats:function(){e.Track&&e.Track.setEnabled(!e.Track.enabled()),Audio2.sfx("tap"),_()},toggleEmailRemind:function(){Store.state.emailReminders=!1===Store.state.emailReminders,Store.emit(),_()},toggleFlag:function(t){var n=t.path.split("."),o=!Store.state[n[0]][n[1]];if(Store.state[n[0]][n[1]]=o,"notif.daily"===t.path&&(o?delete Store.state.notif.dailyOff:Store.state.notif.dailyOff=1),Store.emit(),_(),"notif"===n[0]&&e.Notify)return o?void Notify.ask().then(function(e){e||(Store.state[n[0]][n[1]]=!1,"notif.daily"===t.path&&(Store.state.remind=!1),Store.emit(),_(),L())}):Notify.sync()},notifSettings:function(){try{KanNative.notifSettings()}catch(e){}},faq:function(e){a.v.faq=a.v.faq===e.i?null:e.i,_()},exportData:function(){dt("cheh-chin-data.json",JSON.stringify(Store.state,null,2),"application/json"),UI.toast(t("prExportDone"))},logoutAll:function(){UI.ask({title:"Sign out everywhere?",body:"Every device signed into this account is signed out, including this one. Your words stay where they are.",yes:"Sign out",onYes:function(){Sync.logoutEverywhere().then(function(){Store.signOutClear(),Store.set({signedIn:!1,bootstrapped:!1}),a.v={},a.stack=[],oe("onbWelcome",{replace:!0}),UI.toast("Signed out on every device")}).catch(function(e){UI.toast(e.message||"Could not reach the server — nothing changed")})}})},startOver:function(){UI.ask({icon:"rotate-ccw",title:t("startOverQ"),body:t("startOverBody"),yes:t("startOverYes"),onYes:function(){a.act("startOverConfirmed")}})},startOverConfirmed:function(){Store.startOver(),J(),a.v={},a.stack=[],oe("onbLevel",{replace:!0}),UI.toast(t("startOverDone"))},wipe:function(){var e=Sync.state.signedIn;UI.ask({title:e?"Delete your account?":"Delete everything on this phone?",body:e?"Your account, every saved word, your streak and your history go — on this phone and on the server. This cannot be undone.":"Every saved word, your streak and your settings go. This cannot be undone.",yes:"Delete",onYes:function(){a.act("wipeConfirmed")}})},wipeConfirmed:function(){var t=Sync.state.signedIn;e.Track&&e.Track.forget();var n=function(){Store.reset(),a.v={},a.stack=[],e.Billing&&Billing.refresh&&Billing.refresh().then(function(){_()},function(){}),oe("onbWelcome",{replace:!0}),UI.toast("Account deleted")};if(!t)return n();Sync.deleteAccount().then(n).catch(function(e){UI.toast(e.message||"Could not reach the server — nothing was deleted")})},logout:function(){var e=document.querySelector(".me-signout");if(e){if(e.disabled)return;e.disabled=!0,e.classList.add("is-busy");var n=e.querySelector(".me-signout__t");n&&(n.textContent=t("meSigningOut"))}Promise.race([Sync.pushNow(),new Promise(function(e){setTimeout(e,8e3)})]).then(function(){return Sync.logout()}).then(function(){Store.signOutClear(),a.stack=[],a.v={},oe("auth",{replace:!0})})},dictDir:function(){a.v.dictDir="en"===a.v.dictDir?"zh":"en",_()},dictVoice:function(){Audio2.listen({result:function(e){e&&(a.v.dictQuery=e,_())}}),Audio2.srAvailable()&&UI.toast("Listening…")},dictSearch:function(){var e=document.querySelector('[data-model="dictQuery"]');e&&(a.v.dictQuery=e.value,e.blur()),_()},clearLookups:function(){Store.state.lookups=[],Store.save(),_(),UI.toast(t("tlLookupsCleared"))},openEntry:function(t){var n=DATA.DICT.filter(function(e){return e.ch===t.ch&&(!t.py||e.py===t.py)})[0]||t.py&&e.DictEntryFor&&DictEntryFor(t.ch,t.py)||e.Lookup&&Lookup.entry(t.ch);n&&Store.recordLookup({ch:n.ch,py:n.py,tone:n.tone,en:n.en||n.defs&&n.defs[0]||""}),Se(t.ch,t.py)},dictSave:function(n){var o=DATA.DICT.filter(function(e){return e.ch===n.ch&&(!n.py||e.py===n.py)})[0];if(o)return UI.openSave({hanzi:o.ch,pinyin:o.py,tone:o.tone,meanings:{en:o.en,km:o.km,zh:o.zh},examples:o.examples.map(function(e){return{hanzi:e.ch,pinyin:e.py,en:e.en,km:e.km}}),source:{kind:"dictionary",label:"From dictionary"}});var r,a,i=Store.findWord(n.ch,n.py||"");if(i&&Store.stockedOnly(i)&&(r=n.py,a=i.pinyin,!r||!a||String(r).replace(/\s+/g,"").toLowerCase()===String(a).replace(/\s+/g,"").toLowerCase()))return UI.openSave({hanzi:i.hanzi,pinyin:i.pinyin,tone:i.tone,meanings:i.meanings,examples:i.examples||[],source:{kind:"dictionary",label:"From dictionary"}});var s=n.py&&e.DictEntryFor&&DictEntryFor(n.ch,n.py)||Lookup.entry(n.ch);if(!s)return UI.toast(t("lookingUp"));var l="";(Store.state.decks||[]).some(function(e){return(e.list||[]).some(function(e){return!(e.ch!==s.ch||!e.en||Store.otherReading(s.ch,s.py,e.py)||(l=e.en,0))})}),UI.openSave({hanzi:s.ch,pinyin:s.py,tone:s.tone||5,meanings:{en:l||Store.goodDefs(s).slice(0,3).join("; "),km:"",zh:""},examples:[],source:{kind:"dictionary",label:"From dictionary"}})},writeIt:function(e){var t=String(e.ch||"").split("").filter(function(e){return/[㐀-鿿]/.test(e)});t.length&&(a.v.charPick=a.v.charPin=t.length<=4?t.join(""):t[0],a.v.charQuery="",a.v.charOnly=null,oe("chars"))},tlRuleOpen:function(t){a.v.stRuleOpen=t.i,a.v.stRuleLive=null,a.v.stRuleMode=null,e.StrokeState.markSeen("rule",t.i),_()},tlLabLoop:function(){e.SCREENS.chars.writers().forEach(function(e){e.loopCharacterAnimation()})},tlPyTab:function(e){a.v.pyTab=e.k,_()},tlPyX:function(){V()||lt.tlPyQuit()},tlPyQuit:function(){clearTimeout(a.v.pyBeat),a.v.pyQ=null,a.v.pyPhase=null,a.v.pyChosen=null,_()},tlPySlow:function(){var t=a.v.pyQ;if(t&&"name"===t.kind){var n=PY.QUARTETS[t.quartet],o=PY.mark(n.syl,t.tone);e.PinyinCourse&&PinyinCourse.say(o,.6)||Audio2.speak(n.hz[t.tone-1],{lang:"zh-CN",pinyin:o,slow:!0})||Audio2.syllable(o)}},saveTarget:function(e){UI.toggleTarget(e.id)},confirmSave:function(){UI.confirmSave()},newDeck:function(){var t=e.prompt("Name the new deck");if(t){var n="d"+Date.now().toString(36);Store.state.decks.push({id:n,name:t,glyph:t.charAt(0),cover:"linear-gradient(140deg,#7C8FE0,#4C5FC0)"}),Store.emit(),UI.toggleTarget(n)}}};function ct(){var t=e.FeedList?e.FeedList():DATA.FEED,n=t[((e.FeedAt?FeedAt():a.v.feedIdx||0)%t.length+t.length)%t.length]||{};if(!n||!n.lines||!e.FeedLine)return n;var o=e.FeedLine(n),r={};return Object.keys(n).forEach(function(e){r[e]=n[e]}),Object.keys(o).forEach(function(e){r[e]=o[e]}),r}function ut(e){var t=String(null==e?"":e);return/[",\r\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t}function dt(e,t,n){var o=new Blob([t],{type:(n||"text/csv")+";charset=utf-8"}),r=null;try{r=new File([o],e,{type:o.type})}catch(e){}r&&navigator.canShare&&navigator.canShare({files:[r]})?navigator.share({files:[r],title:e.replace(/\.[a-z0-9]+$/i,"")}).catch(function(t){t&&"AbortError"===t.name||vt(e,o)}):vt(e,o)}function vt(e,t){try{var n=document.createElement("a");n.href=URL.createObjectURL(t),n.download=e,document.body.appendChild(n),n.click(),n.remove(),setTimeout(function(){URL.revokeObjectURL(n.href)},1e3)}catch(e){UI.toast("Download not available here")}}e.PayActions&&Object.keys(e.PayActions).forEach(function(t){lt[t]=e.PayActions[t]}),lt.openTown=function(){e.Town&&e.Town.open()},lt.openStack=function(){e.Stack&&e.Stack.open()},e.EndPagesActions&&Object.keys(e.EndPagesActions).forEach(function(t){lt[t]=e.EndPagesActions[t]}),e.MistakesActions&&Object.keys(e.MistakesActions).forEach(function(t){lt[t]=e.MistakesActions[t]}),e.RecordActions&&Object.keys(e.RecordActions).forEach(function(t){lt[t]=e.RecordActions[t]}),e.CelebrateActions&&Object.keys(e.CelebrateActions).forEach(function(t){lt[t]=e.CelebrateActions[t]}),e.Progress2Actions&&Object.keys(e.Progress2Actions).forEach(function(t){lt[t]=e.Progress2Actions[t]}),e.StoriesActions&&Object.keys(e.StoriesActions).forEach(function(t){lt[t]=e.StoriesActions[t]}),e.ExploreActions&&Object.keys(e.ExploreActions).forEach(function(t){lt[t]=e.ExploreActions[t]}),e.JourneyActions&&Object.keys(e.JourneyActions).forEach(function(t){lt[t]=e.JourneyActions[t]}),e.GoldActions&&Object.keys(e.GoldActions).forEach(function(t){lt[t]=e.GoldActions[t]}),e.WheelActions&&Object.keys(e.WheelActions).forEach(function(t){lt[t]=e.WheelActions[t]}),e.JumpActions&&Object.keys(e.JumpActions).forEach(function(t){lt[t]=e.JumpActions[t]}),e.HomeNotesActions&&Object.keys(e.HomeNotesActions).forEach(function(t){lt[t]=e.HomeNotesActions[t]}),e.BasicsActions&&Object.keys(e.BasicsActions).forEach(function(t){lt[t]=e.BasicsActions[t]}),e.WorksheetActions&&Object.keys(e.WorksheetActions).forEach(function(t){lt[t]=e.WorksheetActions[t]}),e.TomorrowActions&&Object.keys(e.TomorrowActions).forEach(function(t){lt[t]=e.TomorrowActions[t]}),e.ReportActions&&Object.keys(e.ReportActions).forEach(function(t){lt[t]=e.ReportActions[t]}),e.ToneCheckActions&&Object.keys(e.ToneCheckActions).forEach(function(t){lt[t]=e.ToneCheckActions[t]}),e.SeriesActions&&Object.keys(e.SeriesActions).forEach(function(t){lt[t]=e.SeriesActions[t]}),e.WorkActions&&Object.keys(e.WorkActions).forEach(function(t){lt[t]=e.WorkActions[t]}),e.MeasureActions&&Object.keys(e.MeasureActions).forEach(function(t){lt[t]=e.MeasureActions[t]}),e.PodcastActions&&Object.keys(e.PodcastActions).forEach(function(t){lt[t]=e.PodcastActions[t]}),e.PinyinActions&&Object.keys(e.PinyinActions).forEach(function(t){lt[t]=e.PinyinActions[t]}),e.NumberActions&&Object.keys(e.NumberActions).forEach(function(t){lt[t]=e.NumberActions[t]}),e.UnitActions&&Object.keys(e.UnitActions).forEach(function(t){lt[t]=e.UnitActions[t]}),a.act=function(e,t,n){lt[e]&&lt[e](t||{},n||{})},a.canAct=function(e){return!!lt[e]},a.showSigning=function(e){a.v.authBusy=!0,a.v.authStage=e,a.v.authError="",a.v.authSlow=!1,clearTimeout(a._slowT),a._slowT=setTimeout(function(){"signingIn"===a.screen&&a.v.authStage===e&&(a.v.authSlow=!0,_())},"merge"===e?3e4:2e4),"signingIn"===a.screen?_():oe("signingIn",{replace:!0})},a.signingStopped=function(e){clearTimeout(a._slowT),a.v.authSlow=!1,a.v.authBusy=!1,a.v.authStage="",a.v.authError=e||"","signingIn"===a.screen?oe("auth",{replace:!0}):_()},a.finishSignIn=function(){a.showSigning("merge");var e=!1;return Sync.reconcile().then(function(t){e="offline"!==t&&a.isNewAccount(),Store.set({bootstrapped:!0,signedIn:!0,owner:Sync.state.accountId,name:Sync.state.username})}).then(function(){a.v={},a.afterSignIn(e),UI.toast(t("signedIn"))})},a.isNewAccount=function(){return!isUserOnboarded()},a.afterSignIn=function(t){a.stack=[],e.Billing&&Billing.identify&&Billing.identify();var n=k;if(k=!1,!t){var o=Date.now(),r=Object.assign({},Store.state.coach||{});return["home","learn","vocab"].forEach(function(e){r[e]||(r[e]=o)}),Store.set({welcomeSeen:!0,coach:r,learnHintSeen:!0,coachReplay:!1,guideOn:!1}),oe("home",{replace:!0}),void(n&&b(null,!0))}Store.set({guideOn:!0,welcomeSeen:!0,onbFlow:"v2"}),oe(Store.state.onboarded?"home":"onbWhy",{replace:!0}),n&&"home"===a.screen&&b(null,!0)};var ft=/[㐀-鿿]/,pt=/^(word|words|hanzi|chinese|simplified|traditional|pinyin|meaning|definition|english|khmer|source|mastery|level|note|notes|中文|汉字|单词|词语|生词|拼音|释义|英文释义|意思|翻译|来源|熟练度|等级|备注)$/i;function ht(e){var t={},n=[],o=!0;return String(e||"").replace(/^﻿/,"").split(/\r?\n/).forEach(function(e){if((e=e.trim())&&"#"!==e.charAt(0)){var r=function(e){if(e.indexOf("\t")>=0)return e.split("\t");for(var t=[],n="",o=!1,r=0;r<e.length;r++){var a=e.charAt(r);o?'"'===a&&'"'===e.charAt(r+1)?(n+='"',r++):'"'===a?o=!1:n+=a:'"'===a?o=!0:","===a?(t.push(n),n=""):n+=a}return t.push(n),t}(e).map(function(e){return e.trim()});if((!o||(o=!1,!function(e){var t=e.filter(function(e){return e&&pt.test(e)}).length;return t>=2||1===e.length&&1===t}(r)))&&ft.test(r[0]||"")){var a=null;r.slice(1).forEach(function(e){if(null===a){var t=/^([0-5])$/.exec(e);if(t)a=Number(t[1]);else{var n=/^(\d+)\s*\/\s*(\d+)$/.exec(e);n&&Number(n[2])>0?a=Math.max(0,Math.min(5,Math.round(Number(n[1])/Number(n[2])*5))):/已掌握|mastered/i.test(e)?a=5:/学习中|learning/i.test(e)?a=2:/未学|new/i.test(e)&&(a=0)}}});var i=r.slice(1).filter(function(e){return e&&!ft.test(e)&&!/^\d+\s*[\/.]?\s*\d*$/.test(e)}).join(" · ");r[0].split(/[\s、,，;；\/|]+/).forEach(function(e){var o=e.replace(/[^㐀-鿿]/g,"");o&&!t[o]&&(t[o]=1,n.push({hanzi:o,gloss:i,mastery:a}))})}}}),n}function mt(e){a.v.obName=e.value;var t=(e.closest(".ob3")||document).querySelector(".ob3-cta .ob3-btn:not(.ob3-btn--ghost)");t&&t.classList.toggle("is-off",!String(e.value).trim())}document.getElementById("app").addEventListener("click",function(e){var t=e.target.closest("[data-act]");if(t){if(UI.closedAt&&Date.now()-UI.closedAt()<450&&!t.closest("#layer"))return e.preventDefault(),void e.stopPropagation();var n=t.getAttribute("data-act"),o=lt[n];if(o){var r={},i=t.getAttribute("data-arg");if(i)try{r=JSON.parse(i)}catch(e){r={}}e.preventDefault(),e.stopPropagation(),a.lastTap={name:n,arg:i||"",t:Date.now()},!/Next$/.test(n)||/^(feed|focus)/.test(n)||t.disabled||t.classList.contains("is-off")||Audio2.sfx("play"),o(r,e)}}},!0),document.getElementById("app").addEventListener("pointerdown",function(t){if(!("mouse"===t.pointerType||t.button>0)){var n=t.target.closest("[data-act]");!n||n.disabled||"true"===n.getAttribute("aria-disabled")||n.classList.contains("is-off")||n.closest("[data-no-press]")||e.Audio2&&Audio2.buzz&&Audio2.buzz("press")}},{passive:!0,capture:!0}),["compositionend","keyup","change"].forEach(function(e){document.getElementById("app").addEventListener(e,function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-model="obName"]');t&&mt(t)})}),document.getElementById("app").addEventListener("input",function(e){var t=e.target.closest("[data-model]");if(t){var n=t.getAttribute("data-model"),o=t.value;if("obName"!==n){if({name:1,nick:1}[n])return Store.state[n]=o,void Store.save();a.v[n]=o,"TEXTAREA"===t.tagName&&(t.style.height="auto",t.style.height=Math.min(t.scrollHeight,88)+"px"),yt.indexOf(n)>=0&&(e.isComposing?function(e,t){clearTimeout(a._settle);var n=t.value;a._settle=setTimeout(function(){document.activeElement===t&&t.value===n&&(a.v[e]=t.value,gt(e,t))},420)}(n,t):gt(n,t))}else mt(t)}}),document.getElementById("app").addEventListener("focusin",function(t){var n=t.target;!n||"INPUT"!==n.tagName&&"TEXTAREA"!==n.tagName||setTimeout(function(){if(document.activeElement===n){var t=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--kb"))||0;if(t){var o=n.getBoundingClientRect(),r=e.innerHeight-t;if(!(o.bottom<=r-8)){var a=n.closest(".col__body, .scr");a&&a.scrollHeight>a.clientHeight+4?a.scrollTop+=o.bottom-r+28:n.scrollIntoView&&n.scrollIntoView({block:"center"})}}}},340)});var yt=["charQuery","dictQuery","listQuery","helpQuery","lnQuery","gQuery"];function gt(e,t){var n=t.selectionStart;clearTimeout(a._t),a._t=setTimeout(function(){_();var o=document.querySelector('[data-model="'+e+'"]');if(o&&o!==t){o.focus();try{o.setSelectionRange(n,n)}catch(e){}}},160)}setInterval(function(){var e=document.activeElement,t=e&&e.getAttribute&&e.getAttribute("data-model");if(t&&!(yt.indexOf(t)<0)){var n=e.value;n!==(a.v[t]||"")&&/[㐀-鿿]/.test(n)&&!/[a-z]$/i.test(n)&&(a.v[t]=n,gt(t,e))}},350),document.getElementById("app").addEventListener("compositionend",function(e){var t=e.target.closest&&e.target.closest("[data-model]");if(t){var n=t.getAttribute("data-model");a.v[n]=t.value,yt.indexOf(n)>=0&&gt(n,t)}}),document.addEventListener("keydown",function(e){if("Escape"===e.key&&UI.closeLayer(),"Enter"===e.key&&document.activeElement){var t=document.activeElement.getAttribute("data-model");if(t&&yt.indexOf(t)>=0)return e.preventDefault(),a.v[t]=document.activeElement.value,document.activeElement.blur(),void _()}});var isUserOnboarded=function(){var s=e.Store&&Store.state;if(!s)return false;if(s.onboarded)return true;if(s.nick&&String(s.nick).trim().length>0)return true;if(s.name&&String(s.name).trim().length>0)return true;if(s.courseProgress&&Object.keys(s.courseProgress).some(function(k){return Number(s.courseProgress[k])>0}))return true;if(s.studied&&Object.keys(s.studied).length>0)return true;if(e.Store&&Store.savedWords&&Store.savedWords().length>0)return true;try{var up=localStorage.getItem("unit_prog_hsk1:0");if(up){var p=JSON.parse(up);if((p.completedSections&&p.completedSections.length>0)||(p.miniProgress&&Object.keys(p.miniProgress).some(function(k){return p.miniProgress[k]>0;})))return true;}}catch(ex){}return false;};Store.load();Store.restoreNewer&&Store.restoreNewer();e.AcAsk&&AcAsk.boot((Store.state.updatedAt||0)>0);l();e.Track&&e.Track.start();(function(){if(isUserOnboarded()){Store.state.bootstrapped=!0;Store.state.onboarded=!0;Store.state.onbFlow="v2";a.screen="home"}else{a.screen=Store.state.bootstrapped?("v2"!==Store.state.onbFlow||Store.state.onboarded?"home":"onbWhy"):"onbWelcome"}})();UI.netWatch&&UI.netWatch(),function(){try{if(e.Capacitor&&e.Capacitor.Plugins&&e.Capacitor.Plugins.SplashScreen)e.Capacitor.Plugins.SplashScreen.hide();if(e.navigator&&e.navigator.splashscreen)e.navigator.splashscreen.hide()}catch(e){}}(),e.Update&&setTimeout(function(){Update.check()},1500),e.Invite&&setTimeout(function(){Invite.boot()},1200),e.Tr&&Tr.load(),e.Billing&&setTimeout(function(){Billing.init().then(function(){_(),e.Pay&&Pay.live()&&!Pay.isPro()&&Billing.loadOfferings()})},800),e.Notify&&setTimeout(function(){Notify.sync()},1200);var kt=function(){var e=null;try{e=JSON.parse(localStorage.getItem(K)||"null")}catch(t){e=null}if(!e||!e.tw||e.day!==Store.dayKey())return J(),!1;var t=e.tw;if("done"===t.phase||!(t.all||[]).length)return J(),!1;for(var n=(t.all||[]).concat(t.due||[],t.recog||[],t.recallQ||[]),o=0;o<n.length;o++)if(!Store.wordById(n[o]))return J(),!1;var r=Math.max(0,Date.now()-(e.at||Date.now()));return t.startedAt=(t.startedAt||Date.now())+r,t.shownAt=Date.now(),t.flash=null,a.v.tw=t,!0}(),St=(location.hash||"").replace("#","");if("learn"===St&&(St="feed"),St&&(le[St]||"onbSave"===St||"auth"===St||"signingIn"===St)&&(le[a.screen]&&le[St]&&(Store.state.bootstrapped||"pick"===St)&&(a.screen=St),St=""),St&&e.SCREENS[St]){var wt=!ee(St)&&({home:1,vocab:1,me:1,explore:1,dict:1,feed:1,courses:1,hsk:1,books:1,cal:1,addBook:1,pyHome:1,pyChart:1,pyTones:1,strokeHome:1,strokeBasics:1,strokeRules:1,basicsHome:1,prefs:1,profile:1,level:1,lang:1,pinyin:1,vocabPrefs:1}[St]||"todayWords"===St&&kt);a.screen=wt?St:UI.TAB_FOR[St]||"home",Store.state.bootstrapped=!0}a.v.feedIdx=null,e.HomeBanner=function(){try{return JSON.parse(localStorage.getItem("chinifa.banner.v1")||"null")}catch(e){return null}};try{localStorage.removeItem("chinifa.splash.v1")}catch(e){}if(function(){if(e.KanNative&&"function"==typeof e.KanNative.ready){var t=function(){try{e.KanNative.ready()}catch(e){}};e.requestAnimationFrame?requestAnimationFrame(function(){requestAnimationFrame(t)}):setTimeout(t,50)}setTimeout(function(){e.Popups&&Popups.load(),DATA.refreshCourses&&DATA.refreshCourses().then(function(e){e&&_()}),e.PY&&PY.refresh&&PY.refresh()},600)}(),_(),ae(!1),e.Gestures&&Gestures.init(),e.AcAsk&&setTimeout(AcAsk.maybe,2e3),setTimeout(function(){var e=Store.savedWords().filter(function(e){return!e.pinyin&&/[㐀-鿿]/.test(e.hanzi||"")});e.length&&Promise.all(e.slice(0,500).map(function(e){return Lookup.reading(e.hanzi).then(function(t){t&&(e.pinyin=t)})})).then(function(){e.some(function(e){return e.pinyin})&&Store.set({})})},3e3),Sync.session().then(function(e){if(e)return Store.state.signedIn=!0,Sync.reconcile().then(function(e){var ps={isPro:!!Sync.state.isPro};if(Sync.state.username)ps.name=Sync.state.username;Store.set(ps),_(),"pulled"===e&&UI.toast("اطلاعات حساب شما همگام‌سازی شد")});if("out"===Sync.state.status&&Store.state.owner&&Store.signOutClear){var t=Store.state.bootstrapped;Store.signOutClear(),Sync.state.suspended?oe("auth",{replace:!0}):(Store.set({bootstrapped:t,signedIn:!1}),_())}Store.state.bootstrapped||"pick"===a.screen||"onbWelcome"===a.screen||oe("home",{replace:!0})}).catch(function(e){Sync.state.lastHow="sync failed — "+(e&&e.message||String(e)),Sync.state.lastError=Sync.state.lastHow}),function(){var t=e.visualViewport;if(t&&!(e.Capacitor&&e.Capacitor.isNativePlatform&&e.Capacitor.isNativePlatform())){var n=function(){var n=Math.max(0,e.innerHeight-t.height-t.offsetTop);document.documentElement.style.setProperty("--kb",Math.min(n,400)+"px")};t.addEventListener("resize",n),t.addEventListener("scroll",n),n()}}(),e.BUILD&&BUILD.dev&&"serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(t){t.forEach(function(e){e.unregister()}),e.caches&&caches.keys&&caches.keys().then(function(e){e.forEach(function(e){caches.delete(e)})})}).catch(function(){});else if("serviceWorker"in navigator&&0===location.protocol.indexOf("http")&&!(e.CC&&CC.isNative)){navigator.serviceWorker.register("service-worker.js").then(function(e){e.update()}).catch(function(){});var Pt=navigator.serviceWorker;if("function"!=typeof Pt.addEventListener)return;if(CC.isNative)return;Pt.addEventListener("controllerchange",function(){navigator.serviceWorker.controller&&(e.__swChanged=!0)})}}(window);
 ;
-/* === js/home-enhanced.js === */
+/* === js/home.js === */
 /* ============================================================
-   home-enhanced.js — جایگزینی کامل صفحه خانه و نوار پایین (chinifa / کان‌چینی)
-   شامل: نقشه جامع ۱۵ درس در ۵ ایستگاه + نوار ۶ گزینه‌ای با آیکون‌های سه‌بعدی
+   home.js — صفحه خانه و نوار پایین (chinifa / کان‌چینی)
+   مسیر دایره‌ای دولینگویی HSK 1 + ایستگاه‌های HSK 2-5 + نوار ۶ گزینه‌ای
    کاملاً منطبق با CSP بدون هیچ‌گونه onclick درون‌خطی
-   پشتیبانی کامل از ناوبری تب‌ها، بازگشت به خانه، باز کردن درس‌ها و تعاملات
    ============================================================ */
 !function(w) {
   'use strict';
@@ -29255,82 +29250,8 @@ unitPlaySay: function(arg) {
   var BASE = 'art/';
 
   // ════════════════════════════════════════════════════════════
-  // داده‌های ۱۵ درس در ۵ ایستگاه (هر ۳ درس = ۱ شهر)
+  // داده‌های ایستگاه‌های HSK 2 تا 5 (HSK 1 از lessons_index.json بارگذاری می‌شود)
   // ════════════════════════════════════════════════════════════
-  var STATIONS_HSK1 = [
-    {
-      id: 1,
-      title: 'ایستگاه اول: کوهستان و شکوفه‌های بهاری',
-      badge: 'درس ۰ تا ۳',
-      bgImg: BASE + 'bg_station1.jpg',
-      bubbleSide: 'right',
-      dragonQuote: { title: 'خوش آمدید به دنیای زبان چینی!', sub: 'از اینجا سفر جادویی یادگیری رو با هم شروع می‌کنیم 🌸' },
-      lessons: [
-        { num: 0, idx: 'lesson0', numFa: 'درس صفر', title: 'الفبای پین‌یین و خط چینی', zh: '拼音与汉字', py: 'Pīnyīn yǔ Hànzì', mascot: BASE + 'mascot-star.webp' },
-        { num: 1, idx: 0, numFa: 'درس اول', title: 'سلام و احوالپرسی اولیه', zh: '你好，中国！', py: 'Nǐ hǎo, Zhōngguó!', mascot: BASE + 'mascot-wave.webp' },
-        { num: 2, idx: 1, numFa: 'درس دوم', title: 'معرفی خود، نام و ملیت', zh: '我叫李强，我是中国人', py: 'Wǒ jiào Lǐ Qiáng, wǒ shì Zhōngguórén', mascot: BASE + 'mascot-idle.webp' },
-        { num: 3, idx: 2, numFa: 'درس سوم', title: 'خانواده و دوستان من', zh: '这是我的家人', py: 'Zhè shì wǒ de jiārén', mascot: BASE + 'mascot-read.webp' }
-      ],
-      review: { tag: 'مرور فصل ۱', title: 'آزمون کوهستان مه', sub: 'سنجش لغات و مباحث ایستگاه اول', isGrand: false }
-    },
-    {
-      id: 2,
-      title: 'ایستگاه دوم: دهکده بر فراز ابرها',
-      badge: 'درس ۴ تا ۶',
-      bgImg: BASE + 'bg_station2.jpg',
-      bubbleSide: 'right',
-      dragonQuote: { title: 'آفرین! به شهر دوم رسیدیم', sub: 'توی این ایستگاه خرید روزمره و سفارش غذا را یاد می‌گیری ☁️' },
-      lessons: [
-        { num: 4, idx: 3, numFa: 'درس چهارم', title: 'اعداد، پول و خرید کردن', zh: '这个多少钱？', py: 'Zhège duōshao qián?', mascot: BASE + 'mascot-read.webp' },
-        { num: 5, idx: 4, numFa: 'درس پنجم', title: 'پرداخت با بارکد و تلفن همراه', zh: '我用手机扫码支付', py: 'Wǒ yòng shǒujī sǎomǎ zhīfù', mascot: BASE + 'mascot-book.webp' },
-        { num: 6, idx: 5, numFa: 'درس ششم', title: 'سفارش غذا و نوشیدنی در رستوران', zh: '我想吃中国菜，喝茶', py: 'Wǒ xiǎng chī Zhōngguócài, hē chá', mascot: BASE + 'mascot-cheer.webp' }
-      ],
-      review: { tag: 'مرور فصل ۲', title: 'آزمون روستای ابری', sub: 'تثبیت لغات و قواعد خرید و پرداخت دیجیتال', isGrand: false }
-    },
-    {
-      id: 3,
-      title: 'ایستگاه سوم: شهر رویایی فانوس‌ها',
-      badge: 'درس ۷ تا ۹',
-      bgImg: BASE + 'bg_station3.jpg',
-      bubbleSide: 'right',
-      dragonQuote: { title: 'شب‌های درخشان و فانوس‌های سرخ!', sub: 'زمان‌بندی، تاریخ و چیدمان وسایل خانه را تمرین کن 🏮' },
-      lessons: [
-        { num: 7, idx: 6, numFa: 'درس هفتم', title: 'ساعت و زمان‌بندی روزمره', zh: '现在几点了？', py: 'Xiànzài jǐ diǎn le?', mascot: BASE + 'mascot-score.webp' },
-        { num: 8, idx: 7, numFa: 'درس هشتم', title: 'تقویم، روزهای هفته و تاریخ', zh: '今天几月几号？', py: 'Jīntiān jǐ yuè jǐ hào?', mascot: BASE + 'mascot-run.webp' },
-        { num: 9, idx: 8, numFa: 'درس نهم', title: 'موقعیت مکانی و اشیاء', zh: '电脑在桌子上', py: 'Diànnǎo zài zhuōzi shang', mascot: BASE + 'mascot-flame.webp' }
-      ],
-      review: { tag: 'مرور فصل ۳', title: 'آزمون شهر فانوس‌ها', sub: 'سنجش مهارت‌های کاربردی زمان و مکان', isGrand: false }
-    },
-    {
-      id: 4,
-      title: 'ایستگاه چهارم: معبد آرامش و پاگودای برفی',
-      badge: 'درس ۱۰ تا ۱۲',
-      bgImg: BASE + 'bg_station4.jpg',
-      bubbleSide: 'left',
-      dragonQuote: { title: 'هوای برفی و تمرین‌های گرم!', sub: 'مترو، آب‌وهوا و مراقبت‌های پزشکی ❄️' },
-      lessons: [
-        { num: 10, idx: 9, numFa: 'درس دهم', title: 'حمل‌ونقل عمومی و مترو', zh: '坐地铁去学校', py: 'Zuò dìtiě qù xuéxiào', mascot: BASE + 'mascot-search.webp' },
-        { num: 11, idx: 10, numFa: 'درس یازدهم', title: 'آب‌وهوا، فصل‌ها و لباس', zh: '今天天气很冷，多穿衣服', py: 'Jīntiān tiānqì hěn lěng, duō chuān yīfu', mascot: BASE + 'mascot-peek.webp' },
-        { num: 12, idx: 11, numFa: 'درس دوازدهم', title: 'سلامت، احساس بیماری و پزشک', zh: '我有点儿不舒服', py: 'Wǒ yǒudiǎnr bù shūfu', mascot: BASE + 'mascot-grad.webp' }
-      ],
-      review: { tag: 'مرور فصل ۴', title: 'آزمون پاگودای برفی', sub: 'سنجش جامع سفر درون‌شهری، اقلیم و سلامتی', isGrand: false }
-    },
-    {
-      id: 5,
-      title: 'ایستگاه پنجم: قصر آسمانی اژدها',
-      badge: 'درس ۱۳ تا ۱۵',
-      bgImg: BASE + 'bg_station5.jpg',
-      bubbleSide: 'left',
-      dragonQuote: { title: 'تبریک! به قصر نهایی رسیدی!', sub: 'آماده‌ای برای آزمون جامع و جشن پایان HSK 1؟ 🏆' },
-      lessons: [
-        { num: 13, idx: 12, numFa: 'درس سیزدهم', title: 'خانه، اتاق و وسایل زندگی', zh: '我的新房间很干净', py: 'Wǒ de xīn fángjiān hěn gānjìng', mascot: BASE + 'mascot-cheer.webp' },
-        { num: 14, idx: 13, numFa: 'درس چهاردهم', title: 'سرگرمی‌ها، ورزش و علایق', zh: '你喜欢什么运动？', py: 'Nǐ xǐhuan shénme yùndòng?', mascot: BASE + 'mascot-star.webp' },
-        { num: 15, idx: 14, numFa: 'درس پانزدهم', title: 'سفر، احساسات و جمع‌بندی سطح ۱', zh: '我们一起去旅游吧！', py: 'Wǒmen yìqǐ qù lǚyóu ba!', mascot: BASE + 'mascot-sleep.webp' }
-      ],
-      review: { tag: 'جشن پایان سطح ۱', title: 'قصر آسمانی و دریافت نشان اژدها', sub: 'سنجش ۱۵۰ کلمه کلیدی + جشن فارغ‌التحصیلی HSK 1', isGrand: true }
-    }
-  ];
-
   var STATIONS_HSK2 = [
     {
       id: 1,
@@ -29651,7 +29572,7 @@ unitPlaySay: function(arg) {
     if (c === 'hsk4') return STATIONS_HSK4;
     if (c === 'hsk3') return STATIONS_HSK3;
     if (c === 'hsk2') return STATIONS_HSK2;
-    return STATIONS_HSK1;
+    return [];
   }
   // ════════════════════════════════════════════════════════════
   // ۱. رندر نقشه هوم (Home Roadmap HTML)
@@ -29708,7 +29629,14 @@ unitPlaySay: function(arg) {
   function getHomeStateSig() {
     var cp = (window.Store && Store.state && Store.state.courseProgress) ? JSON.stringify(Store.state.courseProgress) : '';
     var st = (window.Store && Store.state && Store.state.streak) || 0;
-    return getCurrentCourse() + '|' + (isSuspendedAccount() ? 'S' : 'A') + '|' + (isUserSignedIn() ? '1' : '0') + '|' + (isProUser() ? '1' : '0') + '|' + st + '|' + cp;
+    var duoSig = '';
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('chinifa_duo_done_') === 0) duoSig += k + ',';
+      }
+    } catch(_) {}
+    return getCurrentCourse() + '|' + (isSuspendedAccount() ? 'S' : 'A') + '|' + (isUserSignedIn() ? '1' : '0') + '|' + (isProUser() ? '1' : '0') + '|' + st + '|' + cp + '|' + duoSig;
   }
 
   function isCourseLocked(courseId) {
@@ -29719,21 +29647,9 @@ unitPlaySay: function(arg) {
   // توابع اعتبارسنجی باز بودن و تکمیل دروس
   function isLessonUnlocked(lessonIdx) {
     if (isSuspendedAccount()) return false;
-    var curCourse = getCurrentCourse();
-    var signedIn = isUserSignedIn();
-    if (!signedIn) {
-      // قبل از ورود به حساب کاربری: فقط درس صفر (مقدمه الفبا) و درس ۱ (HSK 1) باز است
-      if (curCourse === 'hsk1' && (lessonIdx === 'lesson0' || lessonIdx === 0 || lessonIdx === '0')) {
-        return true;
-      }
-      return false;
-    }
-    // پس از ورود به حساب کاربری: تمامی درس‌های HSK 1 به طور کامل باز هستند
-    if (curCourse === 'hsk1') {
-      return true;
-    }
-    // سایر دوره‌ها (HSK 2 تا HSK 5) نیازمند خرید اشتراک PRO هستند
-    return isProUser();
+    var num = Number(lessonIdx);
+    if (isNaN(num) || num <= 0) return true;
+    return isLessonCompleted(num - 1);
   }
 
   function isLessonCompleted(lessonIdx) {
@@ -29782,6 +29698,8 @@ unitPlaySay: function(arg) {
     h += '      <span>' + courseLabel + '</span>';
     h += '      <span class="kan-level-badge">' + courseBadge + '</span>';
     h += '    </button>';
+    var isDarkTheme = document.documentElement.getAttribute('data-duo-theme') === '1';
+    h += '    <button class="kan-chip-btn kan-theme-toggle-btn" data-act="toggleDuoTheme" type="button" aria-label="تغییر تم شب و روز" style="padding:0 10px;min-width:34px;justify-content:center;">' + (isDarkTheme ? '☀️' : '🌙') + '</button>';
     h += '  </div>';
 
     // بنر پروموشن اشتراک پرو در سطوح HSK 2 و 3 و 4 و 5 برای کاربران غیرپرو
@@ -29799,99 +29717,253 @@ unitPlaySay: function(arg) {
       h += '  </div>';
     }
 
-    // ۵ ایستگاه
+    var DUO_OFFSET_PATTERN = ['off-c', 'off-r', 'off-c', 'off-l', 'off-c', 'off-r', 'off-c', 'off-l', 'off-c', 'off-c'];
+    var DUO_CIRC = 2 * Math.PI * 37;
+    var DUO_SVG = {
+      vocab: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+      dialogue: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
+      pronunciation: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+      grammar: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>',
+      workbook: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+      check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+    };
+    var DUO_STAR_SVG = '<svg class="star-ico" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+    var DUO_TITLE_META = {
+      1: { zh: '你好！', py: 'Nǐ hǎo!', fa: 'سلام، تشکر و خداحافظی' },
+      2: { zh: '我叫李文', py: 'Wǒ jiào Lǐ Wén', fa: 'اسم من لی ون است' },
+      3: { zh: '我是中国人', py: 'Wǒ shì Zhōngguó rén', fa: 'من چینی هستم' },
+      4: { zh: '我有两个孩子', py: 'Wǒ yǒu liǎng gè háizi', fa: 'من دو فرزند دارم' },
+      5: { zh: '今天我休息', py: 'Jīntiān wǒ xiūxi', fa: 'امروز استراحت می‌کنم (تعطیل هستم)' },
+      6: { zh: '你的手机号是多少？', py: 'Nǐ de shǒujīhào shì duōshao?', fa: 'شماره موبایل تو چیست؟' },
+      7: { zh: '我晚上六点半下班', py: 'Wǒ wǎnshang liù diǎn bàn xiàbān', fa: 'من ساعت شش و نیم شب کارم تمام می‌شود' },
+      8: { zh: '我爸爸也在医院工作', py: 'Wǒ bàba yě zài yīyuàn gōngzuò', fa: 'پدر من هم در بیمارستان کار می‌کند' },
+      9: { zh: '我明天上午在学校学习', py: 'Wǒ míngtiān shàngwǔ zài xuéxiào xuéxí', fa: 'من فردا صبح در مدرسه درس می‌خوانم' },
+      10: { zh: '这儿的苹果真便宜！', py: 'Zhèr de píngguǒ zhēn piányi!', fa: 'سیب‌های اینجا واقعاً ارزان هستند!' },
+      11: { zh: '我读大学呢', py: 'Wǒ dú dàxué ne', fa: 'من در دانشگاه درس می‌خوانم (دانشجو هستم)' }
+    };
+
+    function renderDuoLessonsHTML(lessonsList) {
+      var out = '';
+      if (w.CourseIntro && typeof w.CourseIntro.open === 'function') {
+        out += '<div class="kan-duo-unit-wrap" style="padding-bottom:4px;">';
+        out += '  <button type="button" class="kan-duo-intro-card" data-act="openCourseIntro">';
+        out += '    <div class="kan-duo-intro-ico">📖</div>';
+        out += '    <div class="kan-duo-intro-txt">';
+        out += '      <div class="kan-duo-intro-title">معرفی کتاب و شخصیت‌ها <span dir="ltr" style="opacity:0.7;font-size:12px;">(课程介绍)</span></div>';
+        out += '    </div>';
+        out += '    <div class="kan-duo-intro-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></div>';
+        out += '  </button>';
+        out += '</div>';
+      }
+      var isPrevMode = w.location && w.location.search && w.location.search.indexOf('previewDuo=1') >= 0;
+      var prevLessonCompleted = true;
+      var bannerColors = ['', 'is-blue', 'is-purple'];
+      lessonsList.forEach(function(lessonData, lIdx) {
+        var lNo = lessonData.lesson_no || (lIdx + 1);
+        var bCls = bannerColors[lIdx % bannerColors.length];
+        var nodes = Array.isArray(lessonData.nodes) ? lessonData.nodes : [];
+        var lessonUnlocked = isPrevMode || lIdx === 0 || prevLessonCompleted;
+        var prevNodeDone = true;
+        var meta = DUO_TITLE_META[lNo] || {};
+        var tZh = meta.zh || lessonData.title_zh || '';
+        var tPy = meta.py || lessonData.title_pinyin || '';
+        var tFa = meta.fa || lessonData.title_fa || '';
+
+        out += '<div class="kan-duo-unit-wrap kan-duo-unit--p' + (((lNo - 1) % 8) + 1) + '" id="kan-duo-lesson-' + lNo + '">';
+        out += '  <div class="sec-banner">';
+        out += '    <div class="sec-banner-txt">';
+        out += '      <div class="sec-banner-kicker">درس ' + lNo + ' · ' + (lessonData.level || 'HSK1') + '</div>';
+        if (tZh) out += '      <div class="sec-banner-zh" dir="ltr">' + tZh + '</div>';
+        if (tPy) out += '      <div class="sec-banner-py" dir="ltr">' + tPy + '</div>';
+        out += '      <div class="sec-banner-title">' + tFa + '</div>';
+        out += '    </div>';
+        out += '    ' + DUO_SVG.vocab;
+        out += '  </div>';
+
+        nodes.forEach(function(node, idx) {
+          var isDone = false;
+          try { isDone = localStorage.getItem('chinifa_duo_done_L' + lNo + '_N' + idx) === '1'; } catch (_) {}
+          var nodeUnlocked = isPrevMode || (lessonUnlocked && (idx === 0 || prevNodeDone));
+          prevNodeDone = isDone;
+          var totalR = 1;
+          if (node.type === 'vocab') {
+            var wLen = (node.words || []).length;
+            var exLen = (node.exercises || []).length;
+            totalR = (wLen > 1 ? 2 : 1) + (wLen >= 2 ? 1 : 0) + (exLen ? 1 : 0);
+          } else if (node.type === 'dialogue') {
+            var dExLen = (node.exercises || []).length;
+            var lLen = (node.lines || []).length;
+            totalR = 1 + (dExLen ? 1 : 0) + (lLen >= 2 ? 1 : 0);
+          } else if (node.type === 'pronunciation') {
+            var pExLen = (node.exercises || []).length;
+            var pExmLen = (node.examples || []).length;
+            totalR = 1 + (pExLen || pExmLen ? 1 : 0);
+          } else {
+            totalR = (node.exercises || []).length >= 4 ? 2 : 1;
+          }
+          var savedR = 0;
+          try { savedR = parseInt(localStorage.getItem('chinifa_duo_rounds_L' + lNo + '_N' + idx) || '0', 10) || 0; } catch (_) {}
+          var doneR = isDone ? totalR : Math.min(totalR, savedR);
+          var pct = Math.round((doneR / totalR) * 100);
+          var offset = DUO_CIRC * (1 - pct / 100);
+          var coreCls = node.is_special ? 'core-workbook' : ('core-' + (node.type || 'vocab'));
+          var ico = node.is_special ? DUO_SVG.workbook : (DUO_SVG[node.type] || DUO_SVG.vocab);
+          var offCls = DUO_OFFSET_PATTERN[idx % DUO_OFFSET_PATTERN.length];
+
+          var starsHtml = '';
+          for (var s = 0; s < totalR; s++) {
+            starsHtml += DUO_STAR_SVG.replace('class="star-ico"', 'class="star-ico' + (s < doneR ? ' is-lit' : '') + '"');
+          }
+
+          var dragonSvg = (w.MascotArt && w.MascotArt.fly) ? w.MascotArt.fly : '';
+          var lanternSvg = '<svg viewBox="0 0 64 80" width="56" height="70"><line x1="32" y1="2" x2="32" y2="14" stroke="#FFC800" stroke-width="2.5"/><rect x="23" y="13" width="18" height="5" rx="2" fill="#FFC800"/><ellipse cx="32" cy="39" rx="20" ry="22" fill="#EF4444"/><ellipse cx="32" cy="39" rx="12" ry="22" fill="#DC2626" opacity="0.6"/><line x1="32" y1="17" x2="32" y2="61" stroke="#FFC800" stroke-width="1.5" opacity="0.5"/><rect x="23" y="60" width="18" height="5" rx="2" fill="#FFC800"/><line x1="32" y1="65" x2="32" y2="77" stroke="#FFC800" stroke-width="2.5"/><circle cx="32" cy="39" r="5" fill="#FFC800" opacity="0.9"/></svg>';
+          var mascotHtml = '';
+          if (idx === 1 && dragonSvg) {
+            mascotHtml = '<div class="path-side-art is-right path-dragon-float">' + dragonSvg + '</div>';
+          } else if (idx === 3) {
+            mascotHtml = '<div class="path-side-art is-left path-lantern-float">' + lanternSvg + '</div>';
+          } else if (idx === 5) {
+            mascotHtml = '<div class="path-side-art is-right path-crest-float"><div class="path-mascot-pill"><span class="path-mascot-glyph">汉</span><span class="path-mascot-sub">چینی‌فا</span></div></div>';
+          } else if (idx === 7 && dragonSvg) {
+            mascotHtml = '<div class="path-side-art is-left path-dragon-float is-flipped">' + dragonSvg + '</div>';
+          }
+
+          out += '<div class="node-row ' + offCls + (nodeUnlocked ? '' : ' is-locked') + '">';
+          out +=    mascotHtml;
+          out += '  <div class="node-inner">';
+          out += '    <button class="node-btn' + (nodeUnlocked ? '' : ' is-locked') + '" type="button" data-duo-lesson="' + lNo + '" data-duo-node="' + idx + '"' + (nodeUnlocked ? '' : ' disabled aria-disabled="true"') + ' aria-label="' + (node.title_fa || '') + '">';
+          out += '      <svg class="node-ring" viewBox="0 0 88 88">';
+          out += '        <circle class="ring-bg" cx="44" cy="44" r="37"></circle>';
+          out += '        <circle class="ring-fg" cx="44" cy="44" r="37" stroke-dasharray="' + DUO_CIRC.toFixed(2) + '" stroke-dashoffset="' + offset.toFixed(2) + '"></circle>';
+          out += '      </svg>';
+          out += '      <div class="node-core ' + coreCls + '">' + ico + '</div>';
+          if (nodeUnlocked && doneR >= totalR) {
+            out += '    <span class="node-done-dot">' + DUO_SVG.check + '</span>';
+          }
+          out += '    </button>';
+          out += '    <div class="node-stars">' + starsHtml + '</div>';
+          out += '    <div class="node-label">' + (node.title_fa || '') + '</div>';
+          out += '  </div>';
+          out += '</div>';
+        });
+        prevLessonCompleted = nodes.length > 0 && prevNodeDone;
+
+        out += '</div>';
+      });
+      return out;
+    }
+
+    if (curCourse === 'hsk1') {
+      var isPreviewDuo = w.location && w.location.search && w.location.search.indexOf('previewDuo=1') >= 0;
+      h += '<div id="kan-duo-units-root">';
+      if (isPreviewDuo) {
+        h += '  <div style="padding:40px 20px;text-align:center;color:#94A3B8;font-weight:800;">در حال بارگذاری پیش‌نمایش درس...</div>';
+        fetch('content/experimental/_preview_lesson.json?_t=' + Date.now())
+          .then(function(r) { return r.json(); })
+          .then(function(prevLesson) {
+            var rootEl = document.getElementById('kan-duo-units-root');
+            if (rootEl) rootEl.innerHTML = renderDuoLessonsHTML([prevLesson]);
+          });
+      } else if (w.__DUO_LESSONS_CACHE && w.__DUO_LESSONS_CACHE.length) {
+        h += renderDuoLessonsHTML(w.__DUO_LESSONS_CACHE);
+      } else {
+        h += '  <div style="padding:40px 20px;text-align:center;color:#94A3B8;font-weight:800;">در حال بارگذاری مسیر یادگیری...</div>';
+        if (!w.__DUO_LESSONS_PROMISE) {
+          w.__DUO_LESSONS_PROMISE = fetch('content/experimental/lessons_index.json')
+            .then(function(r) { return r.json(); })
+            .then(function(idx) {
+              var files = (idx && idx.lessons ? idx.lessons : []).map(function(l) { return l.file; });
+              return Promise.all(files.map(function(f) { return fetch(f).then(function(r) { return r.json(); }); }));
+            })
+            .then(function(allLessons) {
+              w.__DUO_LESSONS_CACHE = allLessons;
+              var rootEl = document.getElementById('kan-duo-units-root');
+              if (rootEl) rootEl.innerHTML = renderDuoLessonsHTML(allLessons);
+              return allLessons;
+            })
+            .catch(function() { w.__DUO_LESSONS_PROMISE = null; });
+        } else {
+          w.__DUO_LESSONS_PROMISE.then(function(allLessons) {
+            if (!allLessons) return;
+            var rootEl = document.getElementById('kan-duo-units-root');
+            if (rootEl) rootEl.innerHTML = renderDuoLessonsHTML(allLessons);
+          });
+        }
+      }
+      h += '</div>';
+      h += '</div>'; // end kan-home-roadmap
+      return h;
+    }
+
+    // سایر سطوح (HSK 2 تا 5) — مسیر دایره‌ای بر اساس ایستگاه‌ها
+    var duoOffsets = [0, 44, 0, -44];
+    var foundCurrentNode = false;
     getStations().forEach(function(station) {
-      h += '  <div class="station-section" id="kan-st-' + station.id + '">';
-      h += '    <img src="' + station.bgImg + '" alt="' + station.title + '" class="station-full-bg-art" decoding="async">';
-      h += '    <div class="station-content-layer">';
+      h += '  <div class="station-section kan-duo-unit kan-duo-unit--st-' + station.id + '" id="kan-st-' + station.id + '">';
 
-      // نوار عنوان ایستگاه در بالاترین نقطه ایستگاه (معرفی ایستگاه بدون پوشاندن تصویر اژدها)
-      h += '      <div class="station-title-strip">';
-      h += '        <div class="station-name">';
-      h += '          <svg class="station-pin-svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>';
-      h += '          <span>' + station.title + '</span>';
-      h += '        </div>';
-      h += '        <span class="station-pill-tag">' + station.badge + '</span>';
+      // بنر بالای هر ایستگاه / واحد
+      h += '    <div class="kan-duo-unit-banner">';
+      h += '      <div class="kan-duo-unit-head">';
+      h += '        <div class="kan-duo-unit-title">' + station.title + '</div>';
+      h += '        <span class="kan-duo-unit-badge">' + station.badge + '</span>';
       h += '      </div>';
+      if (station.dragonQuote && station.dragonQuote.title) {
+        h += '      <div class="kan-duo-unit-sub">' + station.dragonQuote.title + '</div>';
+      }
+      h += '    </div>';
 
-      // پاپ‌آپ معرفی شهر و حباب پیام اژدها (با دید کامل و شفاف از اژدهای نمادین)
-      h += '      <div class="station-top-header-area">';
-      h += '        <div class="dragon-dialogue-bubble ' + (station.bubbleSide === 'left' ? 'bubble-left' : '') + '">';
-      h += '          <div class="speech-title">' + station.dragonQuote.title + '</div>';
-      h += '          <div class="speech-sub">' + station.dragonQuote.sub + '</div>';
-      h += '        </div>';
-      h += '      </div>';
-
-      // جریان درس‌ها
-      h += '      <div class="station-nodes-flow flow-st-' + station.id + '">';
+      // مسیر دایره‌ای مارپیچ درس‌ها
+      h += '    <div class="kan-duo-path-flow">';
       station.lessons.forEach(function(lesson, idx) {
         var isUnlocked = isLessonUnlocked(lesson.idx);
         var isDone = isLessonCompleted(lesson.idx);
-        var alignCls = (station.id === 1) ? 'align-right' : (station.id === 5) ? 'align-center' : 'align-left';
-        
-        h += '        <div class="roadmap-row ' + alignCls + ' ' + (isUnlocked ? 'row--unlocked' : 'row--locked') + '">';
-        if (isUnlocked) {
-          var cardCls = isDone ? 'lesson-card--done' : 'lesson-card--active';
-          var statusHtml = isDone 
-            ? '<span class="card-status-label status--done"><svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> تکمیل شده</span>'
-            : '<span class="card-status-label status--active"><span class="status-indicator-dot"></span> آماده یادگیری</span>';
-          var actionCircleHtml = isDone
-            ? '<div class="play-action-circle play-action--done"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>'
-            : '<div class="play-action-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>';
-
-          h += '          <div class="lesson-card-item ' + cardCls + '" data-lesson-idx="' + lesson.idx + '" data-lesson-num="' + lesson.numFa + '" role="button" tabindex="0" aria-label="' + lesson.numFa + ': ' + lesson.title + '">';
-          h += '            <div class="card-info">';
-          h += '              <div class="card-topline">';
-          h += '                <span class="card-num-text">' + lesson.numFa + '</span>';
-          h += '                ' + statusHtml;
-          h += '              </div>';
-          h += '              <div class="card-title-fa">' + lesson.title + '</div>';
-          h += '              <div class="card-hanzi-line">' + lesson.zh + ' · ' + lesson.py + '</div>';
-          h += '            </div>';
-          h += '            ' + actionCircleHtml;
-          h += '          </div>';
-        } else {
-          h += '          <div class="lesson-card-item lesson-card--locked" data-lesson-idx="' + lesson.idx + '" data-lesson-num="' + lesson.numFa + '" role="button" tabindex="0" aria-label="' + lesson.numFa + ': ' + lesson.title + ' (قفل)">';
-          h += '            <div class="card-info">';
-          h += '              <div class="card-topline">';
-          h += '                <span class="card-num-text text--muted">' + lesson.numFa + '</span>';
-          h += '                <span class="card-status-label status--locked">';
-          h += '                  <svg viewBox="0 0 24 24" class="card-lock-svg"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>';
-          h += '                  قفل شده';
-          h += '                </span>';
-          h += '              </div>';
-          h += '              <div class="card-title-fa text--muted">' + lesson.title + '</div>';
-          h += '              <div class="card-hanzi-line text--muted">' + lesson.zh + ' · ' + lesson.py + '</div>';
-          h += '            </div>';
-          h += '            <div class="lock-action-circle">';
-          h += '              <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>';
-          h += '            </div>';
-          h += '          </div>';
+        var isCurrent = false;
+        if (isUnlocked && !isDone && !foundCurrentNode) {
+          isCurrent = true;
+          foundCurrentNode = true;
         }
-        h += '        </div>';
-      });
-      h += '      </div>';
+        var offsetX = duoOffsets[idx % duoOffsets.length];
+        var stateCls = !isUnlocked ? 'is-locked' : (isDone ? 'is-done' : (isCurrent ? 'is-current' : 'is-unlocked'));
+        var iconSvg = !isUnlocked
+          ? '<svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>'
+          : isDone
+            ? '<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>'
+            : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 
-      // کادر آزمون / مدال
+        h += '      <div class="kan-duo-node-wrap" style="--duo-x:' + offsetX + 'px">';
+        h += '        <div class="kan-duo-node ' + stateCls + '" data-lesson-idx="' + lesson.idx + '" data-lesson-num="' + lesson.numFa + '" role="button" tabindex="0" aria-label="' + lesson.numFa + ': ' + lesson.title + '">';
+        if (isCurrent) {
+          h += '          <div class="kan-duo-start-pill">شروع</div>';
+        }
+        h += '          <div class="kan-duo-node-ring">';
+        h += '            <div class="kan-duo-node-circle">' + iconSvg + '</div>';
+        h += '          </div>';
+        h += '          <div class="kan-duo-node-label">';
+        h += '            <div class="kan-duo-node-title">' + lesson.numFa + ' · ' + lesson.title + '</div>';
+        h += '            <div class="kan-duo-node-zh">' + lesson.zh + ' · ' + lesson.py + '</div>';
+        h += '          </div>';
+        h += '        </div>';
+        h += '      </div>';
+      });
+
+      // گره طلایی آزمون / مرور پایان ایستگاه روی همان مسیر دایره‌ای
       var rev = station.review;
       var lastLessonIdx = station.lessons[station.lessons.length - 1].idx;
-      var iconHtml = rev.isGrand
-        ? '<img src="' + BASE + 'icon_trophy_3d.webp" alt="Trophy" class="milestone-3d-art grand-trophy">'
-        : '<img src="' + BASE + 'icon_medal_3d.webp" alt="Medal" class="milestone-3d-art">';
-
-      h += '      <div class="milestone-review-box ' + (rev.isGrand ? 'grand-finale-box' : '') + '" data-lesson-idx="' + lastLessonIdx + '" role="button" tabindex="0" aria-label="' + rev.title + '">';
-      h += '        <div class="milestone-texts">';
-      h += '          <div class="milestone-tag"><img src="' + BASE + 'star3d.webp" class="mini-3d-star" alt="Star"> ' + rev.tag + '</div>';
-      h += '          <div class="milestone-title-text">' + rev.title + '</div>';
-      h += '          <div class="milestone-sub-text">' + rev.sub + '</div>';
-      h += '        </div>';
-      h += '        <div class="milestone-icon-btn">';
-      h += '          ' + iconHtml;
-      h += '          <div class="chevron-circle">›</div>';
+      var trophyOffset = duoOffsets[station.lessons.length % duoOffsets.length];
+      h += '      <div class="kan-duo-node-wrap" style="--duo-x:' + trophyOffset + 'px">';
+      h += '        <div class="kan-duo-milestone" data-lesson-idx="' + lastLessonIdx + '" role="button" tabindex="0" aria-label="' + rev.title + '">';
+      h += '          <div class="kan-duo-milestone-circle">';
+      h += '            <svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>';
+      h += '          </div>';
+      h += '          <div class="kan-duo-node-label">';
+      h += '            <div class="kan-duo-node-title is-gold">' + rev.title + '</div>';
+      h += '            <div class="kan-duo-node-zh">' + rev.tag + '</div>';
+      h += '          </div>';
       h += '        </div>';
       h += '      </div>';
 
-      h += '    </div>'; // end station-content-layer
+      h += '    </div>'; // end kan-duo-path-flow
       h += '  </div>'; // end station-section
     });
 
@@ -29998,6 +30070,11 @@ unitPlaySay: function(arg) {
     }
     var numIdx = Number(idx);
     if (isNaN(numIdx)) numIdx = 0;
+
+    if (curCourse === 'hsk1' && numIdx === 0 && customKey !== 'lesson0') {
+      w.location.href = 'lesson.html?lesson=1&direct=1&node=0';
+      return;
+    }
 
     if (w.UnitSystem && typeof w.UnitSystem.openUnit === 'function') {
       w.UnitSystem.openUnit(curCourse, numIdx, customKey);
@@ -30387,8 +30464,29 @@ unitPlaySay: function(arg) {
       }
     }
 
-    // ۲. بررسی کلیک روی کارت‌های درس، سکوها یا کادرهای آزمون مرور
-    var lessonEl = e.target.closest('.lesson-card-item, .milestone-review-box');
+    // ۱.۵ بررسی کلیک روی گره‌های مسیر دایره‌ای (درس ۱ تا ۳)
+    var duoNodeEl = e.target.closest('[data-duo-lesson][data-duo-node]');
+    if (duoNodeEl) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (duoNodeEl.classList.contains('is-locked') || duoNodeEl.disabled || duoNodeEl.getAttribute('aria-disabled') === 'true') {
+        return;
+      }
+      var dLesson = duoNodeEl.getAttribute('data-duo-lesson');
+      var dNode = duoNodeEl.getAttribute('data-duo-node');
+      var isPrevMode = w.location && w.location.search && w.location.search.indexOf('previewDuo=1') >= 0;
+      if (isPrevMode) {
+        w.location.href = 'lesson.html?file=content/experimental/_preview_lesson.json&direct=1&prev=1&node=' + encodeURIComponent(dNode);
+      } else if (String(dLesson) === '1' && String(dNode) === '0' && w.CourseIntro && typeof w.CourseIntro.isSeen === 'function' && !w.CourseIntro.isSeen()) {
+        w.CourseIntro.open({ afterLesson: true });
+      } else {
+        w.location.href = 'lesson.html?lesson=' + encodeURIComponent(dLesson) + '&direct=1&node=' + encodeURIComponent(dNode);
+      }
+      return;
+    }
+
+    // ۲. بررسی کلیک روی کارت‌های درس، گره‌های دایره‌ای یا کادرهای آزمون مرور
+    var lessonEl = e.target.closest('.lesson-card-item, .milestone-review-box, .kan-duo-node, .kan-duo-milestone');
     if (lessonEl) {
       var lessonIdx = lessonEl.getAttribute('data-lesson-idx');
       if (lessonIdx !== null && lessonIdx !== undefined) {
@@ -30428,6 +30526,17 @@ unitPlaySay: function(arg) {
       return;
     }
 
+    // ۴.۵ دکمه بستن صفحه زنجیره و عملکرد ماهانه (✕)
+    var wkBackBtn = e.target.closest('.wk-top__btn[data-act="back"]');
+    if (wkBackBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (w.App && typeof w.App.go === 'function') {
+        w.App.go('home');
+      }
+      return;
+    }
+
     // بررسی کلیک روی بنر ارتقا به پرو
     var proBanner = e.target.closest('.kan-pro-roadmap-banner, [data-act="openProPaywall"]');
     if (proBanner) {
@@ -30443,6 +30552,45 @@ unitPlaySay: function(arg) {
       e.preventDefault();
       e.stopPropagation();
       w.kanOpenLevelPicker();
+      return;
+    }
+
+    // ۵.۵ تغییر تم روز / شب
+    var themeToggleBtn = e.target.closest('[data-act="toggleDuoTheme"]');
+    if (themeToggleBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var nextVal = document.documentElement.getAttribute('data-duo-theme') === '1' ? '0' : '1';
+      document.documentElement.setAttribute('data-duo-theme', nextVal);
+      try { localStorage.setItem('chinifa_duo_theme', nextVal); } catch (_) {}
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', nextVal === '1' ? '#131F24' : '#0FA968');
+      themeToggleBtn.textContent = nextVal === '1' ? '☀️' : '🌙';
+      return;
+    }
+
+    // ۵.۶ باز کردن بخش معرفی کتاب و شخصیت‌ها
+    var introBtn = e.target.closest('[data-act="openCourseIntro"]');
+    if (introBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (w.CourseIntro && typeof w.CourseIntro.open === 'function') {
+        w.CourseIntro.open({ afterLesson: false });
+      }
+      return;
+    }
+
+    // ۵.۵ تغییر تم روشن/تیره (تستی و قابل بازگشت)
+    var themeBtn = e.target.closest('[data-act="toggleDuoTheme"]');
+    if (themeBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var nextVal = document.documentElement.getAttribute('data-duo-theme') === '1' ? '0' : '1';
+      document.documentElement.setAttribute('data-duo-theme', nextVal);
+      try { localStorage.setItem('chinifa_duo_theme', nextVal); } catch (_) {}
+      var metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', nextVal === '1' ? '#131F24' : '#0FA968');
+      themeBtn.textContent = nextVal === '1' ? '☀️ روشن' : '🌙 تیره';
       return;
     }
 
