@@ -4,7 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>درس ۱ · مسیر یادگیری</title>
+<script src="native-bridge.js"></script>
 <script>try{var _dt=localStorage.getItem('chinifa_duo_theme');document.documentElement.setAttribute('data-duo-theme',(_dt==='1')?'1':'0');}catch(e){}</script>
+<script>
+(function(){
+  try {
+    var root = document.documentElement;
+    var isCap = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+    if (isCap) {
+      root.classList.add('is-native-android');
+      if (Capacitor.Plugins && Capacitor.Plugins.SystemBars) {
+        var dark = root.getAttribute('data-duo-theme') === '1';
+        Capacitor.Plugins.SystemBars.setStyle({ style: dark ? 'DARK' : 'LIGHT' }).catch(function(){});
+      }
+    }
+  } catch(e){}
+})();
+</script>
 <style>
 @font-face {
   font-family: 'Vazirmatn';
@@ -13,6 +29,8 @@
   font-display: swap;
 }
 :root {
+  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
   --bg: #F5F8F6;
   --surface: #FFFFFF;
   --ink: #0F172A;
@@ -341,9 +359,13 @@ html[data-duo-theme="0"] .dl-legend {
   border-color: var(--duo-blue); color: var(--duo-blue); background: rgba(73, 192, 248, 0.12);
 }
 
+html.is-native-android {
+  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 32px));
+  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 44px));
+}
 .lp-header {
   max-width: 520px; width: 100%; margin: 0 auto;
-  padding: 14px 16px 10px; display: flex; align-items: center; gap: 10px;
+  padding: calc(14px + var(--sat)) 16px 10px; display: flex; align-items: center; gap: 10px;
 }
 .lp-track { flex: 1; height: 12px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
 .lp-fill { height: 100%; width: 0%; background: var(--emerald); border-radius: 999px; transition: width 0.3s ease; }
@@ -357,7 +379,7 @@ html[data-duo-theme="0"] .dl-legend {
 
 .lp-body {
   flex: 1; max-width: 440px; width: 100%; margin: 0 auto;
-  padding: 14px 20px 144px;
+  padding: 14px 20px calc(150px + var(--sab));
 }
 .lp-kicker { font-size: 12px; font-weight: 800; color: var(--emerald-dark); margin-bottom: 6px; }
 .lp-heading { font-size: 18px; font-weight: 900; margin: 0 0 16px; color: var(--ink); }
@@ -735,7 +757,7 @@ html[data-duo-theme="0"] .q-zh-pill { background: #EFF6FF; border-color: #BFDBFE
 .lp-dock {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
   background: var(--surface); border-top: 1px solid var(--border);
-  padding: 14px 18px 20px;
+  padding: 14px 18px calc(20px + var(--sab));
 }
 .is-duo-dark .lp-dock {
   background: var(--duo-bg); border-top-color: var(--duo-border);
@@ -1111,16 +1133,76 @@ html[data-duo-theme="0"] .q-zh-pill { background: #EFF6FF; border-color: #BFDBFE
     });
     return out.join(' ').replace(/\s+([,!?.])/g, '$1').trim();
   }
+  var _ttsAudio = null;
   function speakZh(text, onEnd) {
+    var t = String(text || '').trim();
+    if (!t) { if (onEnd) onEnd(); return; }
+    var doneCalled = false;
+    function finish() {
+      if (doneCalled) return;
+      doneCalled = true;
+      if (onEnd) onEnd();
+    }
     try {
-      if (!window.speechSynthesis) { if (onEnd) onEnd(); return; }
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'zh-CN';
-      u.rate = 0.85;
-      if (onEnd) u.onend = onEnd;
-      window.speechSynthesis.speak(u);
-    } catch (e) { if (onEnd) onEnd(); }
+      if (_ttsAudio) { _ttsAudio.pause(); _ttsAudio = null; }
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    } catch (_) {}
+
+    function trySpeechSynth(fallbackToApi) {
+      try {
+        if (!window.speechSynthesis) {
+          if (fallbackToApi) playApiTts(0); else finish();
+          return;
+        }
+        var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        var zhVoice = voices.filter(function(v) {
+          return v.lang && (v.lang.toLowerCase() === 'zh-cn' || v.lang.toLowerCase().indexOf('zh') === 0);
+        })[0];
+        var isCap = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+        if (fallbackToApi && (isCap || !zhVoice)) {
+          playApiTts(0);
+          return;
+        }
+        var u = new SpeechSynthesisUtterance(t);
+        u.lang = 'zh-CN';
+        u.rate = 0.85;
+        if (zhVoice) u.voice = zhVoice;
+        u.onend = finish;
+        u.onerror = function() { if (fallbackToApi) playApiTts(0); else finish(); };
+        window.speechSynthesis.speak(u);
+        setTimeout(finish, 4500);
+      } catch (e) {
+        if (fallbackToApi) playApiTts(0); else finish();
+      }
+    }
+
+    function playApiTts(idx) {
+      var bases = ['https://www.chinifarsi.ir', 'https://chinifa.vercel.app'];
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+          // On local devserver without /api/tts, use remote or speechSynthesis
+        } else {
+          bases.unshift(location.origin);
+        }
+      }
+      if (idx >= bases.length) {
+        trySpeechSynth(false);
+        return;
+      }
+      var url = bases[idx] + '/api/tts?text=' + encodeURIComponent(t) + '&speed=0.9';
+      try {
+        var a = new Audio(url);
+        _ttsAudio = a;
+        a.onended = finish;
+        a.onerror = function() { playApiTts(idx + 1); };
+        var p = a.play();
+        if (p && p.catch) p.catch(function() { playApiTts(idx + 1); });
+      } catch (_) {
+        playApiTts(idx + 1);
+      }
+    }
+
+    trySpeechSynth(true);
   }
   function playHappyFanfare() {
     try {
