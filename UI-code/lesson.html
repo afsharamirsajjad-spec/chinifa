@@ -29,8 +29,8 @@
   font-display: swap;
 }
 :root {
-  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
-  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 28px));
+  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 48px));
   --bg: #F5F8F6;
   --surface: #FFFFFF;
   --ink: #0F172A;
@@ -85,8 +85,10 @@ html[data-duo-theme="0"] {
 }
 html[data-duo-theme="0"] body,
 html[data-duo-theme="0"] #pathView,
-html[data-duo-theme="0"] .lesson-page {
-  background: #F8FAFC !important;
+html[data-duo-theme="0"] #lessonView,
+html[data-duo-theme="0"] .lesson-page,
+html[data-duo-theme="0"] .lp-body {
+  background: #FFFFFF !important;
   color: #0F172A !important;
 }
 html[data-duo-theme="0"] .topbar {
@@ -106,7 +108,7 @@ html[data-duo-theme="0"] .tone-title {
 }
 html[data-duo-theme="0"] .lp-track { background: #E2E8F0 !important; }
 html[data-duo-theme="0"] .lp-dock {
-  background: rgba(255, 255, 255, 0.96) !important;
+  background: #FFFFFF !important;
   border-top: 1.5px solid #E2E8F0 !important;
 }
 html[data-duo-theme="0"] .lp-dock.is-ok { background: #ECFDF5 !important; border-top-color: #A7F3D0 !important; }
@@ -725,10 +727,10 @@ html[data-duo-theme="0"] .q-zh-pill { background: #EFF6FF; border-color: #BFDBFE
 }
 
 .order-layout {
-  min-height: calc(100vh - 235px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 28px;
+  padding-bottom: 28px;
 }
 .order-line-stage {
   min-height: 76px;
@@ -757,7 +759,7 @@ html[data-duo-theme="0"] .q-zh-pill { background: #EFF6FF; border-color: #BFDBFE
 .lp-dock {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
   background: var(--surface); border-top: 1px solid var(--border);
-  padding: 14px 18px calc(20px + var(--sab));
+  padding: 14px 18px calc(24px + var(--sab));
 }
 .is-duo-dark .lp-dock {
   background: var(--duo-bg); border-top-color: var(--duo-border);
@@ -1511,6 +1513,38 @@ html[data-duo-theme="0"] #celExitRoundBtn {
   }
 
   function buildRoundsForNode(node) {
+    if (window.__DUO_SPEAK_MODE) {
+      var spWords = [], spSents = [], spSeen = {};
+      (DATA && DATA.nodes || []).forEach(function(n) {
+        if (n.type === 'vocab') {
+          (n.words || []).forEach(function(w) {
+            if (w.zh && !spSeen[w.zh]) {
+              spSeen[w.zh] = 1;
+              spWords.push({ zh: w.zh, pinyin: w.pinyin || getPinyinForText(w.zh), fa: w.fa || '' });
+            }
+          });
+        } else if (n.type === 'dialogue') {
+          (n.lines || []).forEach(function(ln) {
+            if (ln.zh && !spSeen[ln.zh]) {
+              spSeen[ln.zh] = 1;
+              spSents.push({ zh: ln.zh, pinyin: ln.pinyin || getPinyinForText(ln.zh), fa: ln.fa || '' });
+            }
+          });
+        }
+      });
+      var spPool = [];
+      var wSl = spWords.slice(0, 6), sSl = spSents.slice(0, 4);
+      for (var si = 0; si < Math.max(wSl.length, sSl.length); si++) {
+        if (si < wSl.length) spPool.push(wSl[si]);
+        if (si < sSl.length) spPool.push(sSl[si]);
+      }
+      if (!spPool.length) spPool.push({ zh: '你好', pinyin: 'nǐ hǎo', fa: 'سلام' });
+      return [{
+        label: 'تمرین تلفظ',
+        isDuoDark: true,
+        steps: spPool.map(function(w) { return { kind: 'duo_speak', word: w }; })
+      }];
+    }
     var rounds = [];
     if (node.type === 'vocab') {
       var words = node.words || [];
@@ -1717,7 +1751,7 @@ html[data-duo-theme="0"] #celExitRoundBtn {
     try { savedR = parseInt(localStorage.getItem('chinifa_duo_rounds_L' + (DATA.lesson_no || 1) + '_N' + nodeIdx) || '0', 10) || 0; } catch(_) {}
     var doneR = Math.max(nodeRoundsDone[node.node_id] || 0, savedR);
     nodeRoundsDone[node.node_id] = doneR;
-    var roundIdx = doneR < rounds.length ? doneR : 0;
+    var roundIdx = window.__DUO_SPEAK_MODE ? 0 : (doneR < rounds.length ? doneR : 0);
     var round = rounds[roundIdx];
     var steps = round.steps;
     var stepIdx = 0;
@@ -1848,6 +1882,10 @@ html[data-duo-theme="0"] #celExitRoundBtn {
         } else {
           dock.innerHTML = '<div class="lp-dock-inner"><button class="cta-btn cel-cta" id="celDoneBtn">دریافت امتیاز و ادامه</button></div>';
           document.getElementById('celDoneBtn').onclick = function() {
+            if (window.__DUO_DIRECT_MODE || window.__DUO_SPEAK_MODE) {
+              window.location.href = 'index.html';
+              return;
+            }
             switchView('path');
             renderPath();
           };
@@ -2951,7 +2989,12 @@ html[data-duo-theme="0"] #celExitRoundBtn {
             b.onclick = function() { pickedOrd.splice(Number(b.getAttribute('data-rm')), 1); drawOrd(); };
           });
           poolBox.querySelectorAll('[data-add]').forEach(function(b) {
-            b.onclick = function() { pickedOrd.push(Number(b.getAttribute('data-add'))); drawOrd(); };
+            b.onclick = function() {
+              var pi = Number(b.getAttribute('data-add'));
+              if (ex.parts && ex.parts[pi]) speakZh(ex.parts[pi]);
+              pickedOrd.push(pi);
+              drawOrd();
+            };
           });
           var cb = document.getElementById('checkOrdBtn');
           if (cb) cb.disabled = pickedOrd.length !== ex.parts.length;
@@ -3007,45 +3050,6 @@ html[data-duo-theme="0"] #celExitRoundBtn {
     });
   }
 
-  function startSpeakDrill() {
-    var words = [];
-    var sents = [];
-    var seen = {};
-    (DATA && DATA.nodes || []).forEach(function(n) {
-      if (n.type === 'vocab') {
-        (n.words || []).forEach(function(w) {
-          if (w.zh && !seen[w.zh]) {
-            seen[w.zh] = 1;
-            words.push({ zh: w.zh, pinyin: w.pinyin || getPinyinForText(w.zh), fa: w.fa || '' });
-          }
-        });
-      } else if (n.type === 'dialogue') {
-        (n.lines || []).forEach(function(ln) {
-          if (ln.zh && !seen[ln.zh]) {
-            seen[ln.zh] = 1;
-            sents.push({ zh: ln.zh, pinyin: ln.pinyin || getPinyinForText(ln.zh), fa: ln.fa || '' });
-          }
-        });
-      }
-    });
-    var pool = [];
-    var wSlice = words.slice(0, 6);
-    var sSlice = sents.slice(0, 4);
-    for (var i = 0; i < Math.max(wSlice.length, sSlice.length); i++) {
-      if (i < wSlice.length) pool.push(wSlice[i]);
-      if (i < sSlice.length) pool.push(sSlice[i]);
-    }
-    if (!pool.length) pool.push({ zh: '你好', pinyin: 'nǐ hǎo', fa: 'سلام' });
-    activeNodeIdx = 0;
-    steps = pool.map(function(w) { return { kind: 'duo_speak', word: w }; });
-    stepIdx = 0;
-    roundTotal = steps.length;
-    roundCorrect = 0;
-    roundStartTime = Date.now();
-    showView('lessonView');
-    renderStep();
-  }
-
   function loadLessonByFile(fileUrl) {
     fetch(fileUrl)
       .then(function(r) { return r.json(); })
@@ -3056,9 +3060,7 @@ html[data-duo-theme="0"] #celExitRoundBtn {
         var subEl = document.getElementById('topLessonSub');
         if (titleEl) titleEl.textContent = 'درس ' + faNum(json.lesson_no || 1) + ' · ' + (json.title_fa || '');
         if (subEl) subEl.textContent = window.__DUO_SPEAK_MODE ? 'تمرین تلفظ لغات و جملات' : ('مسیر یادگیری ' + (json.level || 'HSK1'));
-        if (window.__DUO_SPEAK_MODE) {
-          startSpeakDrill();
-        } else if (window.__DUO_DIRECT_MODE) {
+        if (window.__DUO_DIRECT_MODE || window.__DUO_SPEAK_MODE) {
           startNodeRound(window.__DUO_DIRECT_NODE || 0);
         } else {
           renderPath();

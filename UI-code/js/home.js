@@ -435,23 +435,20 @@
       if (duoXp > curXp) curXp = duoXp;
     } catch(_) {}
     h += '  <div class="kan-home-top-bar">';
-    h += '    <div class="kan-chip-cluster">';
-    h += '      <button class="kan-chip-btn kan-chip-streak" data-act="go" data-arg=\'{"s":"week"}\' type="button" aria-label="عملکرد ماهانه">';
-    h += '        <img src="' + BASE + 'icon_flame_3d.webp" class="kan-chip-icon" alt="Streak" style="width:20px;height:20px;margin-left:4px;">';
-    h += '        <span>زنجیره</span>';
-    h += '        <span class="kan-streak-badge">' + (w.toFaDigits ? w.toFaDigits(curStreak) : curStreak) + '</span>';
-    h += '      </button>';
-    h += '      <button class="kan-chip-btn kan-chip-xp" data-act="go" data-arg=\'{"s":"week"}\' type="button" aria-label="امتیاز XP" style="margin-right:6px;">';
-    h += '        <span style="font-size:15px;margin-left:3px;">⚡</span>';
-    h += '        <span class="kan-xp-badge" dir="ltr">' + (w.toFaDigits ? w.toFaDigits(curXp) : curXp) + '</span>';
-    h += '      </button>';
-    h += '    </div>';
+    h += '    <button class="kan-chip-btn kan-chip-streak" data-act="go" data-arg=\'{"s":"week"}\' type="button" aria-label="عملکرد ماهانه">';
+    h += '      <img src="' + BASE + 'icon_flame_3d.webp" class="kan-chip-icon" alt="Streak" style="width:20px;height:20px;margin-left:4px;">';
+    h += '      <span>زنجیره</span>';
+    h += '      <span class="kan-streak-badge">' + (w.toFaDigits ? w.toFaDigits(curStreak) : curStreak) + '</span>';
+    h += '    </button>';
+    h += '    <button class="kan-chip-btn kan-chip-xp" data-act="go" data-arg=\'{"s":"week"}\' type="button" aria-label="امتیاز XP" style="margin:0 auto;">';
+    h += '      <img src="' + BASE + 'me/coin.webp" class="kan-chip-icon" alt="XP" style="width:20px;height:20px;margin-left:4px;">';
+    h += '      <span style="font-weight:800;">XP</span>';
+    h += '      <span class="kan-xp-badge" dir="ltr">' + (w.toFaDigits ? w.toFaDigits(curXp) : curXp) + '</span>';
+    h += '    </button>';
     var curCourse = getCurrentCourse();
     var courseLabel = curCourse === 'hsk5' ? 'HSK 5' : (curCourse === 'hsk4' ? 'HSK 4' : (curCourse === 'hsk3' ? 'HSK 3' : (curCourse === 'hsk2' ? 'HSK 2' : 'HSK 1')));
-    var courseBadge = curCourse === 'hsk5' ? '伍' : (curCourse === 'hsk4' ? '肆' : (curCourse === 'hsk3' ? '叁' : (curCourse === 'hsk2' ? '贰' : '汉')));
     h += '    <button class="kan-chip-btn kan-level-chip" data-act="openLevelPicker" type="button" aria-label="انتخاب سطح">';
     h += '      <span>' + courseLabel + '</span>';
-    h += '      <span class="kan-level-badge">' + courseBadge + '</span>';
     h += '    </button>';
     var isDarkTheme = document.documentElement.getAttribute('data-duo-theme') === '1';
     h += '    <button class="kan-chip-btn kan-theme-toggle-btn" data-act="toggleDuoTheme" type="button" aria-label="تغییر تم شب و روز" style="padding:0 10px;min-width:34px;justify-content:center;">' + (isDarkTheme ? '☀️' : '🌙') + '</button>';
@@ -928,7 +925,7 @@
 
     var websiteUrl = (typeof location !== 'undefined' && /^https?:/i.test(location.protocol) && location.hostname && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1')
       ? (location.origin + "/#pricing")
-      : "https://chinifa.vercel.app/#pricing";
+      : "https://www.chinifarsi.ir/#pricing";
     try {
       if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) {
         window.open(websiteUrl, "_system");

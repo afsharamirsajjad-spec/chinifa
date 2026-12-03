@@ -14880,6 +14880,45 @@ html[dir="rtl"] .ws-lbl {
   text-align: right !important;
 }
 
+/* اصلاح تراز مرکزی کاشی‌های هانزی/خطوط در مبانی و جلوگیری از چپکی شدن جملات چینی */
+html[dir="rtl"] .tl-crow .tl-tile,
+html[dir="rtl"] .bc-row .tl-tile,
+html[dir="rtl"] .bc-step .bc-step__g {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  font-family: var(--f-han) !important;
+  font-size: 20px !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+html[dir="rtl"] .tl-sbox .st-chip {
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+html[dir="rtl"] .nm-ex__z,
+html[dir="rtl"] .nm-ex__z .han,
+html[dir="rtl"] .mw-cd__zh,
+html[dir="rtl"] .mw-ex,
+html[dir="rtl"] .bc-step__t .han,
+html[dir="rtl"] .tl-crow__txt .han,
+html[dir="rtl"] .tl-scard b,
+html[dir="rtl"] .gp-tell .han,
+html[dir="rtl"] .pc-ex,
+html[dir="rtl"] .pc-cmp__row .han {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
 
 /* === css/home.css === */
 /* ============================================================
