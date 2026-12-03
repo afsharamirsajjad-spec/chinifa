@@ -1153,8 +1153,21 @@ html[data-duo-theme="0"] #celExitRoundBtn {
   }
   var _ttsAudio = null;
   var _ttsTimer = null;
+  var _speakSeq = 0;
   var _sylIndex = null;
   var _sylLoading = null;
+  var _speechIndex = null;
+  var _speechLoading = null;
+  function ensureSpeechIndex() {
+    if (_speechIndex) return Promise.resolve(_speechIndex);
+    if (_speechLoading) return _speechLoading;
+    _speechLoading = fetch('content/speech/index.json')
+      .then(function(r) { return r.ok ? r.json() : {}; })
+      .then(function(d) { _speechIndex = d || {}; return _speechIndex; })
+      .catch(function() { _speechIndex = {}; return _speechIndex; });
+    return _speechLoading;
+  }
+  ensureSpeechIndex();
   function ensureSyllables() {
     if (_sylIndex) return Promise.resolve(_sylIndex);
     if (_sylLoading) return _sylLoading;
@@ -1190,6 +1203,7 @@ html[data-duo-theme="0"] #celExitRoundBtn {
   function speakZh(text, onEnd) {
     var t = String(text || '').trim();
     if (!t) { if (onEnd) onEnd(); return; }
+    var seq = ++_speakSeq;
     var doneCalled = false;
     function finish() {
       if (doneCalled) return;
@@ -1203,6 +1217,7 @@ html[data-duo-theme="0"] #celExitRoundBtn {
     } catch (_) {}
 
     function playCodes(codes, pos) {
+      if (seq !== _speakSeq) return;
       if (pos >= codes.length) { finish(); return; }
       try {
         var a = new Audio('content/syllables/' + codes[pos] + '.mp3');
@@ -1212,7 +1227,7 @@ html[data-duo-theme="0"] #celExitRoundBtn {
           if (moved) return;
           moved = true;
           if (_ttsTimer) { clearTimeout(_ttsTimer); _ttsTimer = null; }
-          if (_ttsAudio !== a) return;
+          if (_ttsAudio !== a || seq !== _speakSeq) return;
           playCodes(codes, pos + 1);
         }
         a.onended = next;
@@ -1225,9 +1240,18 @@ html[data-duo-theme="0"] #celExitRoundBtn {
       }
     }
 
+    var cleanText = t
+      .replace(/^[A-Za-z0-9_]+[:：]\s*/, '')
+      .replace(/\s*[（(][^)）]*[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü\s'’\-]+[^)）]*[)）]/g, '')
+      .replace(/\s+[A-Za-z][:：]\s*/g, '，')
+      .trim();
+    var noPunct = cleanText.replace(/[。．.！!？?，,]+$/, '').trim();
+
     function playOfflineSyllables() {
-      var py = isZhText(t) ? getPinyinForText(t) : t;
+      if (seq !== _speakSeq) return;
+      var py = isZhText(cleanText) ? getPinyinForText(cleanText) : cleanText;
       ensureSyllables().then(function(idx) {
+        if (seq !== _speakSeq) return;
         var codes = segmentPinyinToCodes(py, idx);
         if (codes.length) {
           playCodes(codes, 0);
@@ -1238,12 +1262,13 @@ html[data-duo-theme="0"] #celExitRoundBtn {
     }
 
     function trySpeechSynthFallback(allowOfflineFallback) {
+      if (seq !== _speakSeq) return;
       try {
         if (!window.speechSynthesis) {
           if (allowOfflineFallback) playOfflineSyllables(); else finish();
           return;
         }
-        var u = new SpeechSynthesisUtterance(t);
+        var u = new SpeechSynthesisUtterance(cleanText || t);
         u.lang = 'zh-CN';
         u.rate = 0.88;
         u.onend = finish;
@@ -1258,8 +1283,8 @@ html[data-duo-theme="0"] #celExitRoundBtn {
     }
 
     function playGoogleTts() {
-      var cleanT = t.replace(/^[A-Za-z0-9_]+[:：]\s*/, '').trim();
-      var gUrl = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob&q=' + encodeURIComponent(cleanT);
+      if (seq !== _speakSeq) return;
+      var gUrl = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob&q=' + encodeURIComponent(cleanText || t);
       try {
         var a = new Audio(gUrl);
         _ttsAudio = a;
@@ -1268,7 +1293,7 @@ html[data-duo-theme="0"] #celExitRoundBtn {
           if (failed) return;
           failed = true;
           if (_ttsTimer) { clearTimeout(_ttsTimer); _ttsTimer = null; }
-          if (_ttsAudio !== a) return;
+          if (_ttsAudio !== a || seq !== _speakSeq) return;
           playOfflineSyllables();
         }
         a.onended = function() {
@@ -1284,23 +1309,56 @@ html[data-duo-theme="0"] #celExitRoundBtn {
       }
     }
 
-    var cleanText = t.replace(/^[A-Za-z0-9_]+[:：]\s*/, '').trim();
-    var isSentence = isZhText(cleanText) && (cleanText.length >= 2 || /[\s,。？！，?!]/.test(cleanText));
-    var isCap = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
-    var voices = (window.speechSynthesis && window.speechSynthesis.getVoices) ? window.speechSynthesis.getVoices() : [];
-    var hasZhVoice = voices.some(function(v) {
-      return v.lang && (v.lang.toLowerCase() === 'zh-cn' || v.lang.toLowerCase().indexOf('zh') === 0);
-    });
+    function fallbackAfterSpeechMiss() {
+      if (seq !== _speakSeq) return;
+      var isSentence = isZhText(cleanText) && (cleanText.length >= 2 || /[\s,。？！，?!]/.test(cleanText));
+      var isCap = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+      var voices = (window.speechSynthesis && window.speechSynthesis.getVoices) ? window.speechSynthesis.getVoices() : [];
+      var hasZhVoice = voices.some(function(v) {
+        return v.lang && (v.lang.toLowerCase() === 'zh-cn' || v.lang.toLowerCase().indexOf('zh') === 0);
+      });
 
-    if (isSentence) {
-      if (hasZhVoice && !isCap) {
-        trySpeechSynthFallback(true);
+      if (isSentence) {
+        if (hasZhVoice && !isCap) {
+          trySpeechSynthFallback(true);
+        } else {
+          playGoogleTts();
+        }
       } else {
-        playGoogleTts();
+        playOfflineSyllables();
       }
-    } else {
-      playOfflineSyllables();
     }
+
+    ensureSpeechIndex().then(function(spIdx) {
+      if (seq !== _speakSeq) return;
+      var code = spIdx && (spIdx[cleanText] || spIdx[noPunct] || spIdx[t]);
+      if (code) {
+        try {
+          var a = new Audio('content/speech/' + code + '.mp3');
+          _ttsAudio = a;
+          var failed = false;
+          function onClipFail() {
+            if (failed) return;
+            failed = true;
+            if (_ttsTimer) { clearTimeout(_ttsTimer); _ttsTimer = null; }
+            if (_ttsAudio !== a || seq !== _speakSeq) return;
+            fallbackAfterSpeechMiss();
+          }
+          a.onended = function() {
+            if (_ttsTimer) { clearTimeout(_ttsTimer); _ttsTimer = null; }
+            finish();
+          };
+          a.onerror = onClipFail;
+          _ttsTimer = setTimeout(function() {
+            if (_ttsAudio === a && seq === _speakSeq) finish();
+          }, 12000);
+          var p = a.play();
+          if (p && p.catch) p.catch(onClipFail);
+          return;
+        } catch (_) {}
+      }
+      fallbackAfterSpeechMiss();
+    });
   }
   function playHappyFanfare() {
     try {
