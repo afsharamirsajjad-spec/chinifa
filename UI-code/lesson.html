@@ -3007,6 +3007,45 @@ html[data-duo-theme="0"] #celExitRoundBtn {
     });
   }
 
+  function startSpeakDrill() {
+    var words = [];
+    var sents = [];
+    var seen = {};
+    (DATA && DATA.nodes || []).forEach(function(n) {
+      if (n.type === 'vocab') {
+        (n.words || []).forEach(function(w) {
+          if (w.zh && !seen[w.zh]) {
+            seen[w.zh] = 1;
+            words.push({ zh: w.zh, pinyin: w.pinyin || getPinyinForText(w.zh), fa: w.fa || '' });
+          }
+        });
+      } else if (n.type === 'dialogue') {
+        (n.lines || []).forEach(function(ln) {
+          if (ln.zh && !seen[ln.zh]) {
+            seen[ln.zh] = 1;
+            sents.push({ zh: ln.zh, pinyin: ln.pinyin || getPinyinForText(ln.zh), fa: ln.fa || '' });
+          }
+        });
+      }
+    });
+    var pool = [];
+    var wSlice = words.slice(0, 6);
+    var sSlice = sents.slice(0, 4);
+    for (var i = 0; i < Math.max(wSlice.length, sSlice.length); i++) {
+      if (i < wSlice.length) pool.push(wSlice[i]);
+      if (i < sSlice.length) pool.push(sSlice[i]);
+    }
+    if (!pool.length) pool.push({ zh: '你好', pinyin: 'nǐ hǎo', fa: 'سلام' });
+    activeNodeIdx = 0;
+    steps = pool.map(function(w) { return { kind: 'duo_speak', word: w }; });
+    stepIdx = 0;
+    roundTotal = steps.length;
+    roundCorrect = 0;
+    roundStartTime = Date.now();
+    showView('lessonView');
+    renderStep();
+  }
+
   function loadLessonByFile(fileUrl) {
     fetch(fileUrl)
       .then(function(r) { return r.json(); })
@@ -3016,8 +3055,10 @@ html[data-duo-theme="0"] #celExitRoundBtn {
         var titleEl = document.getElementById('topLessonTitle');
         var subEl = document.getElementById('topLessonSub');
         if (titleEl) titleEl.textContent = 'درس ' + faNum(json.lesson_no || 1) + ' · ' + (json.title_fa || '');
-        if (subEl) subEl.textContent = 'مسیر یادگیری ' + (json.level || 'HSK1');
-        if (window.__DUO_DIRECT_MODE) {
+        if (subEl) subEl.textContent = window.__DUO_SPEAK_MODE ? 'تمرین تلفظ لغات و جملات' : ('مسیر یادگیری ' + (json.level || 'HSK1'));
+        if (window.__DUO_SPEAK_MODE) {
+          startSpeakDrill();
+        } else if (window.__DUO_DIRECT_MODE) {
           startNodeRound(window.__DUO_DIRECT_NODE || 0);
         } else {
           renderPath();
@@ -3026,6 +3067,7 @@ html[data-duo-theme="0"] #celExitRoundBtn {
   }
 
   var _initParams = new URLSearchParams(window.location.search);
+  window.__DUO_SPEAK_MODE = _initParams.get('mode') === 'speak';
   window.__DUO_DIRECT_MODE = _initParams.get('direct') === '1';
   window.__DUO_PREV_MODE = _initParams.get('prev') === '1';
   window.__DUO_DIRECT_NODE = Number(_initParams.get('node') || 0);
