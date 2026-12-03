@@ -156,8 +156,29 @@
     afterLesson: true
   };
 
+  var _ciAudio = null;
+  var _ciSpeechIdx = null;
+  var _ciSpeechLoading = null;
+  var _ciSeq = 0;
+
+  function ensureCiSpeech() {
+    if (_ciSpeechIdx) return Promise.resolve(_ciSpeechIdx);
+    if (_ciSpeechLoading) return _ciSpeechLoading;
+    _ciSpeechLoading = fetch(ASSET("content/speech/index.json"))
+      .then(function(r) { return r.ok ? r.json() : {}; })
+      .then(function(d) { _ciSpeechIdx = d || {}; return _ciSpeechIdx; })
+      .catch(function() { _ciSpeechIdx = {}; return _ciSpeechIdx; });
+    return _ciSpeechLoading;
+  }
+  ensureCiSpeech();
+
   function stopSpeech() {
+    _ciSeq++;
     state.aiSpeakingIdx = -1;
+    if (_ciAudio) {
+      try { _ciAudio.pause(); _ciAudio.currentTime = 0; } catch (e) {}
+      _ciAudio = null;
+    }
     if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
       try { window.speechSynthesis.cancel(); } catch (e) {}
     }
@@ -167,6 +188,7 @@
   function speakZh(text, idx, autoNext) {
     stopSpeech();
     if (!text) return;
+    var seq = _ciSeq;
     if (typeof idx === "number") {
       state.aiSpeakingIdx = idx;
       if (window.App && App.rerender) App.rerender();
@@ -175,34 +197,42 @@
         if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" });
       });
     }
-    if (window.speechSynthesis) {
-      try {
-        var ut = new SpeechSynthesisUtterance(String(text));
-        ut.lang = "zh-CN";
-        ut.rate = 0.95;
-        var voices = window.speechSynthesis.getVoices() || [];
-        var zhV = voices.filter(function(v) {
-          return v.lang && (v.lang.toLowerCase() === "zh-cn" || v.lang.toLowerCase().indexOf("zh") === 0);
-        })[0] || null;
-        if (zhV) ut.voice = zhV;
-        ut.onend = function() {
-          if (state.aiSpeakingIdx === idx) {
-            if (autoNext && state.step === 2 && idx < AI_LINES.length - 1) {
-              state.aiActiveIdx = idx + 1;
-              speakZh(AI_LINES[idx + 1].zh, idx + 1, true);
-            } else {
-              state.aiSpeakingIdx = -1;
-              if (window.App && App.rerender) App.rerender();
-            }
-          }
-        };
-        window.speechSynthesis.speak(ut);
-        return;
-      } catch (e) {}
+
+    function onDone() {
+      if (seq !== _ciSeq) return;
+      if (state.aiSpeakingIdx === idx) {
+        if (autoNext && state.step === 2 && idx < AI_LINES.length - 1) {
+          state.aiActiveIdx = idx + 1;
+          speakZh(AI_LINES[idx + 1].zh, idx + 1, true);
+        } else {
+          state.aiSpeakingIdx = -1;
+          if (window.App && App.rerender) App.rerender();
+        }
+      }
     }
-    if (window.Audio2 && Audio2.speak) {
-      Audio2.speak(text, { lang: "zh-CN" });
-    }
+
+    ensureCiSpeech().then(function(sp) {
+      if (seq !== _ciSeq) return;
+      var t = String(text).trim();
+      var noP = t.replace(/[。．.！!？?，,]+$/, "").trim();
+      var code = sp && (sp[t] || sp[noP]);
+      if (code) {
+        try {
+          var a = new Audio(ASSET("content/speech/" + code + ".mp3"));
+          _ciAudio = a;
+          a.onended = onDone;
+          a.onerror = function() {
+            if (seq === _ciSeq && window.Audio2 && Audio2.speak) Audio2.speak(text, { lang: "zh-CN" });
+          };
+          var p = a.play();
+          if (p && p.catch) p.catch(function() {});
+          return;
+        } catch (e) {}
+      }
+      if (window.Audio2 && Audio2.speak) {
+        Audio2.speak(text, { lang: "zh-CN" });
+      }
+    });
   }
 
   function renderPage1() {

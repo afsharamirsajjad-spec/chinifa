@@ -15436,6 +15436,22 @@ html[dir="rtl"] .ws-lbl {
   font-weight: 800;
 }
 
+.kan-xp-badge {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  color: #fff;
+  font-size: 11px;
+  border-radius: 99px;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.32);
+}
+
 .kan-level-badge {
   background: #09976B;
   color: #fff;

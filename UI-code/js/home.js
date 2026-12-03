@@ -309,19 +309,6 @@
   ];
 
   function getCurrentCourse() {
-    try {
-      var st = window.Store && Store.state;
-      if (st && st.currentCourse && /^hsk[1-5]$/.test(st.currentCourse)) return st.currentCourse;
-      if (st && st.level) {
-        var m = /(\d)/.exec(String(st.level));
-        if (m) {
-          var lv = Math.min(5, Math.max(1, Number(m[1]) || 1));
-          return 'hsk' + lv;
-        }
-      }
-      var saved = localStorage.getItem('chinifa_current_course');
-      if (saved && /^hsk[1-5]$/.test(saved)) return saved;
-    } catch(e) {}
     return 'hsk1';
   }
 
@@ -456,7 +443,7 @@
     h += '      </button>';
     h += '      <button class="kan-chip-btn kan-chip-xp" data-act="go" data-arg=\'{"s":"week"}\' type="button" aria-label="امتیاز XP" style="margin-right:6px;">';
     h += '        <span style="font-size:15px;margin-left:3px;">⚡</span>';
-    h += '        <span class="kan-streak-badge" dir="ltr">' + (w.toFaDigits ? w.toFaDigits(curXp) : curXp) + '</span>';
+    h += '        <span class="kan-xp-badge" dir="ltr">' + (w.toFaDigits ? w.toFaDigits(curXp) : curXp) + '</span>';
     h += '      </button>';
     h += '    </div>';
     var curCourse = getCurrentCourse();
@@ -498,7 +485,7 @@
     var DUO_STAR_SVG = '<svg class="star-ico" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 
     var DUO_TITLE_META = {
-      1: { zh: '你好！', py: 'Nǐ hǎo!', fa: 'سلام، تشکر و خداحافظی' },
+      1: { zh: '你好！', py: 'Nǐ hǎo!', fa: 'سلام' },
       2: { zh: '我叫李文', py: 'Wǒ jiào Lǐ Wén', fa: 'اسم من لی ون است' },
       3: { zh: '我是中国人', py: 'Wǒ shì Zhōngguó rén', fa: 'من چینی هستم' },
       4: { zh: '我有两个孩子', py: 'Wǒ yǒu liǎng gè háizi', fa: 'من دو فرزند دارم' },
@@ -1103,60 +1090,60 @@
             (curCourse === 'hsk1' ? '<div class="kan-level-check-icon">✓</div>' : '<div class="kan-level-radio"></div>') +
           '</div>' +
 
-          '<div class="kan-level-card ' + (curCourse === 'hsk2' ? 'is-active' : '') + '" data-level="hsk2">' +
+          '<div class="kan-level-card is-locked" data-level="hsk2" style="opacity:0.65;cursor:not-allowed;">' +
             '<div class="kan-level-card-left">' +
               '<div class="kan-level-icon-badge kan-level-hsk2">HSK 2</div>' +
               '<div class="kan-level-card-info">' +
                 '<div class="kan-level-card-name-row">' +
                   '<span class="kan-level-card-name">سطح ۲: متوسط مقدماتی (HSK 2)</span>' +
-                  (!isPro ? '<span class="kan-level-tag-free" style="background:#FEF3C7;color:#B45309;">🔒 نیاز به PRO</span>' : '<span class="kan-level-tag-unlocked">👑 PRO فعال</span>') +
+                  '<span class="kan-level-tag-free" style="background:#F1F5F9;color:#64748B;">🔒 به‌زودی</span>' +
                 '</div>' +
                 '<div class="kan-level-card-sub">۱۵ درس · ۳۰۰ واژه · سفر، کار، احساسات و گرامر</div>' +
               '</div>' +
             '</div>' +
-            (curCourse === 'hsk2' ? '<div class="kan-level-check-icon">✓</div>' : '<div class="kan-level-radio"></div>') +
+            '<div class="kan-level-radio" style="opacity:0.4;">🔒</div>' +
           '</div>' +
 
-          '<div class="kan-level-card ' + (curCourse === 'hsk3' ? 'is-active' : '') + '" data-level="hsk3">' +
+          '<div class="kan-level-card is-locked" data-level="hsk3" style="opacity:0.65;cursor:not-allowed;">' +
             '<div class="kan-level-card-left">' +
               '<div class="kan-level-icon-badge kan-level-hsk3">HSK 3</div>' +
               '<div class="kan-level-card-info">' +
                 '<div class="kan-level-card-name-row">' +
                   '<span class="kan-level-card-name">سطح ۳: متوسط (HSK 3)</span>' +
-                  (!isPro ? '<span class="kan-level-tag-free" style="background:#FEF3C7;color:#B45309;">🔒 نیاز به PRO</span>' : '<span class="kan-level-tag-unlocked">👑 PRO فعال</span>') +
+                  '<span class="kan-level-tag-free" style="background:#F1F5F9;color:#64748B;">🔒 به‌زودی</span>' +
                 '</div>' +
                 '<div class="kan-level-card-sub">۱۵ درس · ۶۰۰ واژه · متون، گرامرهای پیشرفته و مکالمه</div>' +
               '</div>' +
             '</div>' +
-            (curCourse === 'hsk3' ? '<div class="kan-level-check-icon">✓</div>' : '<div class="kan-level-radio"></div>') +
+            '<div class="kan-level-radio" style="opacity:0.4;">🔒</div>' +
           '</div>' +
 
-          '<div class="kan-level-card ' + (curCourse === 'hsk4' ? 'is-active' : '') + '" data-level="hsk4">' +
+          '<div class="kan-level-card is-locked" data-level="hsk4" style="opacity:0.65;cursor:not-allowed;">' +
             '<div class="kan-level-card-left">' +
               '<div class="kan-level-icon-badge kan-level-hsk4">HSK 4</div>' +
               '<div class="kan-level-card-info">' +
                 '<div class="kan-level-card-name-row">' +
                   '<span class="kan-level-card-name">سطح ۴: پیشرفته و کاری (HSK 4)</span>' +
-                  (!isPro ? '<span class="kan-level-tag-free" style="background:#FEF3C7;color:#B45309;">🔒 نیاز به PRO</span>' : '<span class="kan-level-tag-unlocked">👑 PRO فعال</span>') +
+                  '<span class="kan-level-tag-free" style="background:#F1F5F9;color:#64748B;">🔒 به‌زودی</span>' +
                 '</div>' +
                 '<div class="kan-level-card-sub">۱۵ درس · ۶۰۰ واژه · جامعه، فناوری، مدیریت و آزمون HSK 4</div>' +
               '</div>' +
             '</div>' +
-            (curCourse === 'hsk4' ? '<div class="kan-level-check-icon">✓</div>' : '<div class="kan-level-radio"></div>') +
+            '<div class="kan-level-radio" style="opacity:0.4;">🔒</div>' +
           '</div>' +
 
-          '<div class="kan-level-card ' + (curCourse === 'hsk5' ? 'is-active' : '') + '" data-level="hsk5">' +
+          '<div class="kan-level-card is-locked" data-level="hsk5" style="opacity:0.65;cursor:not-allowed;">' +
             '<div class="kan-level-card-left">' +
               '<div class="kan-level-icon-badge kan-level-hsk5">HSK 5</div>' +
               '<div class="kan-level-card-info">' +
                 '<div class="kan-level-card-name-row">' +
                   '<span class="kan-level-card-name">سطح ۵: فوق‌پیشرفته و تخصصی (HSK 5)</span>' +
-                  (!isPro ? '<span class="kan-level-tag-free" style="background:#FEF3C7;color:#B45309;">🔒 نیاز به PRO</span>' : '<span class="kan-level-tag-unlocked">👑 PRO فعال</span>') +
+                  '<span class="kan-level-tag-free" style="background:#F1F5F9;color:#64748B;">🔒 به‌زودی</span>' +
                 '</div>' +
                 '<div class="kan-level-card-sub">۱۵ درس · ۱۳۰۰ واژه · تحلیل ادبی، بوم‌شناسی، تجارت و تسلط جامع</div>' +
               '</div>' +
             '</div>' +
-            (curCourse === 'hsk5' ? '<div class="kan-level-check-icon">✓</div>' : '<div class="kan-level-radio"></div>') +
+            '<div class="kan-level-radio" style="opacity:0.4;">🔒</div>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -1201,7 +1188,12 @@
   w.kanSelectCourseLevel = function(level) {
     var modal = document.getElementById('kanLevelModal');
     if (modal) modal.remove();
-    var lvlLabel = level === 'hsk5' ? 'HSK 5' : (level === 'hsk4' ? 'HSK 4' : (level === 'hsk3' ? 'HSK 3' : (level === 'hsk2' ? 'HSK 2' : 'HSK 1')));
+    if (level && level !== 'hsk1') {
+      if (w.UI && w.UI.toast) w.UI.toast('سطح‌های HSK 2 تا HSK 5 فعلاً قفل هستند و به‌زودی اضافه می‌شوند');
+      return;
+    }
+    level = 'hsk1';
+    var lvlLabel = 'HSK 1';
     try {
       localStorage.setItem('chinifa_current_course', level);
       if (w.Store && w.Store.set) {
