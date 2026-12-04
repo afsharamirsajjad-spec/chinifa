@@ -1163,6 +1163,16 @@
     });
   };
 
+  function scrollHomeToCurrent(host) {
+    if (!host) return;
+    requestAnimationFrame(function() {
+      var cur = host.querySelector('.kan-duo-node.is-current') || host.querySelector('.is-current');
+      if (cur && cur.scrollIntoView) {
+        cur.scrollIntoView({ behavior: 'auto', block: 'center' });
+      }
+    });
+  }
+
   w.renderEnhancedHome = function() {
     if (w.App && w.App.screen !== 'home') {
       if (typeof w.App.rerender === 'function') {
@@ -1174,7 +1184,7 @@
     if (host) {
       host.innerHTML = getHomeHTML();
       host.setAttribute('data-screen', 'home');
-      host.scrollTop = 0;
+      scrollHomeToCurrent(host);
     }
     var tabbar = document.getElementById('tabbar');
     if (tabbar && !tabbar.hidden) {
@@ -1482,7 +1492,9 @@
         var roadmap = host.querySelector('.kan-home-roadmap');
         if (!roadmap) {
           host.innerHTML = getHomeHTML();
-          host.scrollTop = 0;
+          scrollHomeToCurrent(host);
+        } else {
+          scrollHomeToCurrent(host);
         }
       }
     }

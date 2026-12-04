@@ -1059,11 +1059,11 @@ html[data-duo-theme="0"] #celExitRoundBtn {
         return esc(head) + '<span dir="ltr" style="display:block;direction:ltr;text-align:left;font-weight:800;margin-top:4px">' + esc(tail) + '</span>';
       }
     }
-    return raw.replace(/((?:[A-Za-z0-9]*[\u3400-\u9fff]+[\u3400-\u9fffA-Za-z0-9，。！？、,.!…（）()]*))/g, function(m) {
+    return raw.replace(/([\u3400-\u9fff]+(?:\s*[（(][^()（）\u0600-\u06FF]+[)）])?[\u3400-\u9fffA-Za-z0-9，。！？、,.!…]*|[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+(?:\s+[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+)*(?:\s*[→+]\s*[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+)*)/g, function(m) {
       return '\u0000' + m + '\u0001';
     }).split(/(\u0000[^\u0001]*\u0001)/).map(function(part) {
       if (part.charAt(0) === '\u0000') {
-        return '<bdi dir="ltr" style="unicode-bidi:isolate;font-weight:800">' + esc(part.slice(1, -1)) + '</bdi>';
+        return '<bdi dir="ltr" style="unicode-bidi:isolate;direction:ltr;font-weight:800">' + esc(part.slice(1, -1)) + '</bdi>';
       }
       return esc(part);
     }).join('');
@@ -1082,8 +1082,13 @@ html[data-duo-theme="0"] #celExitRoundBtn {
   };
   function speakOption(text) {
     var s = String(text || '').trim();
-    if (isZhText(s)) { speakZh(s); return; }
+    if (!s) return;
     var lower = s.toLowerCase();
+    if (PY_TO_SPEAK[lower] && /^[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+$/i.test(s)) {
+      speakZh(s);
+      return;
+    }
+    if (isZhText(s)) { speakZh(s); return; }
     if (PY_TO_SPEAK[lower]) { speakZh(PY_TO_SPEAK[lower]); }
   }
   function extractQuestionAudio(q) {
@@ -1098,8 +1103,33 @@ html[data-duo-theme="0"] #celExitRoundBtn {
     }
     return '';
   }
+  function recordMistakeToStore(q, rightZh, rightPy, rightFa) {
+    try {
+      var raw = localStorage.getItem('chinifa.v1');
+      var st = raw ? JSON.parse(raw) : {};
+      if (!st || typeof st !== 'object') st = {};
+      if (!st.mistakes || typeof st.mistakes !== 'object') st.mistakes = {};
+      var key = 'L' + (DATA && DATA.lesson_no ? DATA.lesson_no : 1) + '_' + String(rightZh || q || '').slice(0, 32);
+      var prev = st.mistakes[key] || {};
+      st.mistakes[key] = {
+        k: key,
+        kind: 'lesson',
+        src: 'درس ' + (DATA && DATA.lesson_no ? DATA.lesson_no : 1),
+        q: String(q || ''),
+        hl: String(rightZh || ''),
+        py: String(rightPy || ''),
+        right: String(rightFa || rightZh || ''),
+        n: (Number(prev.n) || 0) + 1,
+        ok: 0,
+        at: Date.now()
+      };
+      localStorage.setItem('chinifa.v1', JSON.stringify(st));
+      if (window.Store && window.Store.set) window.Store.set({ mistakes: st.mistakes });
+    } catch (_) {}
+  }
+
   function escQuestion(q) {
-    var raw = String(q || '');
+    var raw = String(q || '').replace(/»\s*\([a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü\s'’\-]+\)/gi, '»');
     return raw.replace(/«([^»]+)»/g, function(_, inner) {
       var clean = inner.trim();
       var hasInlinePy = /[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(clean);
@@ -1117,7 +1147,7 @@ html[data-duo-theme="0"] #celExitRoundBtn {
     if (!s) return '';
     if (LEXICON[s] && LEXICON[s].py) return LEXICON[s].py;
     if (GLOBAL_PINYIN_MAP[s]) return GLOBAL_PINYIN_MAP[s];
-    var stripped = s.replace(/[。！？!?.,，、]+$/, '').trim();
+    var stripped = s.replace(/[。！？!?.,，、—\-]+/g, '').trim();
     if (stripped) {
       if (LEXICON[stripped] && LEXICON[stripped].py) return LEXICON[stripped].py;
       if (GLOBAL_PINYIN_MAP[stripped]) return GLOBAL_PINYIN_MAP[stripped];
@@ -1764,6 +1794,9 @@ html[data-duo-theme="0"] #celExitRoundBtn {
     lv.classList.toggle('is-duo-dark', isDuoDark);
     switchView('lesson');
 
+    if (!window.__DUO_SPEAK_MODE && node) {
+      pinyinOn = node.type !== 'pronunciation';
+    }
     var pyBtn = document.getElementById('pyToggleBtn');
     pyBtn.classList.toggle('is-on', pinyinOn);
     pyBtn.onclick = function() {
@@ -2694,18 +2727,19 @@ html[data-duo-theme="0"] #celExitRoundBtn {
           pl.cards.forEach(function(c) {
             html += '<div class="rule-box" style="margin-bottom:10px">' +
               '<div style="font-size:14px;font-weight:900;margin-bottom:4px;color:var(--duo-gold)">' + esc(c.heading) + '</div>' +
-              '<div style="font-size:13.5px;line-height:1.75">' + esc(c.body) + '</div>' +
+              '<div style="font-size:13.5px;line-height:1.75">' + escMixed(c.body) + '</div>' +
             '</div>';
           });
         } else {
-          html += '<div class="rule-box">' + esc(node.rule_fa) + '</div>';
+          html += '<div class="rule-box">' + escMixed(node.rule_fa) + '</div>';
         }
         html += '<div class="tone-grid">';
         (node.examples || []).forEach(function(ex) {
           var curve = ex.tone && CONTOUR[ex.tone]
             ? '<svg width="36" height="18" viewBox="0 0 34 18" style="display:block;margin:6px auto 2px"><path d="' + CONTOUR[ex.tone] + '" fill="none" stroke="#FFC800" stroke-width="2.6" stroke-linecap="round"/></svg>'
             : '';
-          html += '<div class="tone-card" data-speak="' + esc(ex.zh) + '">' +
+          var spkTarget = (ex.zh && ex.zh.length === 1 && ex.pinyin && !/\s/.test(ex.pinyin.trim())) ? ex.pinyin : ex.zh;
+          html += '<div class="tone-card" data-speak="' + esc(spkTarget) + '">' +
             (pinyinOn ? '<div style="font-size:13px;font-weight:700;color:var(--duo-blue);direction:ltr;margin-bottom:2px">' + esc(ex.pinyin) + '</div>' : '') +
             '<div style="font-size:30px;font-weight:800;direction:ltr">' + esc(ex.zh) + '</div>' +
             curve +
@@ -2852,15 +2886,24 @@ html[data-duo-theme="0"] #celExitRoundBtn {
             document.getElementById('checkBtn').onclick = function() {
               cur._checked = true;
               statTotal++;
-              if (cur._picked === ex.answer) statRight++;
+              if (cur._picked === ex.answer) {
+                statRight++;
+              } else {
+                var rOpt = (ex.options && ex.options[ex.answer] !== undefined) ? String(ex.options[ex.answer]) : '';
+                var rClean = rOpt.replace(/\s*\([^)]*\)\s*/g, '').trim();
+                recordMistakeToStore(ex.question || '', rClean, getPinyinForText(rClean), ex.explanation_fa || rClean);
+              }
               renderStep();
             };
           } else {
             var ok = cur._picked === ex.answer;
             var rightOpt = (ex.options && ex.options[ex.answer] !== undefined) ? String(ex.options[ex.answer]) : '';
+            var expTxt = ex.explanation_fa ? String(ex.explanation_fa) : '';
+            var cleanRight = rightOpt.replace(/\s*\([^)]*\)\s*/g, '').trim();
+            var alreadyHas = expTxt && cleanRight && expTxt.indexOf(cleanRight) >= 0;
             var fbMsg = ok
-              ? (ex.explanation_fa ? escMixed(ex.explanation_fa) : '')
-              : ('پاسخ درست: ' + escMixed(rightOpt) + (ex.explanation_fa ? ' — ' + escMixed(ex.explanation_fa) : ''));
+              ? (expTxt ? escMixed(expTxt) : '')
+              : (alreadyHas ? escMixed(expTxt) : ('پاسخ درست: ' + escMixed(rightOpt) + (expTxt ? ' — ' + escMixed(expTxt) : '')));
             dock.className = 'lp-dock ' + (ok ? 'is-ok' : 'is-no');
             dock.innerHTML = '<div class="lp-dock-inner">' +
               '<div class="fb-head">' + (ok ? 'آفرین! درست بود' : 'نادرست') + '</div>' +
@@ -3004,10 +3047,18 @@ html[data-duo-theme="0"] #celExitRoundBtn {
           var built = pickedOrd.map(function(i) { return ex.parts[i]; }).join('');
           var ok = built === ex.correct_order.join('');
           statTotal++;
-          if (ok) statRight++;
+          if (ok) {
+            statRight++;
+            speakZh(ex.correct_order.join(''));
+          } else {
+            recordMistakeToStore('مرتب‌سازی جمله', ex.correct_order.join(''), getPinyinForText(ex.correct_order.join('')), ex.explanation_fa || ex.correct_order.join(' '));
+          }
+          var ordExp = ex.explanation_fa ? String(ex.explanation_fa) : '';
+          var ordAns = ex.correct_order.join('');
+          var ordHasAns = ordExp && ordExp.replace(/\s+/g, '').indexOf(ordAns.replace(/\s+/g, '')) >= 0;
           var ordFb = ok
-            ? (ex.explanation_fa ? esc(ex.explanation_fa) : '')
-            : ('ترتیب درست: <bdi dir="ltr">' + esc(ex.correct_order.join(' ')) + '</bdi>' + (ex.explanation_fa ? ' — ' + esc(ex.explanation_fa) : ''));
+            ? (ordExp ? esc(ordExp) : '')
+            : (ordHasAns ? escMixed(ordExp) : ('ترتیب درست: <bdi dir="ltr">' + esc(ex.correct_order.join(' ')) + '</bdi>' + (ordExp ? ' — ' + escMixed(ordExp) : '')));
           dock.className = 'lp-dock ' + (ok ? 'is-ok' : 'is-no');
           dock.innerHTML = '<div class="lp-dock-inner">' +
             '<div class="fb-head">' + (ok ? 'آفرین! درست بود' : 'نادرست') + '</div>' +
@@ -3033,6 +3084,20 @@ html[data-duo-theme="0"] #celExitRoundBtn {
   }
 
   function registerLessonLexicon(lessonJson) {
+    var EXTRA_PLURALS = {
+      '同学们': { py: 'tóngxuémen', fa: 'همکلاسی‌ها' },
+      '朋友们': { py: 'péngyoumen', fa: 'دوستان' },
+      '孩子们': { py: 'háizimen', fa: 'بچه‌ها' },
+      '你们': { py: 'nǐmen', fa: 'شماها' },
+      '我们': { py: 'wǒmen', fa: 'ما' },
+      '他们': { py: 'tāmen', fa: 'آن‌ها' },
+      '她们': { py: 'tāmen', fa: 'آن‌ها (مؤنث)' },
+      '它们': { py: 'tāmen', fa: 'آن‌ها' }
+    };
+    for (var pk in EXTRA_PLURALS) {
+      if (!LEXICON[pk]) LEXICON[pk] = EXTRA_PLURALS[pk];
+      if (!GLOBAL_PINYIN_MAP[pk]) GLOBAL_PINYIN_MAP[pk] = EXTRA_PLURALS[pk].py;
+    }
     if (!lessonJson || !Array.isArray(lessonJson.nodes)) return;
     lessonJson.nodes.forEach(function(n) {
       (n.words || []).forEach(function(w) {
