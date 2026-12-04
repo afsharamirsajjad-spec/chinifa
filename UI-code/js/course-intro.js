@@ -365,7 +365,7 @@
       '<div class="ci-ready-card">' +
         '<div class="ci-ready-mascot-wrap">' +
           '<div class="ci-ai-glow" aria-hidden="true"></div>' +
-          '<img src="' + ESC(ASSET("art/intro/ai-guide.jpg")) + '" alt="آماده‌ای؟" class="ci-ready-mascot">' +
+          '<img src="' + ESC(ASSET("art/mascot/cheer.svg")) + '" alt="آماده‌ای؟" class="ci-ready-mascot">' +
         '</div>' +
         '<div class="ci-ready-zh han" dir="ltr">准备好了吗？</div>' +
         '<div class="ci-ready-py py" dir="ltr">Zhǔnbèi hǎo le ma?</div>' +

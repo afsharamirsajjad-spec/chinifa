@@ -1163,6 +1163,33 @@
     });
   };
 
+  function showPendingStreakCelebrate() {
+    try {
+      var days = localStorage.getItem('chinifa_streak_celebrate_pending');
+      if (!days) return;
+      localStorage.removeItem('chinifa_streak_celebrate_pending');
+      var n = Math.max(1, parseInt(days, 10) || 1);
+      if (document.getElementById('kanStreakCelebrateModal')) return;
+      var modal = document.createElement('div');
+      modal.id = 'kanStreakCelebrateModal';
+      modal.className = 'kan-level-modal-backdrop';
+      modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.65);display:flex;align-items:center;justify-content:center;padding:20px;';
+      var nFa = w.toFaDigits ? w.toFaDigits(n) : String(n);
+      modal.innerHTML =
+        '<div class="kan-level-modal-card" style="background:#FFFFFF;border-radius:24px;padding:24px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.22);direction:rtl;">' +
+          '<img src="' + BASE + 'mascot/cheer.svg" alt="فیل چینی‌فا" style="width:116px;height:116px;object-fit:contain;margin:0 auto 10px;display:block;">' +
+          '<div style="display:inline-flex;align-items:center;gap:6px;background:#FFF7ED;border:1.5px solid #FED7AA;color:#C2410C;font-weight:900;font-size:13px;padding:5px 14px;border-radius:999px;margin-bottom:10px;">🔥 زنجیرهٔ ' + nFa + ' روزه</div>' +
+          '<h3 style="margin:0 0 8px;font-size:19px;font-weight:900;color:#0F172A;">آفرین! امروز هم درس خواندی 💪</h3>' +
+          '<p style="margin:0 0 18px;font-size:13.5px;line-height:1.75;color:#475569;font-weight:600;">اولین مرحلهٔ امروزت با موفقیت ثبت شد. ادامه بده تا زنجیرهٔ یادگیری‌ات هر روز قوی‌تر بشه!</p>' +
+          '<button type="button" id="kanStreakCelebrateOk" style="width:100%;padding:13px;border:0;border-radius:14px;background:#10B981;color:#FFFFFF;font-size:15px;font-weight:800;box-shadow:0 4px 0 #059669;cursor:pointer;">عالیه، ادامه می‌دم!</button>' +
+        '</div>';
+      document.body.appendChild(modal);
+      var closeBtn = document.getElementById('kanStreakCelebrateOk');
+      if (closeBtn) closeBtn.onclick = function() { modal.remove(); };
+      modal.onclick = function(ev) { if (ev.target === modal) modal.remove(); };
+    } catch (_) {}
+  }
+
   function scrollHomeToCurrent(host) {
     if (!host) return;
     requestAnimationFrame(function() {
@@ -1170,6 +1197,7 @@
       if (cur && cur.scrollIntoView) {
         cur.scrollIntoView({ behavior: 'auto', block: 'center' });
       }
+      showPendingStreakCelebrate();
     });
   }
 

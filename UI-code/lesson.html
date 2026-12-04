@@ -1851,6 +1851,10 @@ html[data-duo-theme="0"] #celExitRoundBtn {
           td.lessons = (Number(td.lessons) || 0) + 1;
           td.words = (Number(td.words) || 0) + statRight;
           st.studied[todayKey] = td;
+          if (st.celebrateDay !== todayKey) {
+            st.celebrateDay = todayKey;
+            localStorage.setItem('chinifa_streak_celebrate_pending', String(st.streak || 1));
+          }
           st.updatedAt = Date.now();
           localStorage.setItem('chinifa.v1', JSON.stringify(st));
           localStorage.setItem('chinifa_duo_just_earned', JSON.stringify({ xp: xpEarned, streak: st.streak, ts: Date.now() }));
