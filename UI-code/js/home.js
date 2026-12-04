@@ -510,6 +510,7 @@
       }
       var isPrevMode = w.location && w.location.search && w.location.search.indexOf('previewDuo=1') >= 0;
       var prevLessonCompleted = true;
+      var foundCurrentDuoNode = false;
       var bannerColors = ['', 'is-blue', 'is-purple'];
       lessonsList.forEach(function(lessonData, lIdx) {
         var lNo = lessonData.lesson_no || (lIdx + 1);
@@ -537,6 +538,11 @@
           var isDone = false;
           try { isDone = localStorage.getItem('chinifa_duo_done_L' + lNo + '_N' + idx) === '1'; } catch (_) {}
           var nodeUnlocked = isPrevMode || (lessonUnlocked && (idx === 0 || prevNodeDone));
+          var isCurrentNode = false;
+          if (nodeUnlocked && !isDone && !foundCurrentDuoNode) {
+            isCurrentNode = true;
+            foundCurrentDuoNode = true;
+          }
           prevNodeDone = isDone;
           var totalR = 1;
           if (node.type === 'vocab') {
@@ -581,10 +587,10 @@
             mascotHtml = '<div class="path-side-art is-left path-dragon-float is-flipped">' + dragonSvg + '</div>';
           }
 
-          out += '<div class="node-row ' + offCls + (nodeUnlocked ? '' : ' is-locked') + '">';
+          out += '<div class="node-row ' + offCls + (nodeUnlocked ? '' : ' is-locked') + (isCurrentNode ? ' is-current' : '') + '">';
           out +=    mascotHtml;
           out += '  <div class="node-inner">';
-          out += '    <button class="node-btn' + (nodeUnlocked ? '' : ' is-locked') + '" type="button" data-duo-lesson="' + lNo + '" data-duo-node="' + idx + '"' + (nodeUnlocked ? '' : ' disabled aria-disabled="true"') + ' aria-label="' + (node.title_fa || '') + '">';
+          out += '    <button class="node-btn' + (nodeUnlocked ? '' : ' is-locked') + (isCurrentNode ? ' is-current' : '') + '" type="button" data-duo-lesson="' + lNo + '" data-duo-node="' + idx + '"' + (nodeUnlocked ? '' : ' disabled aria-disabled="true"') + ' aria-label="' + (node.title_fa || '') + '">';
           out += '      <svg class="node-ring" viewBox="0 0 88 88">';
           out += '        <circle class="ring-bg" cx="44" cy="44" r="37"></circle>';
           out += '        <circle class="ring-fg" cx="44" cy="44" r="37" stroke-dasharray="' + DUO_CIRC.toFixed(2) + '" stroke-dashoffset="' + offset.toFixed(2) + '"></circle>';
@@ -615,7 +621,10 @@
           .then(function(r) { return r.json(); })
           .then(function(prevLesson) {
             var rootEl = document.getElementById('kan-duo-units-root');
-            if (rootEl) rootEl.innerHTML = renderDuoLessonsHTML([prevLesson]);
+            if (rootEl) {
+              rootEl.innerHTML = renderDuoLessonsHTML([prevLesson]);
+              scrollHomeToCurrent(document.getElementById('screen-host'), true);
+            }
           });
       } else if (w.__DUO_LESSONS_CACHE && w.__DUO_LESSONS_CACHE.length) {
         h += renderDuoLessonsHTML(w.__DUO_LESSONS_CACHE);
@@ -631,7 +640,10 @@
             .then(function(allLessons) {
               w.__DUO_LESSONS_CACHE = allLessons;
               var rootEl = document.getElementById('kan-duo-units-root');
-              if (rootEl) rootEl.innerHTML = renderDuoLessonsHTML(allLessons);
+              if (rootEl) {
+                rootEl.innerHTML = renderDuoLessonsHTML(allLessons);
+                scrollHomeToCurrent(document.getElementById('screen-host'), true);
+              }
               return allLessons;
             })
             .catch(function() { w.__DUO_LESSONS_PROMISE = null; });
@@ -639,7 +651,10 @@
           w.__DUO_LESSONS_PROMISE.then(function(allLessons) {
             if (!allLessons) return;
             var rootEl = document.getElementById('kan-duo-units-root');
-            if (rootEl) rootEl.innerHTML = renderDuoLessonsHTML(allLessons);
+            if (rootEl) {
+              rootEl.innerHTML = renderDuoLessonsHTML(allLessons);
+              scrollHomeToCurrent(document.getElementById('screen-host'), true);
+            }
           });
         }
       }
@@ -786,6 +801,9 @@
 
   // تابع تغییر تب
   w.kanSelectTab = function(tabId) {
+    if (w.App && w.App.screen === 'home' && tabId !== 'home') {
+      saveHomeScrollTop();
+    }
     if (w.App && typeof w.App.go === 'function') {
       w.App.go(tabId);
     } else if (w.App && typeof w.App.act === 'function') {
@@ -1190,14 +1208,154 @@
     } catch (_) {}
   }
 
-  function scrollHomeToCurrent(host) {
-    if (!host) return;
-    requestAnimationFrame(function() {
-      var cur = host.querySelector('.kan-duo-node.is-current') || host.querySelector('.is-current');
-      if (cur && cur.scrollIntoView) {
-        cur.scrollIntoView({ behavior: 'auto', block: 'center' });
+  var LAST_STUDY_KEY = 'chinifa_last_study_state';
+  var HOME_SCROLL_PREFIX = 'chinifa_home_scroll_';
+
+  function getLastStudyState() {
+    try {
+      var raw = localStorage.getItem(LAST_STUDY_KEY);
+      var parsed = raw ? JSON.parse(raw) : null;
+      return (parsed && typeof parsed === 'object') ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveLastStudyState(patch) {
+    try {
+      var prev = getLastStudyState();
+      var next = Object.assign({}, prev, patch || {}, { updatedAt: Date.now() });
+      localStorage.setItem(LAST_STUDY_KEY, JSON.stringify(next));
+      return next;
+    } catch (_) {
+      return {};
+    }
+  }
+  w.kanSaveLastStudyState = saveLastStudyState;
+  w.kanGetLastStudyState = getLastStudyState;
+
+  function getHomeScrollContainer(host) {
+    var h = host || document.getElementById('screen-host');
+    if (!h) return null;
+    return h.querySelector('.scr.scr-home') || h.querySelector('.scr');
+  }
+
+  function saveHomeScrollTop(host) {
+    try {
+      if (w.App && w.App.screen !== 'home') return;
+      var scr = getHomeScrollContainer(host);
+      if (!scr || scr.scrollHeight <= scr.clientHeight + 4) return;
+      var top = Math.max(0, Math.round(scr.scrollTop || 0));
+      var curCourse = getCurrentCourse();
+      localStorage.setItem(HOME_SCROLL_PREFIX + curCourse, String(top));
+      var cur = getLastStudyState();
+      var patch = { course: curCourse, homeScrollTop: top };
+      if (!cur.mode || cur.mode === 'home') patch.mode = 'home';
+      saveLastStudyState(patch);
+    } catch (_) {}
+  }
+
+  var _homeScrollTimer = null;
+  function bindHomeScrollSave(host) {
+    var scr = getHomeScrollContainer(host);
+    if (!scr || scr.__kanScrollBound) return;
+    scr.__kanScrollBound = true;
+    scr.addEventListener('scroll', function() {
+      if (_homeScrollTimer) clearTimeout(_homeScrollTimer);
+      _homeScrollTimer = setTimeout(function() {
+        saveHomeScrollTop(host);
+      }, 80);
+    }, { passive: true });
+  }
+
+  if (!w.__kanHomeLifecycleBound) {
+    w.__kanHomeLifecycleBound = true;
+    var flushStudyState = function() {
+      if (w.App && w.App.screen === 'home') {
+        saveHomeScrollTop();
       }
+    };
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'hidden') flushStudyState();
+    });
+    w.addEventListener('pagehide', flushStudyState);
+    w.addEventListener('beforeunload', flushStudyState);
+  }
+
+  function centerElementInScroll(scr, el) {
+    if (!scr || !el) return false;
+    var scrRect = scr.getBoundingClientRect();
+    var elRect = el.getBoundingClientRect();
+    if (!scrRect.height) return false;
+    var targetTop = scr.scrollTop + (elRect.top - scrRect.top) - (scrRect.height / 2) + (elRect.height / 2);
+    scr.scrollTop = Math.max(0, Math.round(targetTop));
+    return true;
+  }
+
+  function scrollHomeToCurrent(host, forceRestore) {
+    var h = host || document.getElementById('screen-host');
+    if (!h) return;
+    bindHomeScrollSave(h);
+    var scr = getHomeScrollContainer(h);
+    if (!scr) return;
+    if (!forceRestore && scr.__kanRestoredOnce) {
       showPendingStreakCelebrate();
+      return;
+    }
+
+    var attemptRestore = function(attempt) {
+      var s = getHomeScrollContainer(h);
+      if (!s) return;
+      bindHomeScrollSave(h);
+      if (s.scrollHeight <= s.clientHeight + 4) {
+        if (attempt < 8) {
+          setTimeout(function() { attemptRestore(attempt + 1); }, 60);
+        }
+        return;
+      }
+
+      var curCourse = getCurrentCourse();
+      var st = getLastStudyState();
+      var savedCourseTop = null;
+      try {
+        var rawTop = localStorage.getItem(HOME_SCROLL_PREFIX + curCourse);
+        if (rawTop !== null && rawTop !== '') {
+          var parsedTop = parseInt(rawTop, 10);
+          if (!isNaN(parsedTop) && parsedTop >= 0) savedCourseTop = parsedTop;
+        }
+      } catch (_) {}
+      if (savedCourseTop === null && st && st.course === curCourse && typeof st.homeScrollTop === 'number' && st.homeScrollTop >= 0) {
+        savedCourseTop = st.homeScrollTop;
+      }
+
+      var restored = false;
+      if (savedCourseTop !== null && savedCourseTop > 0 && savedCourseTop < s.scrollHeight) {
+        s.scrollTop = savedCourseTop;
+        restored = true;
+      } else if (st && st.course === curCourse && st.lesson != null) {
+        var nodeSel = (st.node != null)
+          ? '[data-duo-lesson="' + st.lesson + '"][data-duo-node="' + st.node + '"]'
+          : null;
+        var targetEl = (nodeSel && s.querySelector(nodeSel))
+          || s.querySelector('#kan-duo-lesson-' + st.lesson)
+          || s.querySelector('[data-lesson-idx="' + Math.max(0, Number(st.lesson) - 1) + '"]');
+        if (targetEl) {
+          restored = centerElementInScroll(s, targetEl);
+        }
+      }
+
+      if (!restored) {
+        var cur = s.querySelector('.node-btn.is-current') || s.querySelector('.kan-duo-node.is-current') || s.querySelector('.is-current');
+        if (cur) {
+          centerElementInScroll(s, cur);
+        }
+      }
+      s.__kanRestoredOnce = true;
+      showPendingStreakCelebrate();
+    };
+
+    requestAnimationFrame(function() {
+      attemptRestore(0);
     });
   }
 
@@ -1269,6 +1427,15 @@
       }
       var dLesson = duoNodeEl.getAttribute('data-duo-lesson');
       var dNode = duoNodeEl.getAttribute('data-duo-node');
+      saveHomeScrollTop();
+      saveLastStudyState({
+        mode: 'lesson',
+        course: getCurrentCourse(),
+        lesson: Number(dLesson) || 1,
+        node: Number(dNode) || 0,
+        roundIdx: 0,
+        stepIdx: 0
+      });
       var isPrevMode = w.location && w.location.search && w.location.search.indexOf('previewDuo=1') >= 0;
       if (isPrevMode) {
         w.location.href = 'lesson.html?file=content/experimental/_preview_lesson.json&direct=1&prev=1&node=' + encodeURIComponent(dNode);
@@ -1289,6 +1456,7 @@
         e.stopPropagation();
         var numFa = lessonEl.getAttribute('data-lesson-num') || ('درس ' + (parseInt(lessonIdx, 10) + 1));
         if (lessonIdx === "lesson0") {
+          saveHomeScrollTop();
           if (isLessonUnlocked("lesson0")) {
             w.kanOpenLesson("lesson0");
           } else if (!isUserSignedIn()) {
@@ -1298,6 +1466,8 @@
           }
         } else {
           var num = parseInt(lessonIdx, 10);
+          saveHomeScrollTop();
+          saveLastStudyState({ course: getCurrentCourse(), lesson: (isNaN(num) ? 1 : num + 1) });
           if (isLessonUnlocked(num)) {
             w.kanOpenLesson(num);
           } else if (!isUserSignedIn()) {
@@ -1487,10 +1657,12 @@
       },
       after: function(host) {
         // اطمینان از اسکرول و وضعیت تب‌بار
+        saveLastStudyState({ mode: 'home', course: getCurrentCourse() });
         var tabbar = document.getElementById('tabbar');
         if (tabbar && !tabbar.hidden) {
           renderEnhancedTabbar('home');
         }
+        scrollHomeToCurrent(host, true);
         try {
           var je = localStorage.getItem('chinifa_duo_just_earned');
           if (je) {
@@ -1520,9 +1692,9 @@
         var roadmap = host.querySelector('.kan-home-roadmap');
         if (!roadmap) {
           host.innerHTML = getHomeHTML();
-          scrollHomeToCurrent(host);
+          scrollHomeToCurrent(host, true);
         } else {
-          scrollHomeToCurrent(host);
+          scrollHomeToCurrent(host, false);
         }
       }
     }

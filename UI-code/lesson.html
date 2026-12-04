@@ -1675,8 +1675,20 @@ html[data-duo-theme="0"] #celExitRoundBtn {
     return { prev: prevWords, cur: curWords };
   }
 
+  function saveLessonStudyState(patch) {
+    if (window.__DUO_PREV_MODE || window.__DUO_SPEAK_MODE) return;
+    try {
+      var raw = localStorage.getItem('chinifa_last_study_state');
+      var prev = raw ? JSON.parse(raw) : {};
+      if (!prev || typeof prev !== 'object') prev = {};
+      var next = Object.assign({}, prev, patch || {}, { updatedAt: Date.now() });
+      localStorage.setItem('chinifa_last_study_state', JSON.stringify(next));
+    } catch (_) {}
+  }
+
   function switchView(id) {
     if (id === 'path' && window.__DUO_DIRECT_MODE) {
+      saveLessonStudyState({ mode: 'home', course: 'hsk1' });
       window.location.href = window.__DUO_PREV_MODE ? 'index.html?previewDuo=1' : 'index.html';
       return;
     }
@@ -1777,17 +1789,58 @@ html[data-duo-theme="0"] #celExitRoundBtn {
   function startNodeRound(nodeIdx) {
     var node = DATA.nodes[nodeIdx];
     var rounds = buildRoundsForNode(node);
+    var lNo = Number(DATA.lesson_no || 1) || 1;
     var savedR = 0;
-    try { savedR = parseInt(localStorage.getItem('chinifa_duo_rounds_L' + (DATA.lesson_no || 1) + '_N' + nodeIdx) || '0', 10) || 0; } catch(_) {}
+    try { savedR = parseInt(localStorage.getItem('chinifa_duo_rounds_L' + lNo + '_N' + nodeIdx) || '0', 10) || 0; } catch(_) {}
     var doneR = Math.max(nodeRoundsDone[node.node_id] || 0, savedR);
     nodeRoundsDone[node.node_id] = doneR;
     var roundIdx = window.__DUO_SPEAK_MODE ? 0 : (doneR < rounds.length ? doneR : 0);
+    var stepIdx = 0;
+    try {
+      var isResume = window.location && window.location.search && window.location.search.indexOf('resume=1') >= 0;
+      var rawLast = localStorage.getItem('chinifa_last_study_state');
+      var lastSt = rawLast ? JSON.parse(rawLast) : null;
+      if (isResume && lastSt && lastSt.mode === 'lesson' && Number(lastSt.lesson) === lNo && Number(lastSt.node) === Number(nodeIdx)) {
+        if (typeof lastSt.roundIdx === 'number' && lastSt.roundIdx >= 0 && lastSt.roundIdx < rounds.length) {
+          roundIdx = lastSt.roundIdx;
+        }
+        var rSteps = (rounds[roundIdx] && rounds[roundIdx].steps) || [];
+        if (typeof lastSt.stepIdx === 'number' && lastSt.stepIdx >= 0 && lastSt.stepIdx < rSteps.length) {
+          stepIdx = lastSt.stepIdx;
+        }
+      }
+    } catch(_) {}
     var round = rounds[roundIdx];
     var steps = round.steps;
-    var stepIdx = 0;
     var sessionStartMs = Date.now();
     var statTotal = 0;
     var statRight = 0;
+
+    var persistActiveStep = function() {
+      if (stepIdx < steps.length) {
+        saveLessonStudyState({
+          mode: 'lesson',
+          course: 'hsk1',
+          lesson: lNo,
+          node: Number(nodeIdx) || 0,
+          roundIdx: roundIdx,
+          stepIdx: stepIdx
+        });
+      }
+    };
+    persistActiveStep();
+    if (!window.__kanLessonLifecycleBound) {
+      window.__kanLessonLifecycleBound = true;
+      var onHide = function() {
+        if (typeof window.__kanFlushLessonState === 'function') window.__kanFlushLessonState();
+      };
+      document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'hidden') onHide();
+      });
+      window.addEventListener('pagehide', onHide);
+      window.addEventListener('beforeunload', onHide);
+    }
+    window.__kanFlushLessonState = persistActiveStep;
 
     var lv = document.getElementById('lessonView');
     var isDuoDark = document.documentElement.getAttribute('data-duo-theme') === '1';
@@ -1811,6 +1864,9 @@ html[data-duo-theme="0"] #celExitRoundBtn {
       var fill = document.getElementById('lpFill');
       dock.className = 'lp-dock';
       fill.className = 'lp-fill';
+      if (stepIdx < steps.length) {
+        persistActiveStep();
+      }
 
       if (stepIdx >= steps.length) {
         nodeRoundsDone[node.node_id] = Math.min(
@@ -1913,12 +1969,15 @@ html[data-duo-theme="0"] #celExitRoundBtn {
             renderStep();
           };
           document.getElementById('celExitRoundBtn').onclick = function() {
+            saveLessonStudyState({ mode: 'home', course: 'hsk1', lesson: lNo, node: Number(nodeIdx) || 0, roundIdx: roundIdx + 1, stepIdx: 0 });
             switchView('path');
             renderPath();
           };
         } else {
           dock.innerHTML = '<div class="lp-dock-inner"><button class="cta-btn cel-cta" id="celDoneBtn">دریافت امتیاز و ادامه</button></div>';
           document.getElementById('celDoneBtn').onclick = function() {
+            saveLessonStudyState({ mode: 'home', course: 'hsk1', lesson: lNo, node: Number(nodeIdx) + 1, roundIdx: 0, stepIdx: 0 });
+            try { localStorage.removeItem('chinifa_home_scroll_hsk1'); } catch(_) {}
             if (window.__DUO_DIRECT_MODE || window.__DUO_SPEAK_MODE) {
               window.location.href = 'index.html';
               return;
@@ -3076,6 +3135,7 @@ html[data-duo-theme="0"] #celExitRoundBtn {
 
     document.getElementById('exitLessonBtn').onclick = function() {
       if (window.speechSynthesis) window.speechSynthesis.cancel();
+      saveLessonStudyState({ mode: 'home', course: 'hsk1', lesson: lNo, node: Number(nodeIdx) || 0, roundIdx: roundIdx, stepIdx: stepIdx });
       if (window.__DUO_DIRECT_MODE) {
         window.location.href = window.__DUO_PREV_MODE ? 'index.html?previewDuo=1' : 'index.html';
         return;

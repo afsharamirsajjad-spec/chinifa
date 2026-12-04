@@ -10085,6 +10085,44 @@ unitPlaySay: function(arg) {
   UnitSystem.unitTogglePy = UnitActions.unitTogglePy;
   UnitSystem.unitToggleFa = UnitActions.unitToggleFa;
 
+  function saveUnitStudyState(el) {
+    try {
+      if (!window.App || window.App.screen !== "unit") return;
+      var runner = UnitSystem.runner;
+      if (!runner || !runner.unitKey) return;
+      var raw = localStorage.getItem("chinifa_last_study_state");
+      var prev = raw ? JSON.parse(raw) : {};
+      if (!prev || typeof prev !== "object") prev = {};
+      var scr = el ? (el.querySelector(".scr") || el.firstElementChild) : null;
+      var sTop = (scr && scr.scrollHeight > scr.clientHeight + 4) ? Math.max(0, Math.round(scr.scrollTop || 0)) : (prev.unitScrollTop || 0);
+      var next = Object.assign({}, prev, {
+        mode: "unit",
+        course: String(runner.unitKey).split(":")[0] || "hsk2",
+        unitKey: runner.unitKey,
+        viewMode: runner.viewMode || "unit-path",
+        activeSectionIdx: Number(runner.activeSectionIdx) || 0,
+        activeMiniIdx: Number(runner.activeMiniIdx) || 0,
+        activeExIdx: Number(runner.activeExIdx) || 0,
+        unitScrollTop: sTop,
+        updatedAt: Date.now()
+      });
+      localStorage.setItem("chinifa_last_study_state", JSON.stringify(next));
+    } catch (_) {}
+  }
+
+  if (!window.__kanUnitLifecycleBound) {
+    window.__kanUnitLifecycleBound = true;
+    var flushUnit = function() {
+      var host = document.getElementById("screen-host");
+      if (window.App && window.App.screen === "unit") saveUnitStudyState(host);
+    };
+    document.addEventListener("visibilitychange", function() {
+      if (document.visibilityState === "hidden") flushUnit();
+    });
+    window.addEventListener("pagehide", flushUnit);
+    window.addEventListener("beforeunload", flushUnit);
+  }
+
   // ثبت اسکرین "unit" در لیست اسکرین‌های اپلیکیشن
   window.SCREENS = window.SCREENS || {};
   window.SCREENS["unit"] = {
@@ -10093,6 +10131,23 @@ unitPlaySay: function(arg) {
     },
     after: function(el) {
       UnitSystem.after(el);
+      saveUnitStudyState(el);
+      var scr = el ? (el.querySelector(".scr") || el.firstElementChild) : null;
+      if (scr && !scr.__kanUnitScrollBound) {
+        scr.__kanUnitScrollBound = true;
+        var uTimer = null;
+        scr.addEventListener("scroll", function() {
+          if (uTimer) clearTimeout(uTimer);
+          uTimer = setTimeout(function() { saveUnitStudyState(el); }, 80);
+        }, { passive: true });
+      }
+      if (scr && UnitSystem.__pendingScrollTop > 0) {
+        var targetTop = UnitSystem.__pendingScrollTop;
+        UnitSystem.__pendingScrollTop = 0;
+        requestAnimationFrame(function() {
+          scr.scrollTop = targetTop;
+        });
+      }
     }
   };
 
