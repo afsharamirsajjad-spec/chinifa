@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت صفحات سئو (CMS) | چینی‌فا</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('/assets/Vazirmatn-Variable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root {
+      --bg: #0b121a;
+      --card: #121c27;
+      --card2: #172433;
+      --border: #223244;
+      --text: #e6eff8;
+      --muted: #8aa0b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 16px; }
+    .brand span { color: var(--accent); font-size: 12px; font-weight: 700; }
+    .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #052e1e; font-weight: 800; }
+    .btn-primary:hover { background: #34d399; }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+    .wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 960px) { .wrap { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .panel h2 { margin: 0 0 14px; font-size: 16px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+
+    .page-list { display: flex; flex-direction: column; gap: 10px; max-height: 70vh; overflow-y: auto; }
+    .page-item {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .page-item:hover, .page-item.is-active { border-color: var(--accent); }
+    .page-item-title { font-weight: 800; font-size: 13.5px; margin-bottom: 3px; }
+    .page-item-slug { font-size: 11.5px; color: var(--accent); direction: ltr; text-align: right; }
+    .page-item-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-pub { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .badge-draft { background: rgba(245,158,11,0.18); color: #fcd34d; }
+
+    .toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .faq-row {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    .preview-box {
+      background: #fff;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 20px;
+      max-height: 460px;
+      overflow-y: auto;
+      line-height: 1.8;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #064e3b;
+      color: #ecfdf5;
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      z-index: 99;
+      display: none;
+    }
+    .login-box {
+      max-width: 400px;
+      margin: 80px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div>پنل مدیریت صفحات سئو (CMS)</div>
+      <span>chinifarsi · /p/slug</span>
+    </div>
+    <div class="top-actions">
+      <a href="/admin/" class="btn">بازگشت به پنل کاربران</a>
+      <a href="/index-page" target="_blank" class="btn">مشاهده Index سایت</a>
+      <button type="button" class="btn btn-primary" id="btn-new-page">+ ساخت صفحه جدید</button>
+    </div>
+  </header>
+
+  <div id="login-view" class="login-box" style="display:none;">
+    <h2 style="margin-top:0;">ورود به پنل مدیریت</h2>
+    <form id="login-form">
+      <div class="field">
+        <label>نام کاربری ادمین</label>
+        <input type="text" id="adm-user" required dir="ltr">
+      </div>
+      <div class="field">
+        <label>رمز عبور</label>
+        <input type="password" id="adm-pass" required dir="ltr">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">ورود</button>
+    </form>
+  </div>
+
+  <main id="cms-view" class="wrap" style="display:none;">
+    <!-- Sidebar: Pages List -->
+    <section class="panel">
+      <h2>
+        <span>صفحات ساخته‌شده (<span id="pages-count">0</span>)</span>
+        <button type="button" class="btn btn-sm" id="btn-refresh">بروزرسانی</button>
+      </h2>
+      <div class="field">
+        <input type="text" id="search-box" placeholder="جستجو در عنوان یا آدرس...">
+      </div>
+      <div class="field">
+        <select id="filter-cat">
+          <option value="">همه دسته‌بندی‌ها</option>
+          <option value="china">چین‌شناسی</option>
+          <option value="exams">آزمون‌ها</option>
+          <option value="universities">دانشگاه‌ها</option>
+          <option value="scholarships">بورسیه</option>
+          <option value="learn">آموزش زبان</option>
+          <option value="custom">سایر</option>
+        </select>
+      </div>
+      <div id="page-list" class="page-list"></div>
+    </section>
+
+    <!-- Main Editor -->
+    <section class="panel">
+      <h2>
+        <span id="editor-heading">ساخت صفحه سئو جدید</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="btn-toggle-preview">پیش‌نمایش محتوا</button>
+          <a id="btn-open-live" href="#" target="_blank" class="btn btn-sm" style="display:none;">مشاهده در سایت ↗</a>
+          <button type="button" class="btn btn-sm btn-danger" id="btn-delete" style="display:none;">حذف صفحه</button>
+        </div>
+      </h2>
+
+      <form id="page-form">
+        <input type="hidden" id="f-id">
+        <div class="grid2">
+          <div class="field">
+            <label><span>عنوان سئو (Title Tag) *</span><span id="cnt-title">0 / 60</span></label>
+            <input type="text" id="f-title" required placeholder="مثلاً: معرفی کامل دانشگاه پکن و شرایط بورسیه">
+          </div>
+          <div class="field">
+            <label><span>آدرس یکتا (Slug انگلیسی) *</span><span id="slug-preview" dir="ltr">/p/...</span></label>
+            <input type="text" id="f-slug" required dir="ltr" placeholder="peking-university-guide">
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label><span>تیتر اصلی صفحه (H1) *</span></label>
+            <input type="text" id="f-h1" required placeholder="تیتر اصلی که کاربر در صفحه می‌بیند">
+          </div>
+          <div class="field">
+            <label><span>برچسب بالای تیتر (Eyebrow)</span></label>
+            <input type="text" id="f-eyebrow" placeholder="مثلاً: 🎓 راهنمای دانشگاه‌های چین">
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label><span>دسته‌بندی</span></label>
+            <select id="f-category">
+              <option value="china">چین‌شناسی</option>
+              <option value="exams">آزمون‌ها</option>
+              <option value="universities">دانشگاه‌ها</option>
+              <option value="scholarships">بورسیه</option>
+              <option value="learn">آموزش زبان</option>
+              <option value="custom">سایر</option>
+            </select>
+          </div>
+          <div class="field">
+            <label><span>وضعیت انتشار</span></label>
+            <select id="f-published">
+              <option value="true">منتشر شده (قابل مشاهده در گوگل و سایت)</option>
+              <option value="false">پیش‌نویس (مخفی)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label><span>توضیحات متا (Meta Description)</span><span id="cnt-desc">0 / 160</span></label>
+          <textarea id="f-desc" rows="2" placeholder="خلاصه جذاب ۱۵۰ تا ۱۶۰ کاراکتری برای نمایش در نتایج گوگل..."></textarea>
+        </div>
+
+        <div class="field">
+          <label><span>کلیدواژه‌ها (Keywords - با ویرگول جدا کنید)</span></label>
+          <input type="text" id="f-keywords" placeholder="دانشگاه پکن, تحصیل در چین, بورسیه CSC, آزمون HSK">
+        </div>
+
+        <div class="field">
+          <label><span>محتوای اصلی صفحه (HTML)</span></label>
+          <div class="toolbar">
+            <button type="button" class="btn btn-sm" data-ins="<h2>تیتر بخش</h2>\n">+ H2</button>
+            <button type="button" class="btn btn-sm" data-ins="<h3>زیرتیتر</h3>\n">+ H3</button>
+            <button type="button" class="btn btn-sm" data-ins="<p>متن پاراگراف خود را اینجا بنویسید.</p>\n">+ پاراگراف</button>
+            <button type="button" class="btn btn-sm" data-ins="<ul>\n  <li>مورد اول</li>\n  <li>مورد دوم</li>\n</ul>\n">+ لیست</button>
+            <button type="button" class="btn btn-sm" data-ins="<strong>متن مهم</strong>">+ پررنگ</button>
+            <button type="button" class="btn btn-sm" data-ins="<a href=&quot;/app/index.html?v=250&quot;>متن لینک</a>">+ لینک</button>
+            <button type="button" class="btn btn-sm" data-ins="<div class=&quot;g-table-wrap&quot;><table class=&quot;g-table&quot;><thead><tr><th>ستون ۱</th><th>ستون ۲</th></tr></thead><tbody><tr><td>مقدار ۱</td><td>مقدار ۲</td></tr></tbody></table></div>\n">+ جدول</button>
+          </div>
+          <textarea id="f-content" rows="12" placeholder="<h2>مقدمه</h2>&#10;<p>محتوای کامل مقاله را اینجا بنویسید...</p>"></textarea>
+          <div id="preview-wrap" class="preview-box" style="display:none;margin-top:10px;"></div>
+        </div>
+
+        <div class="field">
+          <label>
+            <span>سوالات متداول (برای اسکیمای FAQPage در گوگل)</span>
+            <button type="button" class="btn btn-sm" id="btn-add-faq">+ افزودن سوال</button>
+          </label>
+          <div id="faq-list"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+          <button type="submit" class="btn btn-primary" id="btn-save">ذخیره و انتشار صفحه</button>
+          <button type="button" class="btn" id="btn-reset">پاک کردن فرم</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      var pages = [];
+      var previewOn = false;
+
+      function getToken() { try { return localStorage.getItem('chinifa_admin_token') || ''; } catch (e) { return ''; } }
+      function setToken(t) { try { localStorage.setItem('chinifa_admin_token', t); } catch (e) {} }
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(el._t);
+        el._t = setTimeout(function () { el.style.display = 'none'; }, 3000);
+      }
+
+      async function api(action, method, body) {
+        var opts = {
+          method: method || 'GET',
+          headers: { 'Authorization': 'Bearer ' + getToken(), 'Content-Type': 'application/json' }
+        };
+        if (body) opts.body = JSON.stringify(body);
+        var r = await fetch('/api/pages?action=' + encodeURIComponent(action), opts);
+        if (r.status === 401) {
+          showLogin();
+          throw new Error('unauthorized');
+        }
+        return await r.json();
+      }
+
+      function showLogin() {
+        document.getElementById('login-view').style.display = 'block';
+        document.getElementById('cms-view').style.display = 'none';
+      }
+
+      function showCms() {
+        document.getElementById('login-view').style.display = 'none';
+        document.getElementById('cms-view').style.display = 'grid';
+      }
+
+      document.getElementById('login-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var u = document.getElementById('adm-user').value.trim();
+        var p = document.getElementById('adm-pass').value;
+        var r = await fetch('/api/admin?action=login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: u, password: p })
+        });
+        var d = await r.json();
+        if (d.ok && d.token) {
+          setToken(d.token);
+          showCms();
+          loadPages();
+        } else {
+          toast('نام کاربری یا رمز عبور اشتباه است');
+        }
+      });
+
+      function renderList() {
+        var q = (document.getElementById('search-box').value || '').trim().toLowerCase();
+        var cat = document.getElementById('filter-cat').value;
+        var listEl = document.getElementById('page-list');
+        var curId = Number(document.getElementById('f-id').value || 0);
+        var filtered = pages.filter(function (p) {
+          if (cat && p.category !== cat) return false;
+          if (q && (p.title || '').toLowerCase().indexOf(q) < 0 && (p.slug || '').toLowerCase().indexOf(q) < 0) return false;
+          return true;
+        });
+        document.getElementById('pages-count').textContent = filtered.length;
+        if (!filtered.length) {
+          listEl.innerHTML = '<div style="color:var(--muted);font-size:13px;text-align:center;padding:24px;">هنوز صفحه‌ای ساخته نشده است. از فرم روبرو صفحه جدید بسازید!</div>';
+          return;
+        }
+        listEl.innerHTML = filtered.map(function (p) {
+          var badge = p.published ? '<span class="badge badge-pub">منتشر شده</span>' : '<span class="badge badge-draft">پیش‌نویس</span>';
+          return '<div class="page-item' + (p.id === curId ? ' is-active' : '') + '" data-id="' + p.id + '">' +
+            '<div class="page-item-title">' + esc(p.title) + '</div>' +
+            '<div class="page-item-slug">/p/' + esc(p.slug) + '</div>' +
+            '<div class="page-item-meta">' + badge +
+            '<div style="display:flex;gap:6px;">' +
+            '<a href="/p/' + encodeURI(p.slug) + '" target="_blank" class="btn btn-sm" onclick="event.stopPropagation()">نمایش</a>' +
+            '<button type="button" class="btn btn-sm" onclick="event.stopPropagation();copyUrl(\'' + esc(p.slug) + '\')">کپی لینک</button>' +
+            '</div></div></div>';
+        }).join('');
+
+        Array.prototype.forEach.call(listEl.querySelectorAll('.page-item'), function (el) {
+          el.addEventListener('click', function () {
+            var id = Number(el.getAttribute('data-id'));
+            var pg = pages.find(function (x) { return x.id === id; });
+            if (pg) fillForm(pg);
+          });
+        });
+      }
+
+      window.copyUrl = function (slug) {
+        var u = 'https://www.chinifarsi.ir/p/' + slug;
+        if (navigator.clipboard) navigator.clipboard.writeText(u);
+        toast('لینک کپی شد: ' + u);
+      };
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function addFaqRow(q, a) {
+        var row = document.createElement('div');
+        row.className = 'faq-row';
+        row.innerHTML =
+          '<div style="display:flex;justify-content:space-between;margin-bottom:6px;">' +
+          '<span style="font-size:12px;font-weight:700;color:var(--muted);">سوال و پاسخ</span>' +
+          '<button type="button" class="btn btn-sm btn-danger">حذف</button></div>' +
+          '<input type="text" class="faq-q" placeholder="سوال متداول..." style="margin-bottom:6px;">' +
+          '<textarea class="faq-a" rows="2" placeholder="پاسخ کامل..."></textarea>';
+        row.querySelector('.faq-q').value = q || '';
+        row.querySelector('.faq-a').value = a || '';
+        row.querySelector('button').addEventListener('click', function () { row.remove(); });
+        document.getElementById('faq-list').appendChild(row);
+      }
+
+      function fillForm(p) {
+        document.getElementById('f-id').value = p.id || '';
+        document.getElementById('f-title').value = p.title || '';
+        document.getElementById('f-slug').value = p.slug || '';
+        document.getElementById('f-h1').value = p.h1 || '';
+        document.getElementById('f-eyebrow').value = p.eyebrow || '';
+        document.getElementById('f-category').value = p.category || 'china';
+        document.getElementById('f-published').value = p.published === false ? 'false' : 'true';
+        document.getElementById('f-desc').value = p.meta_description || '';
+        document.getElementById('f-keywords').value = p.keywords || '';
+        document.getElementById('f-content').value = p.content_html || '';
+        document.getElementById('faq-list').innerHTML = '';
+        (Array.isArray(p.faqs_json) ? p.faqs_json : []).forEach(function (f) { addFaqRow(f.q, f.a); });
+        document.getElementById('editor-heading').textContent = p.id ? 'ویرایش صفحه: ' + p.title : 'ساخت صفحه سئو جدید';
+        document.getElementById('btn-delete').style.display = p.id ? 'inline-flex' : 'none';
+        var liveBtn = document.getElementById('btn-open-live');
+        if (p.id && p.slug) {
+          liveBtn.href = '/p/' + p.slug;
+          liveBtn.style.display = 'inline-flex';
+        } else {
+          liveBtn.style.display = 'none';
+        }
+        updateCounters();
+        renderList();
+      }
+
+      function updateCounters() {
+        var t = document.getElementById('f-title').value.length;
+        var d = document.getElementById('f-desc').value.length;
+        var s = document.getElementById('f-slug').value.trim();
+        document.getElementById('cnt-title').textContent = t + ' / 60';
+        document.getElementById('cnt-desc').textContent = d + ' / 160';
+        document.getElementById('slug-preview').textContent = '/p/' + (s || '...');
+        if (previewOn) document.getElementById('preview-wrap').innerHTML = document.getElementById('f-content').value;
+      }
+
+      async function loadPages() {
+        try {
+          var d = await api('admin-list', 'GET');
+          if (d.ok) {
+            pages = d.pages || [];
+            renderList();
+          }
+        } catch (e) {}
+      }
+
+      document.getElementById('f-title').addEventListener('input', updateCounters);
+      document.getElementById('f-desc').addEventListener('input', updateCounters);
+      document.getElementById('f-slug').addEventListener('input', updateCounters);
+      document.getElementById('f-content').addEventListener('input', updateCounters);
+      document.getElementById('search-box').addEventListener('input', renderList);
+      document.getElementById('filter-cat').addEventListener('change', renderList);
+      document.getElementById('btn-refresh').addEventListener('click', loadPages);
+      document.getElementById('btn-add-faq').addEventListener('click', function () { addFaqRow('', ''); });
+      document.getElementById('btn-new-page').addEventListener('click', function () { fillForm({}); });
+      document.getElementById('btn-reset').addEventListener('click', function () { fillForm({}); });
+
+      document.getElementById('btn-toggle-preview').addEventListener('click', function () {
+        previewOn = !previewOn;
+        var pw = document.getElementById('preview-wrap');
+        pw.style.display = previewOn ? 'block' : 'none';
+        if (previewOn) pw.innerHTML = document.getElementById('f-content').value;
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll('[data-ins]'), function (btn) {
+        btn.addEventListener('click', function () {
+          var ta = document.getElementById('f-content');
+          var snippet = btn.getAttribute('data-ins').replace(/\\n/g, '\n');
+          var start = ta.selectionStart || 0;
+          ta.value = ta.value.slice(0, start) + snippet + ta.value.slice(ta.selectionEnd || start);
+          ta.focus();
+          updateCounters();
+        });
+      });
+
+      document.getElementById('page-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var id = Number(document.getElementById('f-id').value || 0);
+        var faqs = [];
+        Array.prototype.forEach.call(document.querySelectorAll('#faq-list .faq-row'), function (r) {
+          var q = r.querySelector('.faq-q').value.trim();
+          var a = r.querySelector('.faq-a').value.trim();
+          if (q && a) faqs.push({ q: q, a: a });
+        });
+        var payload = {
+          id: id || undefined,
+          slug: document.getElementById('f-slug').value.trim(),
+          title: document.getElementById('f-title').value.trim(),
+          h1: document.getElementById('f-h1').value.trim(),
+          eyebrow: document.getElementById('f-eyebrow').value.trim(),
+          category: document.getElementById('f-category').value,
+          published: document.getElementById('f-published').value === 'true',
+          meta_description: document.getElementById('f-desc').value.trim(),
+          keywords: document.getElementById('f-keywords').value.trim(),
+          content_html: document.getElementById('f-content').value,
+          faqs_json: faqs
+        };
+        var res = await api(id ? 'update' : 'create', 'POST', payload);
+        if (res.ok && res.page) {
+          toast(id ? 'صفحه با موفقیت ویرایش شد' : 'صفحه جدید ساخته و منتشر شد');
+          await loadPages();
+          fillForm(res.page);
+        } else {
+          toast('خطا: ' + (res.error || 'نامشخص'));
+        }
+      });
+
+      document.getElementById('btn-delete').addEventListener('click', async function () {
+        var id = Number(document.getElementById('f-id').value || 0);
+        if (!id || !confirm('آیا از حذف دائمی این صفحه مطمئن هستید؟')) return;
+        var res = await api('delete', 'POST', { id: id });
+        if (res.ok) {
+          toast('صفحه حذف شد');
+          fillForm({});
+          await loadPages();
+        }
+      });
+
+      if (getToken()) {
+        showCms();
+        loadPages();
+      } else {
+        showLogin();
+      }
+    })();
+  </script>
+</body>
+</html>

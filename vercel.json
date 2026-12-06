@@ -71,6 +71,14 @@
       "destination": "/website/version.json"
     },
     {
+      "source": "/api/pages",
+      "destination": "/api/pages.js"
+    },
+    {
+      "source": "/p/:slug*",
+      "destination": "/api/pages.js?action=render&slug=:slug*"
+    },
+    {
       "source": "/api/media-proxy",
       "destination": "/api/media-proxy.js"
     },
@@ -109,6 +117,14 @@
     {
       "source": "/app/:path*",
       "destination": "/UI-code/:path*"
+    },
+    {
+      "source": "/admin/pages",
+      "destination": "/tools/admin/pages.html"
+    },
+    {
+      "source": "/admin/pages/",
+      "destination": "/tools/admin/pages.html"
     },
     {
       "source": "/admin/",
@@ -159,6 +175,46 @@
       "destination": "/website/guides/exams.html"
     },
     {
+      "source": "/universities/tsinghua",
+      "destination": "/website/guides/universities/10-unis/tsinghua.html"
+    },
+    {
+      "source": "/universities/peking",
+      "destination": "/website/guides/universities/10-unis/peking.html"
+    },
+    {
+      "source": "/universities/fudan",
+      "destination": "/website/guides/universities/10-unis/fudan.html"
+    },
+    {
+      "source": "/universities/sjtu",
+      "destination": "/website/guides/universities/10-unis/sjtu.html"
+    },
+    {
+      "source": "/universities/zhejiang",
+      "destination": "/website/guides/universities/10-unis/zhejiang.html"
+    },
+    {
+      "source": "/universities/ustc",
+      "destination": "/website/guides/universities/10-unis/ustc.html"
+    },
+    {
+      "source": "/universities/nanjing",
+      "destination": "/website/guides/universities/10-unis/nanjing.html"
+    },
+    {
+      "source": "/universities/wuhan",
+      "destination": "/website/guides/universities/10-unis/wuhan.html"
+    },
+    {
+      "source": "/universities/hit",
+      "destination": "/website/guides/universities/10-unis/hit.html"
+    },
+    {
+      "source": "/universities/blcu",
+      "destination": "/website/guides/universities/10-unis/blcu.html"
+    },
+    {
       "source": "/universities/top",
       "destination": "/website/guides/universities/top-universities.html"
     },
@@ -185,6 +241,10 @@
     {
       "source": "/universities",
       "destination": "/website/guides/universities.html"
+    },
+    {
+      "source": "/scholarships/confucius",
+      "destination": "/website/guides/scholarships/confucius.html"
     },
     {
       "source": "/scholarships",
@@ -331,6 +391,14 @@
           "value": "no-cache, no-store, must-revalidate"
         }
       ]
+    },
+    {
+      "source": "/admin/pages",
+      "destination": "/tools/admin/pages.html"
+    },
+    {
+      "source": "/admin/pages/",
+      "destination": "/tools/admin/pages.html"
     },
     {
       "source": "/admin/",

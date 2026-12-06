@@ -437,9 +437,50 @@
             <p class="idx-desc">فرم‌های JW201/JW202، مدارک سفارت و ثبت اقامت ۳۰ روز اول.</p>
             <span class="idx-link">مشاهده راهنما ←</span>
           </a>
+          <a href="/scholarships/confucius" class="idx-card">
+            <span class="idx-badge">بورسیه کنفوسیوس</span>
+            <div class="idx-title">بورسیه موسسه کنفوسیوس (CIS)</div>
+            <p class="idx-desc">شرایط HSK/HSKK برای دوره‌های زبان چینی، کارشناسی و ارشد.</p>
+            <span class="idx-link">مشاهده راهنما ←</span>
+          </a>
         </div>
       </div>
     </section>
+
+    <section class="idx-section">
+      <div class="container">
+        <h2>🏛️ معرفی ۱۰ دانشگاه برتر چین</h2>
+        <div class="idx-grid">
+          <a href="/universities/tsinghua" class="idx-card"><span class="idx-badge">پکن</span><div class="idx-title">دانشگاه چینهوا (Tsinghua)</div><span class="idx-link">مشاهده صفحه ←</span></a>
+          <a href="/universities/peking" class="idx-card"><span class="idx-badge">پکن</span><div class="idx-title">دانشگاه پکن (Peking)</div><span class="idx-link">مشاهده صفحه ←</span></a>
+          <a href="/universities/fudan" class="idx-card"><span class="idx-badge">شانگهای</span><div class="idx-title">دانشگاه فودان (Fudan)</div><span class="idx-link">مشاهده صفحه ←</span></a>
+          <a href="/universities/sjtu" class="idx-card"><span class="idx-badge">شانگهای</span><div class="idx-title">شانگهای جیائوتونگ (SJTU)</div><span class="idx-link">مشاهده صفحه ←</span></a>
+          <a href="/universities/zhejiang" class="idx-card"><span class="idx-badge">هانگجو</span><div class="idx-title">دانشگاه ژجیانگ (Zhejiang)</div><span class="idx-link">مشاهده صفحه ←</span></a>
+          <a href="/universities/ustc" class="idx-card"><span class="idx-badge">هفی</span><div class="idx-title">علم و فناوری چین (USTC)</div><span class="idx-link">مشاهده صفحه ←</span></a>
+          <a href="/universities/nanjing" class="idx-card"><span class="idx-badge">نانجینگ</span><div class="idx-title">دانشگاه نانجینگ (Nanjing)</div><span class="idx-link">مشاهده صفحه ←</span></a>
+          <a href="/universities/wuhan" class="idx-card"><span class="idx-badge">ووهان</span><div class="idx-title">دانشگاه ووهان (Wuhan)</div><span class="idx-link">مشاهده صفحه ←</span></a>
+          <a href="/universities/hit" class="idx-card"><span class="idx-badge">هاربین</span><div class="idx-title">مؤسسه فناوری هاربین (HIT)</div><span class="idx-link">مشاهده صفحه ←</span></a>
+          <a href="/universities/blcu" class="idx-card"><span class="idx-badge">پکن</span><div class="idx-title">دانشگاه زبان و فرهنگ پکن (BLCU)</div><span class="idx-link">مشاهده صفحه ←</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="idx-section" id="custom-pages-sec" style="display:none;">
+      <div class="container">
+        <h2>📝 مقالات و راهنماهای جدید</h2>
+        <div class="idx-grid" id="custom-pages-grid"></div>
+      </div>
+    </section>
+    <script>
+      fetch('/api/pages?action=list-public').then(function(r){return r.json()}).then(function(d){
+        if(!d||!d.ok||!d.pages||!d.pages.length)return;
+        var sec=document.getElementById('custom-pages-sec'),grid=document.getElementById('custom-pages-grid');
+        sec.style.display='block';
+        grid.innerHTML=d.pages.map(function(p){
+          return '<a href="/p/'+encodeURI(p.slug)+'" class="idx-card"><span class="idx-badge">'+(p.eyebrow||p.category||'مقاله')+'</span><div class="idx-title">'+(p.h1||p.title)+'</div><p class="idx-desc">'+(p.meta_description||'')+'</p><span class="idx-link">مطالعه ←</span></a>';
+        }).join('');
+      }).catch(function(){});
+    </script>
 
     <section class="idx-section" style="background: var(--sec-sage); border-top: 1px solid rgba(16,185,129,0.1); border-bottom: 1px solid rgba(16,185,129,0.1);">
       <div class="container">
