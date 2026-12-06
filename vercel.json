@@ -127,6 +127,30 @@
       "destination": "/tools/admin/:path*"
     },
     {
+      "source": "/china",
+      "destination": "/website/guides/china.html"
+    },
+    {
+      "source": "/exams",
+      "destination": "/website/guides/exams.html"
+    },
+    {
+      "source": "/universities",
+      "destination": "/website/guides/universities.html"
+    },
+    {
+      "source": "/scholarships",
+      "destination": "/website/guides/scholarships.html"
+    },
+    {
+      "source": "/hsk",
+      "destination": "/website/guides/hsk.html"
+    },
+    {
+      "source": "/learn-chinese",
+      "destination": "/website/guides/learn-chinese.html"
+    },
+    {
       "source": "/index-page",
       "destination": "/website/index-page.html"
     },
