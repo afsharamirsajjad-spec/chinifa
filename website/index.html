@@ -116,11 +116,16 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/Vazirmatn-Variable.woff2" crossorigin>
 
   <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('/assets/Vazirmatn-Variable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
     :root {
       --sage: #52C48A;
       --sage-dark: #10B981;
@@ -184,9 +189,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.96);
       border-bottom: 1px solid rgba(16, 185, 129, 0.12);
     }
 
@@ -793,7 +796,7 @@
     .toon-phone-bg {
       flex: 1;
       position: relative;
-      background-image: url('assets/bg_station1.jpg');
+      background-image: url('/assets/bg_station1.webp');
       background-size: cover;
       background-position: center top;
       padding: 14px;
@@ -1433,8 +1436,8 @@
         </div>
 
         <div class="toon-dragon-side" aria-hidden="true">
-          <img src="assets/mascot_dragon_body.png" alt="اژدهای همراه اپلیکیشن چینی‌فا" loading="lazy" onerror="this.style.opacity='0'">
-          <img src="assets/mascot_dragon_arm.png" alt="دست متحرک اژدهای چینی‌فا" loading="lazy" onerror="this.style.opacity='0'">
+          <img src="/assets/mascot_dragon_body.webp" alt="اژدهای همراه اپلیکیشن چینی‌فا" loading="lazy" onerror="this.style.opacity='0'">
+          <img src="/assets/mascot_dragon_arm.webp" alt="دست متحرک اژدهای چینی‌فا" loading="lazy" onerror="this.style.opacity='0'">
         </div>
       </div>
     </div>

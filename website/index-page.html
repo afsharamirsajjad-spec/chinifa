@@ -60,11 +60,16 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/Vazirmatn-Variable.woff2" crossorigin>
 
   <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('/assets/Vazirmatn-Variable.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
     :root {
       --sage: #52C48A;
       --sage-dark: #10B981;
