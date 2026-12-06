@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>فهرست کامل و نقشه سایت (Index) | chinifarsi (چینی‌فارسی) — اپلیکیشن chinifa</title>
-  <meta name="description" content="صفحه فهرست کامل (Index Page) وب‌سایت چینی‌فارسی (chinifarsi) و اپلیکیشن چینی‌فا (chinifa): دسترسی مستقیم به تمام ۱۵ درس HSK 1، آموزش پین‌یین، رسم کاراکتر هانزی، وب‌اپ و دانلود نسخه اندروید.">
-  <meta name="keywords" content="فهرست درس‌های چینی, نقشه سایت چینی فارسی, chinifarsi index, chinifa HSK 1, آموزش پین‌یین, آموزش زبان چینی">
+  <meta name="description" content="صفحه فهرست کامل (Index Page) وب‌سایت چینی‌فارسی (chinifarsi): دسترسی سریع به تمام راهنماهای چین‌شناسی، آزمون‌های HSK/HSKK، ۱۰ دانشگاه برتر چین، بورسیه کنفوسیوس و CSC، و ۱۵ درس HSK 1 در وب‌اپ chinifa.">
+  <meta name="keywords" content="فهرست درس‌های چینی, نقشه سایت چینی فارسی, چین شناسی, دانشگاه های چین, آزمون HSK, بورسیه کنفوسیوس, chinifarsi index, chinifa HSK 1">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#10B981">
   <link rel="canonical" href="https://www.chinifarsi.ir/index-page">
@@ -472,12 +472,13 @@
       </div>
     </section>
     <script>
+      function _esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
       fetch('/api/pages?action=list-public').then(function(r){return r.json()}).then(function(d){
         if(!d||!d.ok||!d.pages||!d.pages.length)return;
         var sec=document.getElementById('custom-pages-sec'),grid=document.getElementById('custom-pages-grid');
         sec.style.display='block';
         grid.innerHTML=d.pages.map(function(p){
-          return '<a href="/p/'+encodeURI(p.slug)+'" class="idx-card"><span class="idx-badge">'+(p.eyebrow||p.category||'مقاله')+'</span><div class="idx-title">'+(p.h1||p.title)+'</div><p class="idx-desc">'+(p.meta_description||'')+'</p><span class="idx-link">مطالعه ←</span></a>';
+          return '<a href="/p/'+encodeURI(p.slug)+'" class="idx-card"><span class="idx-badge">'+_esc(p.eyebrow||p.category||'مقاله')+'</span><div class="idx-title">'+_esc(p.h1||p.title)+'</div><p class="idx-desc">'+_esc(p.meta_description||'')+'</p><span class="idx-link">مطالعه ←</span></a>';
         }).join('');
       }).catch(function(){});
     </script>

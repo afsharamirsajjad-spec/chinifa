@@ -71,6 +71,10 @@
       "destination": "/website/version.json"
     },
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/pages.js?action=sitemap"
+    },
+    {
       "source": "/api/pages",
       "destination": "/api/pages.js"
     },

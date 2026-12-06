@@ -226,6 +226,38 @@ module.exports = async function (req, res) {
       return res.status(200).json({ ok: true, pages: r.rows });
     }
 
+    // Public: Dynamic Sitemap XML (static routes + published CMS pages)
+    if (action === "sitemap") {
+      const staticUrls = [
+        ["/", "1.0"], ["/index-page", "0.9"], ["/china", "0.9"], ["/exams", "0.9"],
+        ["/exams/hsk-register", "0.8"], ["/exams/hsk-1-2", "0.8"], ["/exams/hsk-3-4", "0.8"],
+        ["/exams/hsk-5-6", "0.8"], ["/exams/hskk", "0.8"], ["/exams/bct-yct-university", "0.8"],
+        ["/universities", "0.9"], ["/universities/top", "0.8"], ["/universities/medicine-mbbs", "0.8"],
+        ["/universities/engineering-ai", "0.8"], ["/universities/csc-cis", "0.8"],
+        ["/universities/living-costs", "0.8"], ["/universities/student-visa", "0.8"],
+        ["/universities/tsinghua", "0.8"], ["/universities/peking", "0.8"], ["/universities/fudan", "0.8"],
+        ["/universities/sjtu", "0.8"], ["/universities/zhejiang", "0.8"], ["/universities/ustc", "0.8"],
+        ["/universities/nanjing", "0.8"], ["/universities/wuhan", "0.8"], ["/universities/hit", "0.8"],
+        ["/universities/blcu", "0.8"], ["/scholarships", "0.9"], ["/scholarships/confucius", "0.8"],
+        ["/hsk", "0.9"], ["/learn-chinese", "0.9"], ["/app/", "0.9"]
+      ];
+      let dynamicRows = [];
+      try {
+        const r = await pool.query(`SELECT slug, updated_at FROM public.chinifa_seo_pages WHERE published = true ORDER BY updated_at DESC LIMIT 500`);
+        dynamicRows = r.rows || [];
+      } catch (_) {}
+      const today = new Date().toISOString().slice(0, 10);
+      const xmlItems = staticUrls.map(([u, pr]) =>
+        `  <url><loc>https://www.chinifarsi.ir${u}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>${pr}</priority></url>`
+      ).concat(dynamicRows.map((p) => {
+        const lm = (p.updated_at ? new Date(p.updated_at) : new Date()).toISOString().slice(0, 10);
+        return `  <url><loc>https://www.chinifarsi.ir/p/${encodeURI(p.slug)}</loc><lastmod>${lm}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`;
+      }));
+      res.setHeader("Content-Type", "application/xml; charset=utf-8");
+      res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
+      return res.status(200).send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${xmlItems.join("\n")}\n</urlset>`);
+    }
+
     // Admin actions require valid cfa.* Bearer token
     const admin = verifyAdminToken(req);
     if (!admin) return res.status(401).json({ ok: false, error: "unauthorized" });
