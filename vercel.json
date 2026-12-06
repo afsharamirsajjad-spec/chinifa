@@ -75,8 +75,8 @@
       "destination": "/api/pages.js"
     },
     {
-      "source": "/p/:slug*",
-      "destination": "/api/pages.js?action=render&slug=:slug*"
+      "source": "/p/:slug",
+      "destination": "/api/pages.js?action=render&slug=:slug"
     },
     {
       "source": "/api/media-proxy",
