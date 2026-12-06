@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>بررسی صوت درس‌های HSK1 · چینی‌فا</title>
+<style>
+@font-face{font-family:"Vazirmatn";font-weight:100 900;font-display:swap;src:url("/app/css/fonts/Vazirmatn-Variable.woff2") format("woff2"),url("/UI-code/css/fonts/Vazirmatn-Variable.woff2") format("woff2"),url("css/fonts/Vazirmatn-Variable.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans SC";font-weight:400 800;font-display:swap;src:url("/app/css/fonts/NotoSansSC-chinifa.woff2") format("woff2"),url("/UI-code/css/fonts/NotoSansSC-chinifa.woff2") format("woff2"),url("css/fonts/NotoSansSC-chinifa.woff2") format("woff2")}
+:root{--bg:#F8FAFC;--panel:#FFF;--line:#E2E8F0;--text:#1F2933;--text2:#64748B;--blue:#0EA5E9;--blue-d:#0284C7;--blue-bg:#E0F2FE;--green:#58CC02;--green-bg:#EAFBDD;--gold:#EAB308;--gold-bg:#FEF9C3;--red:#FF4B4B;--red-d:#D72C2C;--red-bg:#FFE5E5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Vazirmatn,"Segoe UI",Tahoma,sans-serif}
+.zh,.py,.ltr{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+header.bar{position:sticky;top:0;z-index:5;background:rgba(248,250,252,.97);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+header.bar h1{font-size:16px;margin:0}
+header.bar select{padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:700;max-width:100%}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-weight:700;font-size:13px;color:var(--text2)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.count{font-size:13px;color:var(--text2)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 14px 60px}
+.hint{font-size:12.5px;color:var(--text2);margin:10px 0 0;line-height:1.9}
+details.node{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
+details.node>summary{cursor:pointer;padding:10px 14px;font-weight:800;display:flex;gap:10px;align-items:center;list-style:none}
+details.node>summary::-webkit-details-marker{display:none}
+details.node>summary::before{content:"◂";color:var(--text2)}
+details.node[open]>summary::before{content:"▾"}
+.sub{font-size:12.5px;color:var(--text2);font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;padding:9px 14px;border-top:1px solid var(--line);direction:ltr}
+.row.hide{display:none}
+.row .main{min-width:0;text-align:left}
+.row .zh{font-size:22px;font-weight:800;line-height:1.45;word-break:break-word}
+.row .via{font:600 13px/1.6 Vazirmatn,"Segoe UI",Tahoma,sans-serif;color:var(--text2);margin-left:10px;white-space:nowrap}
+.row .meta{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;color:var(--text2);margin-top:2px}
+.row .meta .fa,.row .meta .kind{unicode-bidi:plaintext}
+.row .meta .py{font-weight:700;color:var(--blue-d)}
+.row .act{display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:310px}
+.keys{display:flex;gap:8px;align-items:center}
+.play{width:52px;height:44px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 3px 0 var(--blue-d)}
+.play:active{transform:translateY(2px);box-shadow:0 1px 0 var(--blue-d)}
+.play.alt{width:auto;padding:0 12px;font-size:13px;font-weight:800;background:#fff;color:var(--blue-d);border:1px solid var(--blue);box-shadow:0 3px 0 #BAE6FD}
+.st{height:44px;min-width:92px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:800;font-size:13px;white-space:nowrap}
+.st.s-ok{background:var(--green-bg);border-color:var(--green);color:#3E9D00}
+.st.s-wrong,.st.s-silent{background:var(--red-bg);border-color:var(--red);color:var(--red-d)}
+.st.s-bad{background:var(--gold-bg);border-color:var(--gold);color:#A16207}
+.badge{font-size:12px;color:var(--text2);text-align:right;line-height:1.6;max-width:310px}
+.badge code{unicode-bidi:embed;font:12px Consolas,"Courier New",monospace;color:#334155}
+.badge .fb{color:#B45309;font-weight:700}
+.badge .miss{color:var(--red-d);font-weight:800}
+.badge .dur{color:#64748B}
+.src-tag{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:800;margin-inline-start:6px;vertical-align:middle}
+.src-book{background:var(--green-bg);color:#2F7D00;border:1px solid #B7EB8F}
+.src-tts{background:var(--gold-bg);color:#92400E;border:1px solid #FDE68A}
+.src-syl{background:var(--blue-bg);color:#0369A1;border:1px solid #BAE6FD}
+.src-other{background:#F1F5F9;color:#475569;border:1px solid #CBD5E1}
+.row.is-wrong,.row.is-silent{background:#FFF6F6}
+.row.is-bad{background:#FFFCEB}
+.row.is-now{background:var(--blue-bg)}
+.row.is-short .badge .dur{color:var(--red-d);font-weight:800}
+.notewrap{grid-column:1 / -1;margin-top:4px}
+.note{width:100%;padding:6px 10px;border:1px solid var(--line);border-radius:10px;font-size:13px;background:#fff}
+details.tok{border-top:1px solid var(--line);background:#F8FAFC}
+details.tok>summary{cursor:pointer;padding:8px 14px;font-size:13px;font-weight:800;color:var(--text2);list-style:none}
+details.tok>summary::-webkit-details-marker{display:none}
+.report{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:12px;padding:10px 14px}
+.report>summary{cursor:pointer;font-weight:800;list-style:none}
+.report>summary::-webkit-details-marker{display:none}
+.report textarea{width:100%;min-height:170px;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:12px;font:13px/1.8 Vazirmatn,Consolas,monospace;background:#fff;resize:vertical}
+.btn{padding:7px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:800;cursor:pointer;margin:8px 0 0 6px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+body.list .report,body.list #filters,body.list .st,body.list .notewrap,body.list #saveBtn,body.list #listBtn,body.list .swap{display:none}
+.swap{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:15px}
+.swap:active{transform:translateY(1px)}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ov.show{display:flex}
+.dlg{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:82vh;overflow:auto;padding:16px;direction:rtl;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.dlg h3{margin:10px 0 4px;font-size:14.5px}
+.cand{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin-top:6px;direction:ltr}
+.cand code{font:12px Consolas,"Courier New",monospace;color:#334155;white-space:nowrap}
+.cand .key{font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cand .fa-side{direction:rtl;margin-inline-start:auto;display:flex;gap:6px;align-items:center;flex-shrink:0}
+.mini{padding:5px 10px;border-radius:10px;border:1px solid var(--blue);background:#fff;color:var(--blue-d);font-weight:800;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.mini.dark{background:var(--blue);color:#fff}
+.mini.gray{border-color:var(--line);color:var(--text2)}
+.mini[disabled]{opacity:.55;cursor:not-allowed}
+.err{max-width:700px;margin:40px auto;padding:18px;background:var(--red-bg);border:1px solid var(--red);border-radius:14px;line-height:2}
+@media (max-width:640px){.row .zh{font-size:19px}.row .act,.badge{max-width:56vw}.st{min-width:0;padding:0 8px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>بررسی صوت HSK1</h1>
+  <select id="lessonSel" aria-label="درس"></select>
+  <div class="chips" id="filters"></div>
+  <div class="count" id="count"></div>
+  <button class="btn pri" id="saveBtn" type="button" style="margin:0">💾 ذخیره تگ‌ها</button>
+  <button class="btn" id="listBtn" type="button" style="margin:0">📋 لیست همه‌ی تلفظ‌ها</button>
+  <a class="btn" id="backLink" href="#" hidden style="margin:0;text-decoration:none">↩ برگشت به حالت بررسی</a>
+</header>
+<div class="wrap">
+  <p class="hint">هنزی سمت چپ، دکمه‌ی صدا سمت راست. هر ردیف دقیقاً همان چیزی را پخش می‌کند که خودِ درس برای آن متن پخش می‌کند (همان منطق <code>lesson.html</code>). عددِ کنار نام فایل، مدت صداست. روی دکمه‌ی «بررسی؟» بزن تا وضعیتش عوض شود؛ بعد در «گزارش مشکلات» متن آماده را کپی کن.</p>
+  <details class="report" id="report">
+    <summary id="reportSum"></summary>
+    <p class="hint">متن زیر را کپی کن و بفرست تا مشکلات برطرف شوند.</p>
+    <textarea id="reportText" readonly></textarea>
+    <button class="btn pri" id="copyBtn" type="button">کپی گزارش</button><button class="btn" id="clearBtn" type="button">پاک‌کردن همه‌ی علامت‌ها</button><button class="btn" id="importBtn" type="button">بارگذاری فایل علامت‌ها</button><input id="importFile" type="file" accept="application/json,.json" hidden>
+  </details>
+  <main id="list"></main>
+</div>
+<noscript>برای این صفحه جاوااسکریپت لازم است.</noscript>
+
+<script>
+(function () {
+  'use strict';
+  // The app lives under /app/ on the local admin server and in production. This page deliberately sits outside
+  // that folder: the app's service worker (scope /app/) answers media requests cache-first, so a page inside it
+  // would keep playing a clip that was regenerated on disk until the worker's cache key is bumped.
+  // pickBase() probes where the app assets actually live and reassigns APP before anything loads.
+  var APP = '/app/';
+  var BASES = ['/app/', '/UI-code/', './'];
+  var PYL = 'a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü';
+  var PURE_PY = new RegExp('^[' + PYL + '\\s]+$', 'i');
+  var NOT_SYL = new RegExp('[^' + PYL + ']', 'g');
+
+  function isZh(s) { return /[\u3400-\u9fff]/.test(String(s || '')); }
+  function faNum(n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function getJSON(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(url + ' → HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  function loadLS(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+  function saveLS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  // ---- live copies of the lookup tables lesson.html speaks with, so this page never drifts from the lesson page
+  function varSource(html, name) {
+    var at = html.indexOf('var ' + name + ' = ');
+    if (at < 0) throw new Error('در lesson.html پیدا نشد: var ' + name);
+    var i = at + ('var ' + name + ' = ').length;
+    var open = html.charAt(i), close = open === '{' ? '}' : ']';
+    var depth = 0, q = '', escd = false;
+    for (var j = i; j < html.length; j++) {
+      var ch = html.charAt(j);
+      if (q) { if (escd) escd = false; else if (ch === '\\') escd = true; else if (ch === q) q = ''; continue; }
+      if (ch === '"' || ch === "'") { q = ch; continue; }
+      if (ch === open) depth++;
+      else if (ch === close) { depth--; if (!depth) return html.slice(i, j + 1); }
+    }
+    throw new Error('پایان ' + name + ' در lesson.html پیدا نشد');
+  }
+  // They are JS object literals (unquoted keys, single quotes), not JSON.
+  function varValue(html, name) { return new Function('return (' + varSource(html, name) + ');')(); }
+
+  // ---- ports of the lesson.html helpers. `c` is the per-lesson table set (see makeCtx).
+  function cleanText(t) {
+    return String(t || '').trim()
+      .replace(/^[A-Za-z0-9_]+[:：]\s*/, '')
+      .replace(/\s*[（(][^)）]*[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü\s'’\-]+[^)）]*[)）]/g, '')
+      .replace(/\s+[A-Za-z][:：]\s*/g, '،')
+      .trim();
+  }
+  function noPunct(c) {
+    return c.replace(/[。．.！!？?，,、；;：:\s—\-]+$/g, '').replace(/^[。．.！!？?，,、；;：:\s—\-]+/g, '').trim();
+  }
+  function lookupExactPy(c, s) {
+    if (!s) return '';
+    if (c.LEX[s] && c.LEX[s].py) return c.LEX[s].py;
+    if (c.GP[s]) return c.GP[s];
+    var stripped = s.replace(/[。！？!?.,，、—\-]+/g, '').trim();
+    if (stripped) {
+      if (c.LEX[stripped] && c.LEX[stripped].py) return c.LEX[stripped].py;
+      if (c.GP[stripped]) return c.GP[stripped];
+      for (var k in c.GP) { if (k.replace(/[。！？!?.,，、]+$/, '').trim() === stripped) return c.GP[k]; }
+    }
+    return '';
+  }
+  function tokenizeZh(c, sentence) {
+    var keys = Object.keys(c.LEX).sort(function (a, b) { return b.length - a.length; });
+    var out = [], s = String(sentence || ''), i = 0;
+    while (i < s.length) {
+      if (/[，。！？、,.!\s]/.test(s.charAt(i))) { out.push({ text: s.charAt(i), isPunct: true }); i++; continue; }
+      var matched = null;
+      for (var k = 0; k < keys.length; k++) { if (s.slice(i, i + keys[k].length) === keys[k]) { matched = keys[k]; break; } }
+      if (matched) { out.push({ text: matched, isPunct: false }); i += matched.length; }
+      else { out.push({ text: s.charAt(i), isPunct: false }); i++; }
+    }
+    return out;
+  }
+  function getPinyinForText(c, text) {
+    var s = String(text || '').trim();
+    if (!s || !isZh(s)) return '';
+    var exact = lookupExactPy(c, s);
+    if (exact) return exact;
+    var out = [];
+    s.replace(/[＿_]+/g, ' ___ ').split(/( ___ )/).forEach(function (seg) {
+      if (seg === ' ___ ') { out.push('___'); return; }
+      tokenizeZh(c, seg).forEach(function (tk) {
+        if (tk.isPunct) {
+          if (tk.text === '，' || tk.text === ',') out.push(',');
+          else if (tk.text === '！' || tk.text === '!') out.push('!');
+          else if (tk.text === '。' || tk.text === '.') out.push('.');
+          else if (tk.text === '？' || tk.text === '?') out.push('?');
+        } else {
+          var p = (c.LEX[tk.text] && c.LEX[tk.text].py) || c.GP[tk.text] || '';
+          if (p) out.push(p);
+        }
+      });
+    });
+    return out.join(' ').replace(/\s+([,!?.])/g, '$1').trim();
+  }
+  // Same greedy split as segmentPinyinToCodes, but it also remembers the pieces that found no clip.
+  function chainDetail(pyStr) {
+    var codes = [], parts = [], dropped = '';
+    String(pyStr || '').toLowerCase().split(/[\s,，.。!！?？;；:：'’\-]+/).forEach(function (w) {
+      var s = w.replace(NOT_SYL, '');
+      if (!s) return;
+      if (S.SYL[s]) { codes.push(S.SYL[s]); parts.push(s); return; }
+      while (s.length > 0) {
+        var hit = null;
+        for (var len = Math.min(s.length, 7); len > 0; len--) { if (S.SYL[s.slice(0, len)]) { hit = s.slice(0, len); break; } }
+        if (hit) { codes.push(S.SYL[hit]); parts.push(hit); s = s.slice(hit.length); }
+        else { dropped += s.charAt(0); parts.push(s.charAt(0) + '⚠'); s = s.slice(1); }
+      }
+    });
+    return { codes: codes, parts: parts, dropped: dropped };
+  }
+  function extractQuestionAudio(c, q) {
+    var m = String(q || '').match(/«([^»]+)»/g);
+    if (!m) return '';
+    for (var i = m.length - 1; i >= 0; i--) {
+      var cleaned = m[i].slice(1, -1).trim().replace(/\s*\([^)]*\)/g, '').trim();
+      if (isZh(cleaned) || c.P2Z[cleaned.toLowerCase()]) return cleaned;
+    }
+    return '';
+  }
+
+  // registerLessonLexicon(): the lesson page only knows the words of the lesson it has loaded.
+  function makeCtx(lesson) {
+    var b = S.base, c = { LEX: Object.assign({}, b.LEXICON), GP: Object.assign({}, b.GLOBAL_PINYIN_MAP), P2Z: Object.assign({}, b.PY_TO_SPEAK), POOL: b.ALL_PINYIN_POOL.slice() };
+    Object.keys(b.EXTRA_PLURALS).forEach(function (k) {
+      if (!c.LEX[k]) c.LEX[k] = b.EXTRA_PLURALS[k];
+      if (!c.GP[k]) c.GP[k] = b.EXTRA_PLURALS[k].py;
+    });
+    (lesson.nodes || []).forEach(function (n) {
+      (n.words || []).forEach(function (w) {
+        if (w.zh && !c.LEX[w.zh]) c.LEX[w.zh] = { py: w.pinyin || '', fa: w.fa || '' };
+        if (w.pinyin && w.zh && !c.P2Z[w.pinyin.toLowerCase()]) c.P2Z[w.pinyin.toLowerCase()] = w.zh;
+        if (w.pinyin && c.POOL.indexOf(w.pinyin) < 0) c.POOL.push(w.pinyin);
+      });
+      (n.lines || []).forEach(function (ln) { if (ln.zh && ln.pinyin && !c.GP[ln.zh]) c.GP[ln.zh] = ln.pinyin; });
+      (n.examples || []).forEach(function (ex) { if (ex.zh && ex.pinyin && !c.GP[ex.zh]) c.GP[ex.zh] = ex.pinyin; });
+    });
+    return c;
+  }
+
+  function normSpeechKey(s) {
+    return String(s || '')
+      .trim()
+      .replace(/^[A-Za-z0-9_]+[:：]\s*/, '')
+      .replace(/\s*[（(][^)）]*[)）]/g, '')
+      .replace(/[。．.！!？?，,、；;：:\s—\-]+/g, '')
+      .trim();
+  }
+  function buildSpeechNormIndex(idx) {
+    var norm = {};
+    if (!idx) return norm;
+    Object.keys(idx).forEach(function (k) {
+      if (k.indexOf('(') === -1 && k.indexOf('（') === -1) {
+        var nk = normSpeechKey(k);
+        if (nk && !norm[nk]) norm[nk] = idx[k];
+      }
+    });
+    Object.keys(idx).forEach(function (k) {
+      var nk = normSpeechKey(k);
+      if (nk && !norm[nk]) norm[nk] = idx[k];
+    });
+    return norm;
+  }
+
+  // What speakZh() does with one text: recorded clip first, then fallbackAfterSpeechMiss().
+  function resolve(c, t) {
+    t = String(t == null ? '' : t).trim();
+    if (!t) return null;
+    var cl = cleanText(t), np = noPunct(cl), nk = normSpeechKey(cl);
+    var py = isZh(cl) ? getPinyinForText(c, cl) : cl;
+    var code = S.SP[t] || S.SP[cl] || S.SP[np] || (S.SP_NORM && S.SP_NORM[nk]);
+    if (code) return { kind: 'clip', code: code, url: APP + 'content/speech/' + code + '.mp3', key: S.SP[t] ? t : (S.SP[cl] ? cl : (S.SP[np] ? np : nk)), clean: cl, py: py };
+    var isSentence = isZh(cl) && (cl.length >= 2 || /[\s,。？！，?!]/.test(cl));
+    var det = chainDetail(py);
+    var base = { clean: cl, py: py, codes: det.codes, parts: det.parts, dropped: det.dropped };
+    // A sentence without a clip goes to Google TTS in the Android app (on the web with a Chinese voice: device TTS);
+    // a single character or pinyin goes straight to syllable clips. Both end on syllables when that fails.
+    if (isSentence) return Object.assign({ kind: 'google' }, base);
+    if (det.codes.length) return Object.assign({ kind: 'syllables' }, base);
+    return { kind: 'tts', clean: cl, py: py };
+  }
+  // A clip whose file is missing: the lesson's onerror/onClipFail handler does exactly this.
+  function resolveFallback(c, res) {
+    var det = chainDetail(res.py);
+    return Object.assign({}, res, { kind: det.codes.length ? 'syllables' : 'tts', codes: det.codes, parts: det.parts, dropped: det.dropped, missing: res.url });
+  }
+  function sayDirect(c, text) { return { text: String(text || '').trim(), res: resolve(c, text) }; }
+  function sayOption(c, text) {
+    var s = String(text || '').trim(), lower = s.toLowerCase(), target = null;
+    if (PURE_PY.test(s) && !/\s/.test(s) && S.SYL[lower]) return { text: lower, via: '', res: resolve(c, lower) };
+    if (c.P2Z[lower] && PURE_PY.test(s)) target = c.P2Z[lower];
+    else if (isZh(s)) target = s;
+    else if (c.P2Z[lower]) target = c.P2Z[lower];
+    if (!target) return null; // speakOption stays silent
+    return { text: target, via: target === s ? '' : target, res: resolve(c, target) };
+  }
+
+  // ---- every sound one lesson can play
+  var K = {
+    word: 'واژه', line: 'جمله‌ی مکالمه', tok: 'واژه‌ی قابل‌لمس در مکالمه', djoin: 'جمله‌ی مرتب‌شده (دور ۳ مکالمه)',
+    tone: 'کارت تُن (کلیک)', sample: 'نمونه‌ی تمرین تلفظ', example: 'مثال', q: 'صدای سوال', opt: 'گزینه',
+    pair: 'جفت‌سازی', tile: 'کاشی مرتب‌سازی', ojoin: 'جمله‌ی مرتب‌شده', pill: 'قرص پین‌یین (تمرین «این واژه چه صدایی دارد؟»)'
+  };
+  function buildItems(L, c) {
+    var items = [], seen = {};
+    function add(ni, node, kind, zh, meta, speak) {
+      if (!speak || !speak.res || !speak.text) return;
+      var dup = ni + '|' + speak.text;
+      if (seen[dup]) return; // the same sound twice inside one node
+      seen[dup] = 1;
+      items.push({ ni: ni, node: node, kind: kind, zh: zh, py: meta.py || '', fa: meta.fa || '', speak: speak, order: items.length,
+        key: speak.res.kind === 'clip' ? 'speech/' + speak.res.code : 'text:' + speak.text });
+    }
+    function addExercises(ni, node) {
+      (node.exercises || []).forEach(function (ex) {
+        if (ex.type === 'mcq') {
+          var qa = extractQuestionAudio(c, ex.question);
+          if (qa) add(ni, node, K.q, qa, {}, sayOption(c, qa));
+          (ex.options || []).forEach(function (o) { add(ni, node, K.opt, o, {}, sayOption(c, o)); });
+        } else if (ex.type === 'match') {
+          (ex.pairs || []).forEach(function (p) { add(ni, node, K.pair, p.zh, { fa: p.fa }, sayDirect(c, p.zh)); });
+        } else if (ex.type === 'order') {
+          (ex.parts || []).forEach(function (p) { add(ni, node, K.tile, p, {}, sayDirect(c, p)); });
+          if (ex.correct_order) add(ni, node, K.ojoin, ex.correct_order.join(''), {}, sayDirect(c, ex.correct_order.join('')));
+        }
+      });
+    }
+    (L.nodes || []).forEach(function (node, ni) {
+      (node.words || []).forEach(function (w) { add(ni, node, K.word, w.zh, { py: w.pinyin, fa: w.fa }, sayDirect(c, w.zh)); });
+      (node.lines || []).forEach(function (ln) { add(ni, node, K.line, ln.zh, { py: ln.pinyin, fa: ln.fa }, sayDirect(c, ln.zh)); });
+      if (node.type === 'dialogue' && (node.lines || []).length >= 2) {
+        var toks = tokenizeZh(c, node.lines[node.lines.length - 1].zh).filter(function (t) { return !t.isPunct; }).map(function (t) { return t.text; });
+        if (toks.length >= 2) add(ni, node, K.djoin, toks.join(''), {}, sayDirect(c, toks.join('')));
+      }
+      (node.examples || []).forEach(function (ex, ei) {
+        if (node.type === 'pronunciation') {
+          // a one-character tone card speaks its pinyin, i.e. a syllable clip
+          var target = (ex.zh && ex.zh.length === 1 && ex.pinyin && !/\s/.test(ex.pinyin.trim())) ? ex.pinyin : ex.zh;
+          add(ni, node, K.tone, ex.zh, { py: ex.pinyin, fa: ex.fa }, sayDirect(c, target));
+          if (ei === 0 && target !== ex.zh) add(ni, node, K.sample, ex.zh, { py: ex.pinyin, fa: ex.fa }, sayDirect(c, ex.zh));
+        } else {
+          add(ni, node, K.example, ex.zh, { py: ex.pinyin, fa: ex.fa }, sayDirect(c, ex.zh));
+        }
+      });
+      addExercises(ni, node);
+    });
+    // tappable dialogue tokens come last inside their node
+    (L.nodes || []).forEach(function (node, ni) {
+      var done = {};
+      (node.lines || []).forEach(function (ln) {
+        tokenizeZh(c, ln.zh).forEach(function (tk) {
+          if (tk.isPunct || done[tk.text]) return;
+          done[tk.text] = 1;
+          add(ni, node, K.tok, tk.text, { py: getPinyinForText(c, tk.text) }, sayDirect(c, tk.text));
+        });
+      });
+    });
+    // pinyin pills of the "what does this word sound like?" drill, in one section after the last node
+    var last = (L.nodes || []).length;
+    c.POOL.forEach(function (p) { add(last, null, K.pill, p, {}, sayOption(c, p)); });
+    items.sort(function (a, b) { return a.ni - b.ni || a.order - b.order; });
+    return items;
+  }
+
+  // ---- playback
+  var S = { lessons: [], byNo: {}, SP: {}, SYL: {}, base: null };
+  var UI = { lesson: null, filter: 'all', items: [] };
+  var Flags = loadLS('chinifa.audiocheck.flags.v1', {});
+  var LIST_MODE = new URLSearchParams(location.search).get('view') === 'list';
+  if (LIST_MODE) document.body.classList.add('list');
+  var seq = 0, live = [], chainTimer = null, nowRow = null, loadSeq = 0;
+  var clips = {}; // url -> { url: objectURL, dur: seconds, p: pending promise, err: message }
+  function loadClip(url) {
+    var e = clips[url];
+    if (e) return e.err ? Promise.reject(new Error(e.err)) : (e.url ? Promise.resolve(e) : e.p);
+    e = clips[url] = {};
+    // 'reload' always asks the server, so a clip regenerated on disk is heard fresh on the next page load
+    e.p = fetch(url, { cache: 'reload' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      e.url = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
+      e.p = null;
+      var a = new Audio();
+      a.preload = 'metadata';
+      a.onloadedmetadata = function () { e.dur = a.duration; onClip(url); };
+      a.onerror = function () { e.err = e.err || 'نامعتبر'; onClip(url); };
+      a.src = e.url;
+      return e;
+    }).catch(function (err) {
+      e.p = null;
+      e.err = (err && err.message) || String(err);
+      onClip(url);
+      throw err;
+    });
+    return e.p;
+  }
+  function kill(a) { a.onended = a.onerror = null; try { a.pause(); } catch (e) {} }
+  function setNow(el) { if (nowRow) nowRow.classList.remove('is-now'); nowRow = el; if (el) el.classList.add('is-now'); }
+  function stopAll() {
+    seq++;
+    if (chainTimer) { clearTimeout(chainTimer); chainTimer = null; }
+    live.forEach(kill);
+    live = [];
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    setNow(null);
+  }
+  function flash(row, msg) {
+    var b = row.querySelector('.badge');
+    if (!b) return;
+    var s = document.createElement('span');
+    s.className = 'miss';
+    s.textContent = msg;
+    b.appendChild(s);
+    setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 3000);
+  }
+  function playClip(e, my, row) {
+    var a = new Audio(e.url);
+    live.push(a);
+    a.onended = a.onerror = function () { if (my === seq) setNow(null); };
+    a.play().catch(function () { if (my === seq) { setNow(null); flash(row, 'پخش نشد'); } });
+  }
+  function playChain(codes, my, row) {
+    Promise.all(codes.map(function (cd) { return loadClip(APP + 'content/syllables/' + cd + '.mp3').catch(function () { return null; }); })).then(function (es) {
+      if (my !== seq) return;
+      var pos = 0;
+      function step() {
+        if (my !== seq) return;
+        if (pos >= es.length) { setNow(null); return; }
+        var e = es[pos++];
+        if (!e) { step(); return; } // a missing syllable clip is skipped, as in the lesson
+        var a = new Audio(e.url), moved = false;
+        live.push(a);
+        function next() {
+          if (moved) return;
+          moved = true;
+          if (chainTimer) { clearTimeout(chainTimer); chainTimer = null; }
+          if (my !== seq) return;
+          step();
+        }
+        a.onended = a.onerror = next;
+        chainTimer = setTimeout(next, 1200);
+        var p = a.play();
+        if (p && p.catch) p.catch(next);
+      }
+      step();
+    });
+  }
+  function playTts(text, my, row) {
+    if (!window.speechSynthesis) { setNow(null); flash(row, 'این مرورگر TTS ندارد'); return; }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = 0.88;
+      u.onend = u.onerror = function () { if (my === seq) setNow(null); };
+      window.speechSynthesis.speak(u);
+    } catch (e) { setNow(null); flash(row, 'TTS پخش نشد'); }
+  }
+  function playGoogle(text, my, onFail) {
+    var a = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob&q=' + encodeURIComponent(text)), failed = false;
+    live.push(a);
+    function fail() {
+      if (failed) return;
+      failed = true;
+      clearTimeout(timer);
+      kill(a);
+      if (my === seq) onFail();
+    }
+    a.onended = function () { clearTimeout(timer); if (my === seq) setNow(null); };
+    a.onerror = fail;
+    var timer = setTimeout(fail, 3500);
+    var p = a.play();
+    if (p && p.catch) p.catch(fail);
+  }
+
+  // ---- rendering
+  var ST = { none: 'بررسی؟', ok: '✅ درست', wrong: '❌ غلط', silent: '🔇 بی‌صدا', bad: '⚠️ ناقص' };
+  var ST_NAME = { ok: 'درست', wrong: 'صدای غلط', silent: 'بی‌صدا', bad: 'ناقص / کیفیت بد' };
+  var ST_ORDER = ['none', 'ok', 'wrong', 'silent', 'bad'];
+  var ST_TITLE = { none: 'هنوز بررسی نشده — برای علامت‌گذاری بزن', ok: 'صدا درست است', wrong: 'چیز دیگری می‌گوید یا تلفظ غلط دارد', silent: 'فایل بی‌صدا است یا پخش نمی‌شود', bad: 'صدا ناقص، بریده یا کیفیت بدی دارد' };
+  var FILTERS = [['all', 'همه'], ['book', '📖 کتاب'], ['tts', '🤖 تولیدی (TTS)'], ['syl', '🔤 هجای آفلاین'], ['other', '📁 منبع دیگر'], ['flag', 'فقط مشکل‌ها']];
+  var HOW = { google: 'در اپ: گوگل TTS، در صورت خطا هجاها', syllables: 'هجاهای آفلاین', tts: 'TTS دستگاه' };
+  var SRC_LABEL = { book: '📖 فایل کتاب', tts: '🤖 تولیدشده (TTS)', other: '📁 منبع دیگر', syl: '🔤 هجای آفلاین' };
+  var list = document.getElementById('list');
+
+  function sourceOf(it) {
+    var res = it.speak.res;
+    if (res.kind === 'clip') return (S.SRC && S.SRC[res.code]) || 'other';
+    if (res.kind === 'syllables') return 'syl';
+    return 'fb';
+  }
+  function srcTagHtml(src) {
+    return SRC_LABEL[src] ? '<span class="src-tag src-' + src + '">' + SRC_LABEL[src] + '</span>' : '';
+  }
+  function stOf(it) { return (Flags[it.key] || {}).st || 'none'; }
+  function howOf(res) { return res.kind === 'clip' ? 'فایل ضبط‌شده' : HOW[res.kind]; }
+  function badgeHtml(it) {
+    var res = it.speak.res, e = clips[res.url], h = '', src = sourceOf(it);
+    if (res.kind === 'clip') {
+      h = '<code>content/speech/' + esc(res.code) + '.mp3</code>';
+      if (e && e.dur != null) h += '<span class="dur"> · ' + faNum(e.dur.toFixed(1)) + ' ث</span>';
+      h += srcTagHtml(src);
+      if (res.key !== it.speak.text) h += ' <span class="fb">کلید جستجو: ' + esc(res.key) + '</span>';
+      return h;
+    }
+    if (res.missing) h += '<span class="miss">فایل پیدا نشد: ' + esc(res.missing) + '</span> — درس به‌جای آن مسیر جایگزین را پخش می‌کند<br>';
+    h += '<span class="fb">بدون فایل · ' + HOW[res.kind] + '</span>' + srcTagHtml(src);
+    if (res.kind === 'google' || res.kind === 'syllables') {
+      if (res.kind === 'syllables' && res.codes && res.codes.length) {
+        h += '<br>' + res.codes.map(function (cd) { return '<code>content/syllables/' + esc(cd) + '.mp3</code>'; }).join(' + ');
+      }
+      h += '<br>هجا: <span dir="ltr">' + esc(res.parts.join(' ')) + '</span>';
+      if (res.dropped) h += ' <span class="miss">پیدا نشد: ' + esc(res.dropped) + '</span>';
+    }
+    return h;
+  }
+  function playHtml(it) {
+    var res = it.speak.res;
+    if (res.kind === 'google') {
+      return '<button class="play alt" type="button" data-mode="chain" title="پخش هجاها">هجا</button>' +
+        '<button class="play" type="button" title="پخش (مثل اپ: گوگل)">▶</button>';
+    }
+    return '<button class="play" type="button" title="پخش">▶</button>';
+  }
+  function rowHtml(it, idx) {
+    var st = stOf(it), via = it.speak.via, e = clips[it.speak.res.url], f = Flags[it.key] || {};
+    return '<div class="row is-' + st + (e && e.dur != null && e.dur < 0.12 ? ' is-short' : '') + '" data-i="' + idx + '" dir="ltr">' +
+      '<div class="main">' +
+        '<div class="zh">' + esc(it.zh) + (via ? '<span class="via" dir="rtl">با صدای «' + esc(via) + '»</span>' : '') + '</div>' +
+        '<div class="meta">' +
+          (it.py ? '<span class="py" dir="ltr">' + esc(it.py) + '</span>' : '') +
+          (it.fa ? '<span class="fa">' + esc(it.fa) + '</span>' : '') +
+          '<span class="kind">' + esc(it.kind) + '</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="act">' +
+        '<div class="keys"><button class="st s-' + st + '" type="button" title="' + ST_TITLE[st] + '">' + ST[st] + '</button><button class="swap" type="button" title="اصلاح این صدا: برداشتن از شماره‌ی دیگر یا آپلود mp3">🔄</button>' + playHtml(it) + '</div>' +
+        '<div class="badge">' + badgeHtml(it) + '</div>' +
+      '</div>' +
+      (st !== 'none' && st !== 'ok' ? '<div class="notewrap"><input class="note" type="text" placeholder="یادداشت مشکل (اختیاری)…" value="' + esc(f.note || '') + '"></div>' : '') +
+    '</div>';
+  }
+  function rerow(idx) {
+    var old = list.querySelector('.row[data-i="' + idx + '"]');
+    if (!old) return;
+    if (old === nowRow) nowRow = null;
+    old.outerHTML = rowHtml(UI.items[idx], idx);
+  }
+  function isProblem(it) { var st = stOf(it); return st !== 'none' && st !== 'ok'; }
+  function shown(it) {
+    if (UI.filter === 'book') return sourceOf(it) === 'book';
+    if (UI.filter === 'tts') return sourceOf(it) === 'tts';
+    if (UI.filter === 'syl') return sourceOf(it) === 'syl';
+    if (UI.filter === 'other') return sourceOf(it) === 'other';
+    if (UI.filter === 'clip') return it.speak.res.kind === 'clip';
+    if (UI.filter === 'fb') return it.speak.res.kind !== 'clip';
+    if (UI.filter === 'flag') return isProblem(it);
+    return true;
+  }
+  // returns the number of visible rows
+  function applyFilter() {
+    var n = 0;
+    Array.prototype.forEach.call(list.querySelectorAll('.row'), function (el) {
+      var ok = shown(UI.items[Number(el.getAttribute('data-i'))]);
+      el.classList.toggle('hide', !ok);
+      if (ok) n++;
+    });
+    // with a filter on, a token group with hits should not stay folded
+    Array.prototype.forEach.call(list.querySelectorAll('details.tok'), function (d) {
+      if (UI.filter !== 'all') d.open = !!d.querySelector('.row:not(.hide)');
+    });
+    return n;
+  }
+  function paintSections() {
+    Array.prototype.forEach.call(list.querySelectorAll('details.node, details.tok'), function (d) {
+      var tot = 0, bad = 0;
+      Array.prototype.forEach.call(d.querySelectorAll('.row'), function (el) {
+        var it = UI.items[Number(el.getAttribute('data-i'))];
+        tot++;
+        if (isProblem(it)) bad++;
+      });
+      var sub = d.querySelector(':scope > summary .sub');
+      if (sub) sub.textContent = ' · ' + faNum(tot) + ' صدا' + (bad ? ' · ' + faNum(bad) + ' مشکل' : '');
+    });
+  }
+  function paintCounts(visible) {
+    var clip = 0, bad = 0;
+    UI.items.forEach(function (it) {
+      if (it.speak.res.kind === 'clip') clip++;
+      if (isProblem(it)) bad++;
+    });
+    document.getElementById('count').textContent =
+      faNum(visible) + ' ردیف · ' + faNum(clip) + ' فایل ضبط‌شده · ' + faNum(UI.items.length - clip) + ' بدون فایل' + (bad ? ' · ' + faNum(bad) + ' مشکل' : '');
+  }
+  function render() {
+    var L = S.byNo[UI.lesson];
+    UI.items = buildItems(L, makeCtx(L));
+    var html = '', cur = null, tokOpen = false;
+    UI.items.forEach(function (it, idx) {
+      var isTok = it.kind === K.tok;
+      if (it.ni !== cur) {
+        if (tokOpen) { html += '</details>'; tokOpen = false; }
+        if (cur !== null) html += '</details>';
+        cur = it.ni;
+        html += '<details class="node" open><summary>' +
+          (it.node ? 'گره ' + faNum(it.ni + 1) + ' · ' + esc(it.node.title_fa || it.node.type || '') : 'تمرین صدا (قرص‌های پین‌یین همه‌ی گره‌ها)') +
+          '<span class="sub"></span></summary>';
+      }
+      if (isTok && !tokOpen) { html += '<details class="tok"><summary>واژه‌های قابل‌لمس در مکالمه <span class="sub"></span></summary>'; tokOpen = true; }
+      if (!isTok && tokOpen) { html += '</details>'; tokOpen = false; }
+      html += rowHtml(it, idx);
+    });
+    if (tokOpen) html += '</details>';
+    if (cur !== null) html += '</details>';
+    list.innerHTML = html || '<p class="hint">موردی برای این درس پیدا نشد.</p>';
+    paintSections();
+    paintCounts(applyFilter());
+    document.getElementById('backLink').hidden = !LIST_MODE;
+    document.getElementById('backLink').href = 'audio-check.html?lesson=' + UI.lesson;
+    prefetch();
+  }
+  // load this lesson's clips in the background so that durations show and a missing file surfaces without clicking
+  function prefetch() {
+    var my = ++loadSeq, urls = [], i = 0;
+    UI.items.forEach(function (it) { var u = it.speak.res.url; if (u && urls.indexOf(u) < 0) urls.push(u); });
+    function worker() {
+      if (my !== loadSeq || i >= urls.length) return Promise.resolve();
+      return loadClip(urls[i++]).then(worker, worker);
+    }
+    for (var k = 0; k < 4; k++) worker();
+  }
+  // a clip just loaded (or turned out missing): repaint every row that uses it
+  function onClip(url) {
+    UI.items.forEach(function (it, idx) {
+      var res = it.speak.res;
+      if (res.url !== url && res.missing !== url) return;
+      if (clips[url].err && res.kind === 'clip') it.speak.res = resolveFallback(null, it.speak.res);
+      rerow(idx);
+    });
+    paintSections();
+    paintCounts(applyFilter());
+  }
+  function paintSelect() {
+    var bad = {};
+    Object.keys(Flags).forEach(function (k) { var f = Flags[k]; if (f && f.st && f.st !== 'ok' && f.ctx) bad[f.ctx.l] = (bad[f.ctx.l] || 0) + 1; });
+    document.getElementById('lessonSel').innerHTML = S.lessons.map(function (L) {
+      return '<option value="' + esc(L.lesson_no) + '"' + (Number(UI.lesson) === Number(L.lesson_no) ? ' selected' : '') + '>درس ' + faNum(L.lesson_no) + ' · ' + esc(L.title_fa || '') +
+        (bad[L.lesson_no] ? ' (' + faNum(bad[L.lesson_no]) + ' ❌)' : '') + '</option>';
+    }).join('');
+  }
+  function paintFilters() {
+    document.getElementById('filters').innerHTML = FILTERS.map(function (f) {
+      return '<button class="chip' + (UI.filter === f[0] ? ' on' : '') + '" type="button" data-f="' + f[0] + '">' + f[1] + '</button>';
+    }).join('');
+  }
+  function reportRows() {
+    return Object.keys(Flags).map(function (k) { return Flags[k]; }).filter(function (f) { return f && f.st && f.st !== 'ok' && f.ctx; })
+      .sort(function (a, b) { return a.ctx.l - b.ctx.l || a.ctx.ni - b.ctx.ni; });
+  }
+  function reportLines(rows) {
+    var out = ['بررسی صوت HSK1 · ' + new Date().toLocaleDateString('fa-IR') + ' · تعداد مشکل: ' + faNum(rows.length)];
+    rows.forEach(function (f) {
+      var c = f.ctx;
+      out.push('درس ' + faNum(c.l) + ' · ' + (c.ni < 0 ? 'تمرین صدا' : 'گره ' + faNum(c.ni + 1) + ' «' + c.nt + '»') + ' · ' + c.kind + ' · ' + c.zh + (c.py ? ' (' + c.py + ')' : '') +
+        ' · ' + (c.file ? 'فایل ' + c.file : 'بدون فایل ضبط‌شده (' + c.how + ')') + ' · ' + ST_NAME[f.st] + (f.note ? ' · یادداشت: ' + f.note : ''));
+    });
+    return out;
+  }
+  function paintReport() {
+    var rows = reportRows();
+    document.getElementById('reportText').value = reportLines(rows).join('\n');
+    document.getElementById('reportSum').textContent = 'گزارش مشکلات برای ارسال (' + faNum(rows.length) + ')';
+  }
+
+  // ---- events
+  list.addEventListener('click', function (e) {
+    var swb = e.target.closest('.swap');
+    if (swb) { openDialog(UI.items[Number(swb.closest('.row').getAttribute('data-i'))]); return; }
+    var st = e.target.closest('.st');
+    if (st) {
+      var it = UI.items[Number(st.closest('.row').getAttribute('data-i'))], idx = UI.items.indexOf(it);
+      var nx = ST_ORDER[(ST_ORDER.indexOf(stOf(it)) + 1) % ST_ORDER.length];
+      if (nx === 'none') delete Flags[it.key];
+      else Flags[it.key] = { st: nx, note: (Flags[it.key] || {}).note || '', ctx: { l: S.byNo[UI.lesson].lesson_no, ni: it.node ? it.ni : -1, nt: it.node ? (it.node.title_fa || '') : '', kind: it.kind, zh: it.zh, py: it.py,
+        file: it.speak.res.kind === 'clip' ? 'content/speech/' + it.speak.res.code + '.mp3' : '', how: howOf(it.speak.res) } };
+      saveLS('chinifa.audiocheck.flags.v1', Flags);
+      rerow(idx);
+      paintSections(); paintSelect(); paintReport(); paintCounts(applyFilter());
+      return;
+    }
+    var btn = e.target.closest('.play');
+    if (!btn) return;
+    var row = btn.closest('.row'), item = UI.items[Number(row.getAttribute('data-i'))], res = item.speak.res;
+    stopAll();
+    var my = seq;
+    setNow(row);
+    if (res.kind === 'clip') {
+      loadClip(res.url).then(function (ce) { if (my === seq) playClip(ce, my, row); }, function () { if (my === seq) { setNow(null); flash(row, 'فایل بارگذاری نشد'); } });
+    } else if (res.kind === 'google' && btn.getAttribute('data-mode') !== 'chain') {
+      playGoogle(res.clean || item.speak.text, my, function () {
+        if (my !== seq) return;
+        flash(row, 'گوگل پخش نشد');
+        if (res.codes.length) playChain(res.codes, my, row); else setNow(null);
+      });
+    } else if (res.codes && res.codes.length) {
+      playChain(res.codes, my, row);
+    } else {
+      playTts(res.clean || item.speak.text, my, row);
+    }
+  });
+  list.addEventListener('input', function (e) {
+    var n = e.target.closest('.note');
+    if (!n) return;
+    var it = UI.items[Number(n.closest('.row').getAttribute('data-i'))];
+    if (!Flags[it.key]) return;
+    Flags[it.key].note = n.value.trim();
+    saveLS('chinifa.audiocheck.flags.v1', Flags);
+    paintReport();
+  });
+  document.getElementById('lessonSel').addEventListener('change', function (e) {
+    stopAll();
+    UI.lesson = Number(e.target.value);
+    saveLS('chinifa.audiocheck.ui.v1', { lesson: UI.lesson, filter: UI.filter });
+    render(); paintSelect();
+  });
+  document.getElementById('filters').addEventListener('click', function (e) {
+    var c = e.target.closest('.chip');
+    if (!c) return;
+    stopAll();
+    UI.filter = c.getAttribute('data-f');
+    saveLS('chinifa.audiocheck.ui.v1', { lesson: UI.lesson, filter: UI.filter });
+    paintFilters(); paintCounts(applyFilter());
+  });
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var ta = document.getElementById('reportText'), btn = this;
+    ta.select();
+    var done = function () { btn.textContent = 'کپی شد ✓'; setTimeout(function () { btn.textContent = 'کپی گزارش'; }, 1800); };
+    var fallback = function () { try { document.execCommand('copy'); } catch (e) {} done(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, fallback);
+    else fallback();
+  });
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    if (!confirm('همه‌ی علامت‌ها و یادداشت‌ها پاک شوند؟')) return;
+    Flags = {};
+    saveLS('chinifa.audiocheck.flags.v1', Flags);
+    paintSelect(); paintReport(); render();
+  });
+  document.getElementById('saveBtn').addEventListener('click', function () {
+    var rows = reportRows();
+    if (!Object.keys(Flags).length) { alert('هنوز علامتی نگذاشته‌ای؛ اول روی دکمه‌های «بررسی؟» ردیف‌ها وضعیت بگذار.'); return; }
+    var data = { _saved: new Date().toLocaleString('fa-IR'), _problemCount: rows.length, _report: reportLines(rows) };
+    Object.keys(Flags).forEach(function (k) { data[k] = Flags[k]; });
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'audio-check-tags-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  });
+  document.getElementById('listBtn').addEventListener('click', function () {
+    window.open('audio-check.html?view=list&lesson=' + UI.lesson, '_blank');
+  });
+  document.getElementById('importBtn').addEventListener('click', function () { document.getElementById('importFile').click(); });
+  document.getElementById('importFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    this.value = '';
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var data = JSON.parse(String(r.result));
+        if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('فرمت فایل درست نیست');
+        var n = 0;
+        Object.keys(data).forEach(function (k) { if (data[k] && data[k].st) { Flags[k] = data[k]; n++; } });
+        saveLS('chinifa.audiocheck.flags.v1', Flags);
+        paintSelect(); paintReport(); render();
+        alert(faNum(n) + ' علامت بارگذاری شد');
+      } catch (e) { alert('خواندن فایل نشد: ' + ((e && e.message) || e)); }
+    };
+    r.readAsText(f);
+  });
+  // ---- fix-audio dialog. Every action changes the files the lesson really plays, so the fix holds everywhere
+  // the clip is used: copy another recorded clip over this row's file, upload an mp3 over it, or — for a text
+  // that has no clip — register an existing clip / a new upload in content/speech/index.json.
+  var ovEl = null, dlgItem = null, fxBusy = false;
+  function normKey(text) { return noPunct(cleanText(text)); }
+  function candidatesFor(text) {
+    var want = normKey(text), out = [], seen = {};
+    Object.keys(S.SP).forEach(function (k) {
+      var code = S.SP[k];
+      if (normKey(k) === want && !seen[code]) { seen[code] = 1; out.push({ key: k, code: code }); }
+    });
+    out.sort(function (a, b) { return a.key.length - b.key.length; });
+    return out.slice(0, 40);
+  }
+  function speechUrl(code) { return APP + 'content/speech/' + code + '.mp3'; }
+  // the file a fix writes to: the row's clip, or the clip the index names but is missing on disk
+  function targetCode(it) {
+    var res = it.speak.res;
+    if (res.kind === 'clip') return res.code;
+    return res.missing ? res.missing.replace(/^.*\/(\d+)\.mp3$/, '$1') : '';
+  }
+  function isMp3(buf) {
+    var b = new Uint8Array(buf);
+    return b.length > 4 && ((b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) || (b[0] === 0xFF && (b[1] & 0xE0) === 0xE0));
+  }
+  function toB64(buf) {
+    var bytes = new Uint8Array(buf), bin = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return window.btoa(bin);
+  }
+  function serverError(r) {
+    return r.json().catch(function () { return {}; }).then(function (j) {
+      throw new Error(r.status === 404 || r.status === 405 ? 'این آدرس سرور ادمین نیست. صفحه را از سرور لوکال ادمین باز کن (START-ADMIN.bat).' : (j.error || ('HTTP ' + r.status)));
+    });
+  }
+  function writeClip(code, buf) {
+    return fetch('/admin/api/binary', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: 'content/speech/' + code + '.mp3', b64: toB64(buf) }) })
+      .then(function (r) { return r.ok ? r.json() : serverError(r); });
+  }
+  function readClip(code) {
+    return fetch(speechUrl(code), { cache: 'reload' }).then(function (r) {
+      if (!r.ok) throw new Error('فایلی با شماره‌ی ' + code + ' روی سرور پیدا نشد.');
+      return r.arrayBuffer();
+    });
+  }
+  function nextCode() {
+    var used = {}, max = 0, n, code;
+    Object.keys(S.SP).forEach(function (k) { used[S.SP[k]] = 1; n = parseInt(S.SP[k], 10); if (n > max) max = n; });
+    n = max + 1;
+    do { code = ('000' + n).slice(-4); n++; } while (used[code]);
+    return code;
+  }
+  // add one entry to index.json, leaving the rest of the file byte-for-byte as it is
+  function indexWithEntry(raw, key, code) {
+    var end = raw.lastIndexOf('}'), head = raw.slice(0, end).replace(/\s+$/, ''), nl = raw.indexOf('\r\n') >= 0 ? '\r\n' : '\n';
+    var out = head + (/\{$/.test(head) ? '' : ',') + nl + '  ' + JSON.stringify(key) + ': ' + JSON.stringify(code) + nl + '}' + raw.slice(end + 1);
+    if (JSON.parse(out)[key] !== code) throw new Error('نوشتن در ایندکس ناموفق بود');
+    return out;
+  }
+  // the lesson looks a text up by cleanText(), so that is the key it gets registered under
+  function writeIndex(code) {
+    return fetch(APP + 'content/speech/index.json', { cache: 'reload' }).then(function (r) {
+      if (!r.ok) throw new Error('index.json → HTTP ' + r.status);
+      return r.text();
+    }).then(function (raw) {
+      var key = cleanText(dlgItem.speak.text);
+      if (JSON.parse(raw)[key] === code) return JSON.parse(raw); // already registered; only its file was missing
+      var next = indexWithEntry(raw, key, code);
+      return fetch('/admin/api/file', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: 'content/speech/index.json', raw: next }) })
+        .then(function (r) { return r.ok ? JSON.parse(next) : serverError(r); });
+    });
+  }
+  function ensureOverlay() {
+    if (ovEl) return;
+    ovEl = document.createElement('div');
+    ovEl.className = 'ov';
+    ovEl.innerHTML = '<div class="dlg" id="dlg"></div>';
+    ovEl.addEventListener('click', function (e) { if (e.target === ovEl) closeDialog(); });
+    document.body.appendChild(ovEl);
+  }
+  function closeDialog() { if (ovEl) { ovEl.classList.remove('show'); stopAll(); } }
+  function dlgHtml(it) {
+    var res = it.speak.res, cur = targetCode(it), cands = candidatesFor(res.clean || it.speak.text), e = clips[speechUrl(cur)];
+    var h = '<h3>صدای «<span class="key">' + esc(it.zh) + '</span>» <span class="sub">(' + esc(it.kind) + ')</span></h3>';
+    if (cur && res.kind === 'clip') {
+      h += '<p class="hint">فایل فعلی: <code>content/speech/' + esc(cur) + '.mp3</code>' + (e && e.dur != null ? ' · ' + faNum(e.dur.toFixed(1)) + ' ث' : '') + '</p>';
+      h += '<p class="hint">هر تغییری روی این فایل، همه‌جایی که از آن استفاده می‌شود را اصلاح می‌کند (همه‌ی درس‌ها و خودِ اپ).</p>';
+    } else if (cur) {
+      h += '<p class="hint"><b>فایل <code>content/speech/' + esc(cur) + '.mp3</code> در ایندکس هست ولی روی دیسک پیدا نشد.</b> با آپلود یا برداشتن از شماره‌ی دیگر بسازش.</p>';
+    } else {
+      h += '<p class="hint"><b>این متن فایل ضبط‌شده ندارد.</b> درس فعلاً برایش این را پخش می‌کند: ' + HOW[res.kind] +
+        '. با انتخاب یا آپلود یک فایل، در ایندکس صوت ثبت می‌شود و از این به بعد خودِ درس همان را پخش می‌کند.</p>';
+    }
+    h += '<h3>تلفظ‌های ثبت‌شده برای همین متن (' + faNum(cands.length) + ')</h3>';
+    if (cands.length) {
+      cands.forEach(function (c) {
+        var ce = clips[speechUrl(c.code)];
+        h += '<div class="cand"><button class="mini" data-prev="' + esc(c.code) + '">▶</button><code>' + esc(c.code) + '.mp3' + (ce && ce.dur != null ? ' · ' + faNum(ce.dur.toFixed(1)) + ' ث' : '') + '</code><span class="key">' + esc(c.key) + '</span><span class="fa-side">' +
+          (c.code === cur && res.kind === 'clip' ? '<button class="mini gray" disabled>فعلی</button>' : '<button class="mini dark" data-take="' + esc(c.code) + '">' + (cur ? 'برداشتن از این' : 'استفاده از این') + '</button>') + '</span></div>';
+      });
+    } else {
+      h += '<p class="hint">در ایندکس صوت، تلفظ دیگری برای همین متن ثبت نشده است.</p>';
+    }
+    h += '<h3>شماره‌ی فایل دلخواه</h3>';
+    h += '<div class="cand"><input id="fxCode" placeholder="مثلاً 0421" style="flex:1;padding:6px 10px;border:1px solid var(--line);border-radius:10px;direction:ltr"><button class="mini dark" id="fxGo">' + (cur ? 'برداشتن از این شماره' : 'ثبت این شماره برای این متن') + '</button></div>';
+    h += '<h3>' + (cur ? 'جایگزین‌کردن فایل با mp3 خودت' : 'آپلود mp3 جدید برای این متن') + '</h3>';
+    h += '<p class="hint">' + (cur ? 'فایل <code>content/speech/' + esc(cur) + '.mp3</code> عوض می‌شود؛ نسخه‌ی قبلی با پسوند <code>.admin.bak</code> کنارش می‌ماند.' :
+      'فایل با اولین شماره‌ی خالی ذخیره و در ایندکس صوت ثبت می‌شود.') + ' فقط mp3.</p>';
+    h += '<div class="cand"><input type="file" id="fxFile" accept="audio/mpeg,.mp3" style="flex:1;font-size:12px"><button class="mini dark" id="fxUp">آپلود</button></div>';
+    h += '<div style="margin-top:14px;text-align:left"><button class="mini gray" id="fxClose">بستن</button></div>';
+    return h;
+  }
+  function openDialog(it) {
+    dlgItem = it;
+    ensureOverlay();
+    stopAll();
+    document.getElementById('dlg').innerHTML = dlgHtml(it);
+    ovEl.classList.add('show');
+    wireDialog();
+  }
+  function refreshClip(code) { delete clips[speechUrl(code)]; loadClip(speechUrl(code)).catch(function () {}); }
+  // a clip got registered for a text that had none: the row becomes a clip row, and a tag placed on it follows
+  function afterIndex(idx, code) {
+    S.SP = idx;
+    var nk = 'speech/' + code;
+    if (Flags[dlgItem.key] && !Flags[nk]) { Flags[nk] = Flags[dlgItem.key]; delete Flags[dlgItem.key]; }
+    if (Flags[nk] && Flags[nk].ctx) { Flags[nk].ctx.file = 'content/speech/' + code + '.mp3'; Flags[nk].ctx.how = 'فایل ضبط‌شده'; }
+    saveLS('chinifa.audiocheck.flags.v1', Flags);
+    closeDialog();
+    render();
+    paintSelect();
+    paintReport();
+  }
+  function fxRun(fn) {
+    if (fxBusy) return;
+    fxBusy = true;
+    fn().then(function () { fxBusy = false; }, function (e) { fxBusy = false; alert('انجام نشد: ' + ((e && e.message) || e)); });
+  }
+  // overwrite the row's file with the bytes of another recorded clip
+  function takeFrom(src) {
+    var cur = targetCode(dlgItem);
+    if (src === cur && dlgItem.speak.res.kind === 'clip') { alert('این همان فایل فعلی است.'); return; }
+    if (!confirm('فایل content/speech/' + cur + '.mp3 با محتوای ' + src + '.mp3 جایگزین شود؟\nهمه‌جایی که از این فایل استفاده می‌شود از این به بعد همین صدا را پخش می‌کند. نسخه‌ی قبلی با پسوند .admin.bak می‌ماند.')) return;
+    fxRun(function () {
+      return readClip(src).then(function (buf) { return writeClip(cur, buf); }).then(function () {
+        refreshClip(cur);
+        closeDialog();
+        alert('انجام شد: فایل ' + cur + '.mp3 اکنون همان صدای ' + src + '.mp3 را دارد. با ▶ گوش کن.');
+      });
+    });
+  }
+  function registerCode(code) {
+    if (!confirm('فایل ' + code + '.mp3 برای متن «' + dlgItem.zh + '» ثبت شود؟\nاز این به بعد درس به‌جای مسیر جایگزین، این فایل را پخش می‌کند.')) return;
+    fxRun(function () {
+      return readClip(code).then(function () { return writeIndex(code); }).then(function (idx) {
+        afterIndex(idx, code);
+        alert('ثبت شد. اکنون درس برای این متن فایل ' + code + '.mp3 را پخش می‌کند.');
+      });
+    });
+  }
+  function upload(file) {
+    var cur = targetCode(dlgItem);
+    if (!file) { alert('اول یک فایل mp3 انتخاب کن.'); return; }
+    fxRun(function () {
+      return file.arrayBuffer().then(function (buf) {
+        if (!isMp3(buf)) throw new Error('این فایل mp3 نیست؛ فقط mp3 قابل قبول است.');
+        if (cur && dlgItem.speak.res.kind === 'clip') {
+          if (!confirm('فایل content/speech/' + cur + '.mp3 با «' + file.name + '» جایگزین شود؟\nهمه‌جایی که از این فایل استفاده می‌شود از این به بعد همین صدا را پخش می‌کند. نسخه‌ی قبلی با پسوند .admin.bak می‌ماند.')) return null;
+          return writeClip(cur, buf).then(function () { refreshClip(cur); closeDialog(); alert('فایل جایگزین شد. با ▶ گوش کن.'); });
+        }
+        if (!confirm('فایل «' + file.name + '» برای متن «' + dlgItem.zh + '» ثبت شود؟\nاز این به بعد درس به‌جای مسیر جایگزین، این فایل را پخش می‌کند.')) return null;
+        var code = cur || nextCode();
+        return writeClip(code, buf).then(function () { return writeIndex(code); }).then(function (idx) {
+          afterIndex(idx, code);
+          alert('فایل ' + code + '.mp3 ذخیره و در ایندکس ثبت شد. با ▶ گوش کن.');
+        });
+      });
+    });
+  }
+  function wireDialog() {
+    var dlg = document.getElementById('dlg');
+    dlg.querySelectorAll('[data-prev]').forEach(function (b) {
+      b.onclick = function () {
+        stopAll();
+        loadClip(speechUrl(b.getAttribute('data-prev'))).then(
+          function (ce) { playClip(ce, seq, dlg); },
+          function () { alert('این فایل بارگذاری نشد'); });
+      };
+    });
+    dlg.querySelectorAll('[data-take]').forEach(function (b) { b.onclick = function () { takeFrom(b.getAttribute('data-take')); }; });
+    dlg.querySelector('#fxClose').onclick = closeDialog;
+    dlg.querySelector('#fxGo').onclick = function () {
+      var code = dlg.querySelector('#fxCode').value.trim().replace(/\.mp3$/i, '');
+      if (!/^\d{3,6}$/.test(code)) { alert('شماره معتبر نیست (مثلاً 0421)'); return; }
+      if (targetCode(dlgItem) && dlgItem.speak.res.kind === 'clip') takeFrom(code); else registerCode(code);
+    };
+    dlg.querySelector('#fxUp').onclick = function () {
+      var f = dlg.querySelector('#fxFile').files && dlg.querySelector('#fxFile').files[0];
+      upload(f);
+    };
+  }
+  window.addEventListener('pagehide', stopAll);
+
+  // ---- start
+  function fail(err) {
+    var msg = esc((err && err.message) || err);
+    if (location.protocol === 'file:') msg += '<br>صفحه با file:// باز شده و مرورگر اجازه‌ی fetch نمی‌دهد؛ از سرور بازش کن.';
+    list.innerHTML = '<div class="err"><b>بارگذاری نشد:</b> ' + msg +
+      '<br>سرور لوکال ادمین را اجرا کن (START-ADMIN.bat) و بعد صفحه را از <code>http://127.0.0.1:8090/tools/admin/audio-check.html</code> باز کن.' +
+      '<br>اگر سرور از قبل باز بوده، پنجره‌ی «Chinify Admin Server» را ببند و bat را دوباره اجرا کن تا نسخه‌ی تازه‌ی سرور بالا بیاید.' +
+      '<br>مسیرهای امتحان‌شده برای فایل‌های اپ: <code>' + BASES.map(esc).join('</code> <code>') + '</code></div>';
+  }
+  var saved = loadLS('chinifa.audiocheck.ui.v1', {});
+  UI.filter = FILTERS.some(function (f) { return f[0] === saved.filter; }) ? saved.filter : 'all';
+  paintFilters();
+  function pickBase() {
+    var chain = Promise.reject();
+    BASES.forEach(function (b) {
+      chain = chain.catch(function () {
+        return fetch(b + 'content/experimental/lessons_index.json', { cache: 'no-cache' }).then(function (r) {
+          if (!r.ok) throw new Error(b + ' → HTTP ' + r.status);
+          return r.json();
+        }).then(function (j) {
+          if (!j || !Array.isArray(j.lessons) || !j.lessons.length) throw new Error(b + ' → ایندکس درس‌ها نامعتبر بود');
+          return { base: b, idx: j };
+        });
+      });
+    });
+    return chain;
+  }
+  pickBase().then(function (found) {
+    APP = found.base;
+    return Promise.all([
+      Promise.resolve(found.idx),
+      getJSON(APP + 'content/speech/index.json'),
+      getJSON(APP + 'content/syllables/index.json'),
+      fetch(APP + 'lesson.html', { cache: 'reload' }).then(function (r) {
+        if (!r.ok) throw new Error('lesson.html → HTTP ' + r.status);
+        return r.text();
+      }),
+      getJSON(APP + 'content/speech/sources.json').catch(function () { return {}; })
+    ]);
+  }).then(function (a) {
+    S.SP = a[1] || {};
+    S.SP_NORM = buildSpeechNormIndex(S.SP);
+    S.SYL = a[2] || {};
+    S.SRC = a[4] || {};
+    S.base = {
+      GLOBAL_PINYIN_MAP: varValue(a[3], 'GLOBAL_PINYIN_MAP'),
+      LEXICON: varValue(a[3], 'LEXICON'),
+      PY_TO_SPEAK: varValue(a[3], 'PY_TO_SPEAK'),
+      EXTRA_PLURALS: varValue(a[3], 'EXTRA_PLURALS'),
+      ALL_PINYIN_POOL: varValue(a[3], 'ALL_PINYIN_POOL')
+    };
+    var idx = a[0] && Array.isArray(a[0].lessons) && a[0].lessons.length ? a[0].lessons : [{ lesson_no: 1, title_fa: 'سلام', file: 'content/experimental/lesson1_duolingo.json' }];
+    return Promise.all(idx.map(function (l) { return getJSON(APP + l.file); }));
+  }).then(function (lessons) {
+    S.lessons = lessons;
+    lessons.forEach(function (d) { S.byNo[d.lesson_no] = d; });
+    var want = Number(new URLSearchParams(location.search).get('lesson')) || Number(saved.lesson);
+    UI.lesson = S.byNo[want] ? want : lessons[0].lesson_no;
+    paintSelect(); paintReport(); render();
+  }).catch(fail);
+})();
+</script>
+</body>
+</html>

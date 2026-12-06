@@ -3,7 +3,7 @@
   "redirects": [
     {
       "source": "/Chinifa.apk",
-      "destination": "https://github.com/afsharamirsajjad-spec/chinifa/releases/download/v2.4.0/Chinifa.apk",
+      "destination": "https://github.com/afsharamirsajjad-spec/chinifa/releases/download/v2.5.0/Chinifa.apk",
       "permanent": false
     },
     {
@@ -125,6 +125,22 @@
     {
       "source": "/tools/admin/:path*",
       "destination": "/tools/admin/:path*"
+    },
+    {
+      "source": "/index-page",
+      "destination": "/website/index-page.html"
+    },
+    {
+      "source": "/index-page.html",
+      "destination": "/website/index-page.html"
+    },
+    {
+      "source": "/sitemap",
+      "destination": "/website/index-page.html"
+    },
+    {
+      "source": "/sitemap.html",
+      "destination": "/website/index-page.html"
     },
     {
       "source": "/toon",

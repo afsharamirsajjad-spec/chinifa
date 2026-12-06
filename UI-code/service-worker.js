@@ -1,11 +1,11 @@
-var CACHE = "chinifa-v1fdd2f7f-8df5373f";
+var CACHE = "chinifa-v5551a94f-8df5373f";
 var SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./css/chinifa-app.bundle.css?v=8df5373f",
   "./js/vendor/hanzi-writer.min.js",
-  "./js/chinifa-app.bundle.js?v=1fdd2f7f",
+  "./js/chinifa-app.bundle.js?v=5551a94f",
   "./icons/icon-108.png",
   "./icons/icon-192.png",
   "./art/splash_dragon_mascot.png",
@@ -78,7 +78,7 @@ self.addEventListener("fetch", function(e) {
 
   // Network-first for content JSON (stories, podcasts, lessons) so updated data
   // loads immediately without waiting for a cache-key bump; falls back to cache offline.
-  if (url.pathname.indexOf("/content/") === 0) {
+  if (url.pathname.indexOf("/content/") >= 0) {
     e.respondWith(
       fetch(req, { cache: "no-cache" }).then(function(res) {
         if (res && res.status === 200 && res.type === "basic") {

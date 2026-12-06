@@ -429,21 +429,11 @@
 
     // نوار هدر بالای هوم
     var curStreak = (w.Store && w.Store.state && typeof w.Store.state.streak === 'number') ? w.Store.state.streak : 0;
-    var curXp = (w.Store && w.Store.state && typeof w.Store.state.xp === 'number') ? w.Store.state.xp : 0;
-    try {
-      var duoXp = parseInt(localStorage.getItem('chinifa_duo_xp') || '0', 10) || 0;
-      if (duoXp > curXp) curXp = duoXp;
-    } catch(_) {}
     h += '  <div class="kan-home-top-bar">';
     h += '    <button class="kan-chip-btn kan-chip-streak" data-act="go" data-arg=\'{"s":"week"}\' type="button" aria-label="عملکرد ماهانه">';
     h += '      <img src="' + BASE + 'icon_flame_3d.webp" class="kan-chip-icon" alt="Streak" style="width:20px;height:20px;margin-left:4px;">';
     h += '      <span>زنجیره</span>';
     h += '      <span class="kan-streak-badge">' + (w.toFaDigits ? w.toFaDigits(curStreak) : curStreak) + '</span>';
-    h += '    </button>';
-    h += '    <button class="kan-chip-btn kan-chip-xp" data-act="go" data-arg=\'{"s":"week"}\' type="button" aria-label="امتیاز XP" style="margin:0 auto;">';
-    h += '      <img src="' + BASE + 'me/coin.webp" class="kan-chip-icon" alt="XP" style="width:20px;height:20px;margin-left:4px;">';
-    h += '      <span style="font-weight:800;">XP</span>';
-    h += '      <span class="kan-xp-badge" dir="ltr">' + (w.toFaDigits ? w.toFaDigits(curXp) : curXp) + '</span>';
     h += '    </button>';
     var curCourse = getCurrentCourse();
     var courseLabel = curCourse === 'hsk5' ? 'HSK 5' : (curCourse === 'hsk4' ? 'HSK 4' : (curCourse === 'hsk3' ? 'HSK 3' : (curCourse === 'hsk2' ? 'HSK 2' : 'HSK 1')));
@@ -1328,11 +1318,18 @@
         savedCourseTop = st.homeScrollTop;
       }
 
+      var cur = s.querySelector('.node-btn.is-current') || s.querySelector('.kan-duo-node.is-current') || s.querySelector('.is-current');
       var restored = false;
-      if (savedCourseTop !== null && savedCourseTop > 0 && savedCourseTop < s.scrollHeight) {
+      if (!w.__kanHomeInitialScrolled) {
+        if (cur) {
+          restored = centerElementInScroll(s, cur);
+          if (restored) w.__kanHomeInitialScrolled = true;
+        }
+      }
+      if (!restored && w.__kanHomeInitialScrolled && savedCourseTop !== null && savedCourseTop > 0 && savedCourseTop < s.scrollHeight) {
         s.scrollTop = savedCourseTop;
         restored = true;
-      } else if (st && st.course === curCourse && st.lesson != null) {
+      } else if (!restored && st && st.course === curCourse && st.lesson != null) {
         var nodeSel = (st.node != null)
           ? '[data-duo-lesson="' + st.lesson + '"][data-duo-node="' + st.node + '"]'
           : null;
@@ -1344,11 +1341,8 @@
         }
       }
 
-      if (!restored) {
-        var cur = s.querySelector('.node-btn.is-current') || s.querySelector('.kan-duo-node.is-current') || s.querySelector('.is-current');
-        if (cur) {
-          centerElementInScroll(s, cur);
-        }
+      if (!restored && cur) {
+        centerElementInScroll(s, cur);
       }
       s.__kanRestoredOnce = true;
       showPendingStreakCelebrate();

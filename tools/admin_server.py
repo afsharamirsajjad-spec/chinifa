@@ -6,7 +6,7 @@ Serves:
                            search / backups / restore / tasks (build, units)
   /app/...              -> static preview of UI-code (the app itself)
 Everything stays local. No external dependency."""
-import io, json, os, re, glob, shutil, subprocess, sys, threading, time
+import io, json, os, re, glob, shutil, subprocess, sys, threading, time, base64
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs, unquote
 
@@ -465,6 +465,10 @@ class Handler(BaseHTTPRequestHandler):
             fp = os.path.join(UI, "css", "fonts", "Vazirmatn-Variable.woff2")
             if os.path.exists(fp):
                 return self._send(200, open(fp, "rb").read(), "font/woff2")
+        if path in ("/app", "/app/"):
+            p = safe_path("index.html")
+            if p and os.path.isfile(p):
+                return self._send(200, open(p, "rb").read(), "text/html; charset=utf-8")
         if path.startswith("/app/"):
             rel = unquote(path[len("/app/"):])
             p = safe_path(rel)
@@ -579,6 +583,22 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
+        if u.path == "/admin/api/binary":
+            # write a binary asset (mp3 …) into UI-code AND extracted assets, with backup
+            ln = int(self.headers.get("Content-Length", 0))
+            body = json.loads(self.rfile.read(ln).decode("utf-8"))
+            rel, b64 = body.get("path", ""), body.get("b64", "")
+            p = safe_path(rel)
+            if not p or not rel.endswith(".mp3"):
+                return self._json({"error": "bad path"}, 400)
+            try:
+                data = base64.b64decode(b64)
+            except Exception as e:
+                return self._json({"error": "bad base64: %s" % e}, 400)
+            if not data:
+                return self._json({"error": "empty file"}, 400)
+            ui_p, ex_p = write_both(rel, data)
+            return self._json({"ok": True, "size": len(data), "written": [ui_p, ex_p]})
         if u.path in ("/admin/api/duo-preview", "/admin/api/duo-publish"):
             ln = int(self.headers.get("Content-Length", 0))
             try:

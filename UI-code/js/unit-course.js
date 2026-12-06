@@ -10050,7 +10050,11 @@ unitPlaySay: function(arg) {
     }, 80);
 
     var usedSpeech = false;
-    if (window.speechSynthesis && line.hanzi) {
+    if (window.Audio2 && Audio2.speak && Audio2.hasSpeech && Audio2.hasSpeech(line.hanzi)) {
+      Audio2.speak(line.hanzi, { lang: "zh-CN", pinyin: line.pinyin || "" });
+      usedSpeech = true;
+    }
+    if (!usedSpeech && window.speechSynthesis && line.hanzi) {
       try {
         // از کش صدای چینی استفاده کن — بدون تاخیر getVoices() دوباره
         var zhVoice = UnitSystem._zhVoice || _cacheZhVoice();

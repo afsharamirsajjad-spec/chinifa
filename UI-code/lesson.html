@@ -1084,8 +1084,12 @@ html[data-duo-theme="0"] #celExitRoundBtn {
     var s = String(text || '').trim();
     if (!s) return;
     var lower = s.toLowerCase();
-    if (PY_TO_SPEAK[lower] && /^[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+$/i.test(s)) {
-      speakZh(s);
+    if (!/\s/.test(s) && /^[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+$/i.test(s) && _sylIndex && _sylIndex[lower]) {
+      speakZh(lower);
+      return;
+    }
+    if (PY_TO_SPEAK[lower] && /^[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü\s]+$/i.test(s)) {
+      speakZh(PY_TO_SPEAK[lower]);
       return;
     }
     if (isZhText(s)) { speakZh(s); return; }
@@ -1189,14 +1193,38 @@ html[data-duo-theme="0"] #celExitRoundBtn {
   var _sylIndex = null;
   var _sylLoading = null;
   var _speechIndex = null;
+  var _speechNormIndex = null;
   var _speechLoading = null;
+  function normSpeechKey(s) {
+    return String(s || '')
+      .trim()
+      .replace(/^[A-Za-z0-9_]+[:：]\s*/, '')
+      .replace(/\s*[（(][^)）]*[)）]/g, '')
+      .replace(/[。．.！!？?，,、；;：:\s—\-]+/g, '')
+      .trim();
+  }
+  function buildSpeechNormIndex(idx) {
+    var norm = {};
+    if (!idx) return norm;
+    Object.keys(idx).forEach(function(k) {
+      if (k.indexOf('(') === -1 && k.indexOf('（') === -1) {
+        var nk = normSpeechKey(k);
+        if (nk && !norm[nk]) norm[nk] = idx[k];
+      }
+    });
+    Object.keys(idx).forEach(function(k) {
+      var nk = normSpeechKey(k);
+      if (nk && !norm[nk]) norm[nk] = idx[k];
+    });
+    return norm;
+  }
   function ensureSpeechIndex() {
     if (_speechIndex) return Promise.resolve(_speechIndex);
     if (_speechLoading) return _speechLoading;
     _speechLoading = fetch('content/speech/index.json')
       .then(function(r) { return r.ok ? r.json() : {}; })
-      .then(function(d) { _speechIndex = d || {}; return _speechIndex; })
-      .catch(function() { _speechIndex = {}; return _speechIndex; });
+      .then(function(d) { _speechIndex = d || {}; _speechNormIndex = buildSpeechNormIndex(_speechIndex); return _speechIndex; })
+      .catch(function() { _speechIndex = {}; _speechNormIndex = {}; return _speechIndex; });
     return _speechLoading;
   }
   ensureSpeechIndex();
@@ -1277,7 +1305,7 @@ html[data-duo-theme="0"] #celExitRoundBtn {
       .replace(/\s*[（(][^)）]*[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü\s'’\-]+[^)）]*[)）]/g, '')
       .replace(/\s+[A-Za-z][:：]\s*/g, '，')
       .trim();
-    var noPunct = cleanText.replace(/[。．.！!？?，,]+$/, '').trim();
+    var noPunct = cleanText.replace(/[。．.！!？?，,、；;：:\s—\-]+$/g, '').replace(/^[。．.！!？?，,、；;：:\s—\-]+/g, '').trim();
 
     function playOfflineSyllables() {
       if (seq !== _speakSeq) return;
@@ -1363,7 +1391,8 @@ html[data-duo-theme="0"] #celExitRoundBtn {
 
     ensureSpeechIndex().then(function(spIdx) {
       if (seq !== _speakSeq) return;
-      var code = spIdx && (spIdx[cleanText] || spIdx[noPunct] || spIdx[t]);
+      var normKey = normSpeechKey(cleanText);
+      var code = spIdx && (spIdx[t] || spIdx[cleanText] || spIdx[noPunct] || (_speechNormIndex && _speechNormIndex[normKey]));
       if (code) {
         try {
           var a = new Audio('content/speech/' + code + '.mp3');
