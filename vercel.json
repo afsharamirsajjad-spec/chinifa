@@ -2,11 +2,6 @@
   "version": 2,
   "redirects": [
     {
-      "source": "/Chinifa.apk",
-      "destination": "https://github.com/afsharamirsajjad-spec/chinifa/releases/download/v2.5.0/Chinifa.apk",
-      "permanent": false
-    },
-    {
       "source": "/app",
       "destination": "/app/",
       "permanent": true
@@ -320,6 +315,23 @@
     }
   ],
   "headers": [
+    {
+      "source": "/Chinifa.apk",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"Chinifa.apk\""
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
     {
       "source": "/assets/(.*)\\.(woff2|webp|png|jpg|svg|ico)",
       "headers": [
